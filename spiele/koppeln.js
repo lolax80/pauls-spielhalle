@@ -30,27 +30,64 @@ async function unpack(s){s=(s||'').trim().replace(/\s+/g,'');const t=s[0],body=s
   return JSON.parse(new TextDecoder().decode(raw))}
 /*ENDSIG*/
 
+/* ---- Globale Verbindung: bleibt bestehen, auch wenn man die Seite wechselt ---- */
+const LINK=SH.link={state:'none',role:null,peerRole:null,pc:null,dc:null,h:{},lastSync:0,peerLock:null,syncN:null,
+  on(t,fn){(this.h[t]=this.h[t]||[]).push(fn)},off(t,fn){this.h[t]=(this.h[t]||[]).filter(f=>f!==fn)},
+  fire(t,a){for(const f of(this.h[t]||[]).slice())try{f(a)}catch(e){}},
+  send(o){try{if(this.dc&&this.dc.readyState==='open'){this.dc.send('J'+JSON.stringify(o));return true}}catch(e){}return false},
+  set(st){if(this.state===st)return;this.state=st;paintLink();this.fire('state',st)},
+  close(){try{this.dc&&(this.dc.onclose=null,this.dc.close())}catch(e){}try{this.pc&&this.pc.close()}catch(e){}this.pc=this.dc=null;this.peerRole=null;this.peerLock=null;this.set('none')},
+  snapshot(){const o={};for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k.startsWith('spielhalle.')){try{o[k.slice(11)]=JSON.parse(localStorage.getItem(k))}catch(e){}}}return o},
+  sendSync(){const data=JSON.stringify(this.snapshot()),N=12000;if(!this.dc||this.dc.readyState!=='open')return;this.dc.send('S'+Math.ceil(data.length/N));for(let i=0;i<data.length;i+=N)this.dc.send('D'+data.slice(i,i+N));this.dc.send('E');this.sentSync=true},
+  attach(pc,ch){this.pc=pc;this.dc=ch;this.set('connecting');this.sentSync=false;let buf='';
+    this.role=SH.store.get('kp.role','eltern');
+    pc.addEventListener('connectionstatechange',()=>{if(this.pc!==pc)return;if(pc.connectionState==='failed'||pc.connectionState==='disconnected'||pc.connectionState==='closed')this.set('lost')});
+    const open=()=>{this.set('connected');this.send({t:'hello',role:this.role});this.sendSync();lockPush(true)};
+    ch.onopen=open;if(ch.readyState==='open')open();
+    ch.onclose=()=>{if(this.dc===ch)this.set('lost')};
+    ch.onmessage=e=>{const m=String(e.data),t=m[0];if(t==='S')buf='';else if(t==='D')buf+=m.slice(1);
+      else if(t==='E'){try{const n=applySnap(JSON.parse(buf));this.lastSync=Date.now();this.syncN=n;this.fire('sync',n)}catch(x){this.fire('syncfail')}}
+      else if(t==='J'){let o;try{o=JSON.parse(m.slice(1))}catch(x){return}if(o.t==='hello'){this.peerRole=o.role;paintLink();this.fire('hello',o)}
+        else if(o.t==='lock'&&this.role==='kind'&&this.peerRole==='eltern'){if(o.k==='unlock')SH.lockClear&&SH.lockClear();else SH.lockSet&&SH.lockSet(o.k);setTimeout(()=>lockPush(true),200)}
+        else if(o.t==='state'){this.peerLock=o;this.fire('peerlock',o)}
+        else this.fire(o.t,o)}}}};
+function applySnap(r){const local=LINK.snapshot(),{out,changed}=merge(local,r);for(const k of Object.keys(out))if(JSON.stringify(out[k])!==JSON.stringify(local[k]))SH.store.set(k,out[k]);return changed}
+let lastLk='';function lockPush(force){const l=SH.store.get('lock',null),key=JSON.stringify(l&&{u:l.until}||0);if(!force&&key===lastLk)return;lastLk=key;LINK.send({t:'state',locked:!!l,until:l?l.until:0})}
+setInterval(()=>{if(LINK.state==='connected'&&LINK.role==='kind')lockPush(false)},2000);
+/* Statussymbol in der Kopfleiste */
+const LK={none:['🔗','Nicht gekoppelt',0.45],connecting:['⏳','Verbindet …',1],connected:['🔗','Verbunden',1],lost:['⚠️','Verbindung weg',1]};
+let lkBtn=null,lkPop=null;
+function paintLink(){if(!lkBtn)return;const k=LK[LINK.state];lkBtn.textContent=k[0];lkBtn.style.opacity=k[2];lkBtn.classList.toggle('lkon',LINK.state==='connected');lkBtn.classList.toggle('lkwarn',LINK.state==='lost');lkBtn.title='Kopplung: '+k[1];lkBtn.setAttribute('aria-label','Kopplung: '+k[1]);if(lkPop&&!lkPop.hidden)fillPop()}
+function roleName(r){return r==='eltern'?'Elterngerät':r==='kind'?'Pauls Gerät':'unbekannt'}
+function fillPop(){const k=LK[LINK.state],t=LINK.lastSync?new Date(LINK.lastSync).toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'}):'noch nicht';
+  lkPop.innerHTML=`<b>Kopplung: ${k[1]}</b>`+(LINK.state!=='none'?`<span>Dieses Gerät: ${roleName(LINK.role)}<br>Gegenüber: ${roleName(LINK.peerRole)}<br>Zuletzt abgeglichen: ${t}</span>`:'<span>Zwei Geräte lassen sich im Elternbereich koppeln, um Spielstände abzugleichen.</span>')+'<div class="lkb">'+(LINK.state==='connected'?'<button class="ghost" data-a="sync">Jetzt abgleichen</button>':'')+(LINK.state!=='none'?'<button class="ghost" data-a="off">Trennen</button>':'')+'<a class="btn ghost" href="#koppeln" data-a="go">'+(LINK.state==='none'?'Koppeln':'Neu koppeln')+'</a></div>'}
+function initLink(){const snd=document.getElementById('snd');if(!snd||lkBtn)return;lkBtn=document.createElement('button');lkBtn.className='snd';lkBtn.id='lnk';lkBtn.type='button';lkBtn.style.fontSize='18px';snd.insertAdjacentElement('afterend',lkBtn);
+  if(!document.getElementById('lkcss')){const st=document.createElement('style');st.id='lkcss';st.textContent='#lnk{position:relative}#lnk.lkon::after{content:"";position:absolute;right:6px;top:6px;width:10px;height:10px;border-radius:50%;background:#2fd37a;box-shadow:0 0 0 2px var(--bg)}#lnk.lkwarn{background:rgba(255,160,40,.3)}.lkpop{position:fixed;z-index:60;top:calc(64px + env(safe-area-inset-top));right:12px;max-width:min(320px,calc(100vw - 24px));background:var(--panel);color:var(--ink);border-radius:18px;padding:14px 16px;box-shadow:var(--sh),inset 0 0 0 1px var(--line);display:flex;flex-direction:column;gap:8px}.lkpop span{color:var(--soft);font-size:14px;line-height:1.4}.lkpop .lkb{display:flex;gap:8px;flex-wrap:wrap}.lkpop button,.lkpop a{min-height:40px;padding:0 14px;font-size:14px}';document.head.appendChild(st)}
+  lkPop=document.createElement('div');lkPop.className='lkpop';lkPop.hidden=true;document.body.appendChild(lkPop);
+  lkBtn.onclick=()=>{lkPop.hidden=!lkPop.hidden;if(!lkPop.hidden)fillPop()};
+  lkPop.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a;if(a==='sync'){LINK.sendSync();lkPop.hidden=true}else if(a==='off'){LINK.close();lkPop.hidden=true}else lkPop.hidden=true});
+  document.addEventListener('click',e=>{if(!lkPop.hidden&&!lkPop.contains(e.target)&&e.target!==lkBtn)lkPop.hidden=true});paintLink()}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',initLink);else initLink();
+
 SH.add({id:'koppeln',name:'Geräte koppeln',color:'#5aa8ff',parent:true,tag:'Eltern',
  desc:'Zwei Geräte verbinden und Bestenlisten, Funken, Skins und Bewertungen abgleichen. Direkt zwischen den Geräten, ohne Server.',
  help:'Beide Geräte müssen gleichzeitig online sein und diese Seite offen haben. Gerät 1 zeigt einen QR-Code, Gerät 2 scannt ihn und zeigt einen Antwort-Code, Gerät 1 scannt ihn. Wenn das Scannen nicht klappt, kannst du den Text-Code kopieren und per Nachricht schicken. Beim Abgleich geht nichts verloren: Bestenlisten werden zusammengelegt, bei Bestwerten gilt der bessere, bei Funken der höhere Stand, Skins werden vereinigt.',
  boards:[],meta:'Daten abgleichen',go:'Öffnen',
  art:'<svg viewBox="0 0 320 180"><rect width="320" height="180" fill="#102a44"/><rect x="40" y="50" width="86" height="110" rx="12" fill="#5aa8ff"/><rect x="48" y="62" width="70" height="80" rx="6" fill="#102a44"/><rect x="190" y="70" width="100" height="70" rx="10" fill="#7be36a"/><rect x="198" y="78" width="84" height="54" rx="5" fill="#102a44"/><path d="M130 100h56" stroke="#ffd23f" stroke-width="6" stroke-dasharray="8 8"/><g fill="#5aa8ff"><rect x="58" y="76" width="10" height="10"/><rect x="74" y="76" width="10" height="10"/><rect x="58" y="92" width="10" height="10"/><rect x="90" y="108" width="10" height="10"/></g></svg>',
  mount(box){
-  const libs=['lib/qrcode.js?v=23','lib/jsQR.js?v=23'];
+  const libs=['lib/qrcode.js?v=24','lib/jsQR.js?v=24'];
   const load=src=>new Promise((res,rej)=>{if(document.querySelector('script[data-lib="'+src+'"]'))return res();const s=document.createElement('script');s.src=src;s.dataset.lib=src;s.onload=res;s.onerror=()=>rej(new Error('Bibliothek fehlt'));document.head.appendChild(s)});
-  if(!document.getElementById('kpcss')){const st=document.createElement('style');st.id='kpcss';st.textContent='.kp{max-width:640px;margin:0 auto;display:flex;flex-direction:column;gap:14px}.kp .box{background:var(--panel);border-radius:var(--r);padding:18px;box-shadow:inset 0 0 0 1px var(--line);display:flex;flex-direction:column;gap:12px}.kp h3{font-size:24px}.kp p{margin:0;color:var(--soft)}.kp .row{display:flex;gap:10px;flex-wrap:wrap}.kp textarea{width:100%;min-height:90px;border-radius:12px;border:1px solid var(--line);background:rgba(127,127,127,.12);color:var(--ink);font:12px/1.3 ui-monospace,monospace;padding:10px;word-break:break-all}.kp canvas.qr{width:min(100%,340px);aspect-ratio:1;image-rendering:pixelated;align-self:center;border-radius:12px;background:#fff}.kp video{width:100%;max-height:340px;border-radius:14px;background:#000;object-fit:cover}.kp .st{font-weight:800;color:var(--ink)}.kp .ok{color:#2fbf71}.kp .err{color:#ff5f7e}.kp ul{margin:0;padding-left:20px;color:var(--soft)}';document.head.appendChild(st)}
+  if(!document.getElementById('kpcss')){const st=document.createElement('style');st.id='kpcss';st.textContent='.kp{max-width:640px;margin:0 auto;display:flex;flex-direction:column;gap:14px}.kp .box{background:var(--panel);border-radius:var(--r);padding:18px;box-shadow:inset 0 0 0 1px var(--line);display:flex;flex-direction:column;gap:12px}.kp h3{font-size:24px}.kp p{margin:0;color:var(--soft)}.kp .row{display:flex;gap:10px;flex-wrap:wrap}.kp textarea{width:100%;min-height:90px;border-radius:12px;border:1px solid var(--line);background:rgba(127,127,127,.12);color:var(--ink);font:12px/1.3 ui-monospace,monospace;padding:10px;word-break:break-all}.kp canvas.qr{width:min(100%,340px);aspect-ratio:1;image-rendering:pixelated;align-self:center;border-radius:12px;background:#fff}.kp video{width:100%;max-height:340px;border-radius:14px;background:#000;object-fit:cover}.kp .st{font-weight:800;color:var(--ink)}.kp .ok{color:#2fbf71}.kp .err{color:#ff5f7e}.kp .rolebtn.on{background:var(--ink);color:var(--bg)}';document.head.appendChild(st)}
   const root=document.createElement('div');root.className='kp';box.appendChild(root);
-  let pc=null,dc=null,stream=null,scanRaf=0,gone=false;
-  const $=(h)=>{const d=document.createElement('div');d.className='box';d.innerHTML=h;return d};
+  let stream=null,scanRaf=0,gone=false,view='home';
+  const $=h=>{const d=document.createElement('div');d.className='box';d.innerHTML=h;return d};
   const clear=()=>{stopScan();root.innerHTML=''};
   function stopScan(){cancelAnimationFrame(scanRaf);if(stream){stream.getTracks().forEach(t=>t.stop());stream=null}}
-  function closeConn(){try{dc&&dc.close()}catch(e){}try{pc&&pc.close()}catch(e){}pc=dc=null}
   const ICE=()=>({iceServers:SH.store.get('kp.stun',true)?[{urls:'stun:stun.l.google.com:19302'}]:[]});
   function gather(p){return new Promise(res=>{if(p.iceGatheringState==='complete')return res();const to=setTimeout(res,4500);p.addEventListener('icegatheringstatechange',()=>{if(p.iceGatheringState==='complete'){clearTimeout(to);res()}})})}
-  function drawQR(text){const cv=document.createElement('canvas');cv.className='qr';let q=null;for(const lvl of['L']){try{q=qrcode(0,lvl);q.addData(text,'Byte');q.make()}catch(e){q=null}}
+  function drawQR(text){const cv=document.createElement('canvas');cv.className='qr';let q=null;try{q=qrcode(0,'L');q.addData(text,'Byte');q.make()}catch(e){q=null}
     if(!q)return null;const n=q.getModuleCount(),m=4,px=Math.max(4,Math.floor(680/(n+2*m)));cv.width=cv.height=(n+2*m)*px;const c=cv.getContext('2d');c.fillStyle='#fff';c.fillRect(0,0,cv.width,cv.height);c.fillStyle='#000';for(let y=0;y<n;y++)for(let x=0;x<n;x++)if(q.isDark(y,x))c.fillRect((x+m)*px,(y+m)*px,px,px);return cv}
   function copy(t,btn){const done=ok=>{btn.textContent=ok?'Kopiert ✓':'Text markieren und kopieren';setTimeout(()=>btn.textContent='Text kopieren',2000)};(navigator.clipboard?navigator.clipboard.writeText(t).then(()=>done(true),()=>done(false)):Promise.resolve(done(false)))}
-  /* Kamera */
   async function scan(onCode,holder,label){
     try{await load(libs[1])}catch(e){return label('Der Scanner konnte nicht geladen werden. Nutze den Text-Code.')}
     if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia)return label('Dieser Browser erlaubt keine Kamera hier. Nutze den Text-Code.');
@@ -58,36 +95,42 @@ SH.add({id:'koppeln',name:'Geräte koppeln',color:'#5aa8ff',parent:true,tag:'Elt
     const v=document.createElement('video');v.setAttribute('playsinline','');v.muted=true;v.srcObject=stream;holder.appendChild(v);await v.play().catch(()=>{});
     const cv=document.createElement('canvas'),cx=cv.getContext('2d',{willReadFrequently:true});label('Halte die Kamera auf den QR-Code …');
     const tick=()=>{if(gone||!stream)return;if(v.readyState>=2&&v.videoWidth){const sc=Math.min(1,640/v.videoWidth);cv.width=v.videoWidth*sc;cv.height=v.videoHeight*sc;cx.drawImage(v,0,0,cv.width,cv.height);const im=cx.getImageData(0,0,cv.width,cv.height),r=jsQR(im.data,im.width,im.height,{inversionAttempts:'dontInvert'});if(r&&r.data){stopScan();v.remove();onCode(r.data);return}}scanRaf=requestAnimationFrame(tick)};tick()}
-  /* Abgleich */
-  function snapshot(){const o={};for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k.startsWith('spielhalle.')){try{o[k.slice(11)]=JSON.parse(localStorage.getItem(k))}catch(e){}}}return o}
-  function applyRemote(r){const local=snapshot(),{out,changed}=merge(local,r);for(const k of Object.keys(out))if(JSON.stringify(out[k])!==JSON.stringify(local[k]))SH.store.set(k,out[k]);return changed}
-  function wire(ch,ui){let buf='',sent=false,got=false,fin=false;
-    const finish=()=>{if(fin||!sent||!got)return;fin=true;ui.done(buf2)};let buf2=0;
-    ch.onopen=()=>{ui.status('Verbunden. Gleiche ab …');const data=JSON.stringify(snapshot());const N=12000;ch.send('S'+Math.ceil(data.length/N));for(let i=0;i<data.length;i+=N)ch.send('D'+data.slice(i,i+N));ch.send('E');sent=true;finish()};
-    ch.onmessage=e=>{const m=String(e.data),t=m[0];if(t==='S')buf='';else if(t==='D')buf+=m.slice(1);else if(t==='E'){try{buf2=applyRemote(JSON.parse(buf));got=true;finish()}catch(x){ui.fail('Die Daten vom anderen Gerät waren unlesbar.')}}};
-    ch.onclose=()=>{if(!fin)ui.fail('Die Verbindung wurde getrennt, bevor alles ankam.')};}
-  function watch(p,ui){p.oniceconnectionstatechange=()=>{if(p.iceConnectionState==='failed')ui.fail('Die Geräte finden sich in diesem Netz nicht. Probiere dasselbe WLAN, oder schalte „Hilfsserver“ ein.')}}
-  /* Bildschirme */
-  function home(){clear();closeConn();const d=$(`<h3>Geräte koppeln</h3><p>Damit gleichst du die Spielstände von zwei Geräten ab, zum Beispiel Pauls iPad und dein Handy. Es läuft direkt zwischen den Geräten, nichts wird auf einem Server gespeichert. Beide Geräte müssen gleichzeitig online sein und diese Seite offen haben.</p><div class="row"><button class="play" id="a">Dieses Gerät startet</button><button class="ghost" id="b">Dieses Gerät antwortet</button></div><p><label><input type="checkbox" id="stun"> Hilfsserver benutzen (hilft in manchen Netzen, schickt dabei nur die Netzwerkadresse an Google, keine Spieldaten)</label></p><p>Grenzen: Es klappt nicht in jedem Netz. Manche Gast-WLANs und Mobilfunknetze blocken die direkte Verbindung. Dann hilft derselbe WLAN-Name oder der Hilfsserver.</p>`);root.appendChild(d);
-    const cb=d.querySelector('#stun');cb.checked=SH.store.get('kp.stun',true);cb.onchange=()=>SH.store.set('kp.stun',cb.checked);d.querySelector('#a').onclick=startA;d.querySelector('#b').onclick=startB}
-  function ui(){const st=document.createElement('div');st.className='st';st.dataset.main='1';return{el:st,status:t=>{st.className='st';st.textContent=t},fail:t=>{st.className='st err';st.textContent=t;addBack()},done:n=>{st.className='st ok';st.textContent=n?'Fertig! Es wurden '+n+' Einträge zusammengeführt.':'Fertig! Beide Geräte waren schon auf dem gleichen Stand.';SH.jingle&&SH.jingle();addBack(true)}}}
-  function addBack(ok){if(root.querySelector('.back'))return;const b=document.createElement('button');b.className='ghost back';b.textContent=ok?'Schließen':'Zurück';b.onclick=home;root.appendChild(b);closeConn()}
+  function ui(){const st=document.createElement('div');st.className='st';st.dataset.main='1';return{el:st,status:t=>{st.className='st';st.textContent=t},fail:t=>{st.className='st err';st.textContent=t;addBack()}}}
+  function addBack(){if(root.querySelector('.back'))return;const b=document.createElement('button');b.className='ghost back';b.textContent='Zurück';b.onclick=()=>{LINK.close();home()};root.appendChild(b)}
   function codeBox(title,desc,code){const d=$(`<h3>${title}</h3><p>${desc}</p>`);const cv=code.length<2000&&window.qrcode?drawQR(code):null;if(cv)d.appendChild(cv);else{const p=document.createElement('p');p.textContent='Der QR-Code ist zu groß. Nutze den Text-Code.';d.appendChild(p)}
     const ta=document.createElement('textarea');ta.readOnly=true;ta.value=code;d.appendChild(ta);const r=document.createElement('div');r.className='row';const cp=document.createElement('button');cp.className='ghost';cp.textContent='Text kopieren';cp.onclick=()=>{ta.select();copy(code,cp)};r.appendChild(cp);d.appendChild(r);return d}
   function inputBox(title,desc,onCode){const d=$(`<h3>${title}</h3><p>${desc}</p>`);const holder=document.createElement('div');const lab=document.createElement('div');lab.className='st';const ta=document.createElement('textarea');ta.placeholder='Code hier einfügen …';const r=document.createElement('div');r.className='row';
     const sc=document.createElement('button');sc.className='play';sc.textContent='📷 QR-Code scannen';const ok=document.createElement('button');ok.className='ghost';ok.textContent='Text-Code verwenden';r.append(sc,ok);d.append(holder,lab,r,ta);
     sc.onclick=()=>{holder.innerHTML='';scan(onCode,holder,t=>lab.textContent=t)};ok.onclick=()=>{if(ta.value.trim())onCode(ta.value)};return d}
-  async function startA(){clear();const U=ui();root.appendChild(U.el);U.status('Code wird erstellt …');
-    try{await load(libs[0]);pc=new RTCPeerConnection(ICE());dc=pc.createDataChannel('sync');wire(dc,U);watch(pc,U);await pc.setLocalDescription(await pc.createOffer());await gather(pc);const code=await pack({t:'o',s:pc.localDescription.sdp});
+  const cancel=label=>{const b=document.createElement('button');b.className='ghost';b.textContent=label||'Abbrechen';b.onclick=()=>{LINK.close();home()};return b};
+  const RN=r=>r==='eltern'?'Elterngerät':r==='kind'?'Pauls Gerät':'unbekannt';
+  /* Startbild */
+  function home(){clear();view='home';
+    if(LINK.state==='connected'||LINK.state==='lost'){const t=LINK.lastSync?new Date(LINK.lastSync).toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'}):'noch nicht';
+      const ok=LINK.state==='connected';const d=$(`<h3>${ok?'🔗 Verbunden':'⚠️ Verbindung weg'}</h3><p>Dieses Gerät: <b>${RN(LINK.role)}</b><br>Gegenüber: <b>${RN(LINK.peerRole)}</b><br>Zuletzt abgeglichen: ${t}${LINK.syncN!=null?` (${LINK.syncN} Einträge zusammengeführt)`:''}</p><div class="row"><button class="play" id="sy" ${ok?'':'disabled'}>Jetzt abgleichen</button><button class="ghost" id="off">Trennen</button></div>`);root.appendChild(d);
+      d.querySelector('#sy').onclick=()=>{LINK.sendSync();d.querySelector('p').insertAdjacentHTML('beforeend','<br>Abgleich gesendet …')};d.querySelector('#off').onclick=()=>{LINK.close();home()};
+      if(LINK.role==='eltern'&&LINK.peerRole==='kind')root.appendChild(remoteBox());else if(LINK.peerRole&&LINK.role===LINK.peerRole)root.appendChild($('<p>Beide Geräte sind als gleiche Art gewählt. Für die Fernsperre muss eines „Elterngerät“ und das andere „Pauls Gerät“ sein. Trenne und koppele neu.</p>'));
+      return}
+    if(LINK.state==='connecting'){const d=$('<h3>Verbindet …</h3><p>Bitte einen Moment warten.</p>');d.appendChild(cancel('Abbrechen'));root.appendChild(d);return}
+    const r0=SH.store.get('kp.role','eltern');
+    const d=$(`<h3>Geräte koppeln</h3><p>Damit gleichst du die Spielstände von zwei Geräten ab. Außerdem kann das Elterngerät die Spielhalle auf Pauls Gerät sperren und es gibt Duelle zu zweit. Es läuft direkt zwischen den Geräten, nichts wird auf einem Server gespeichert. Beide Geräte müssen gleichzeitig online sein und diese Seite offen haben.</p><p><b>Dieses Gerät ist:</b></p><div class="row"><button class="ghost rolebtn ${r0==='eltern'?'on':''}" data-r="eltern">Elterngerät</button><button class="ghost rolebtn ${r0==='kind'?'on':''}" data-r="kind">Pauls Gerät</button></div><div class="row"><button class="play" id="a">Dieses Gerät startet</button><button class="ghost" id="b">Dieses Gerät antwortet</button></div><p><label><input type="checkbox" id="stun"> Hilfsserver benutzen (hilft in manchen Netzen, schickt dabei nur die Netzwerkadresse an Google, keine Spieldaten)</label></p><p>Grenzen: Es klappt nicht in jedem Netz. Manche Gast-WLANs und Mobilfunknetze blocken die direkte Verbindung. Die Fernsperre wirkt nur, solange beide Geräte verbunden sind, und bleibt danach nur bestehen, wenn die Sperre schon aktiv war.</p>`);root.appendChild(d);
+    d.querySelectorAll('.rolebtn').forEach(b=>b.onclick=()=>{SH.store.set('kp.role',b.dataset.r);d.querySelectorAll('.rolebtn').forEach(x=>x.classList.toggle('on',x===b))});
+    const cb=d.querySelector('#stun');cb.checked=SH.store.get('kp.stun',true);cb.onchange=()=>SH.store.set('kp.stun',cb.checked);d.querySelector('#a').onclick=startA;d.querySelector('#b').onclick=startB}
+  function remoteBox(){const d=$('<h3>Fernsperre für Pauls Gerät</h3><p id="rs"></p><div class="row"><button class="play" data-k="30">30 Minuten</button><button class="play" data-k="60">1 Stunde</button><button class="play" data-k="morgen">Bis morgen</button><button class="ghost" data-k="0">Bis ich entsperre</button><button class="ghost" data-k="unlock">Entsperren</button></div><p>Die Sperre wird sofort auf Pauls Gerät gesetzt und bleibt dort auch bestehen, wenn die Verbindung später endet. Entsperren geht aus der Ferne nur, solange beide Geräte verbunden sind. Sonst mit der PIN direkt auf Pauls Gerät.</p>');
+    const rs=d.querySelector('#rs'),paint=()=>{const l=LINK.peerLock;rs.textContent=l?(l.locked?'Pauls Gerät ist gesperrt'+(l.until?' bis '+new Date(l.until).toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'}):'')+'.':'Pauls Gerät ist nicht gesperrt.'):'Status von Pauls Gerät: wird geladen …'};paint();LINK.on('peerlock',paint);offs.push(()=>LINK.off('peerlock',paint));
+    d.addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(b){LINK.send({t:'lock',k:b.dataset.k});rs.textContent='Befehl gesendet …'}});return d}
+  const offs=[];const stl=()=>{if(view==='home'||LINK.state==='connected')home()};LINK.on('state',stl);offs.push(()=>LINK.off('state',stl));const sy=()=>{if(view==='home')home()};LINK.on('sync',sy);offs.push(()=>LINK.off('sync',sy));LINK.on('hello',sy);offs.push(()=>LINK.off('hello',sy));
+  async function startA(){clear();view='pair';const U=ui();root.appendChild(U.el);U.status('Code wird erstellt …');
+    try{await load(libs[0]);const pc=new RTCPeerConnection(ICE()),dc=pc.createDataChannel('sync');LINK.attach(pc,dc);await pc.setLocalDescription(await pc.createOffer());await gather(pc);const code=await pack({t:'o',s:pc.localDescription.sdp});
       clear();root.appendChild(codeBox('1. Diesen Code zeigen','Auf dem anderen Gerät „Dieses Gerät antwortet“ wählen und diesen Code scannen oder den Text einfügen.',code));
-      root.appendChild(inputBox('2. Antwort einlesen','Das andere Gerät zeigt dann einen Antwort-Code. Scanne ihn hier oder füge den Text ein.',async txt=>{try{const a=await unpack(txt);if(a.t!=='a')throw new Error('Das ist nicht der Antwort-Code.');U.status('Verbinde …');await pc.setRemoteDescription({type:'answer',sdp:a.s})}catch(e){U.fail(e.message||'Code unlesbar.')}}));root.appendChild(U.el);U.status('Warte auf die Antwort …');
-      const bk=document.createElement('button');bk.className='ghost';bk.textContent='Abbrechen';bk.onclick=home;root.appendChild(bk)}
+      root.appendChild(inputBox('2. Antwort einlesen','Das andere Gerät zeigt dann einen Antwort-Code. Scanne ihn hier oder füge den Text ein.',async txt=>{try{const a=await unpack(txt);if(a.t!=='a')throw new Error('Das ist nicht der Antwort-Code.');U.status('Verbinde …');await pc.setRemoteDescription({type:'answer',sdp:a.s})}catch(e){U.fail(e.message||'Code unlesbar.')}}));root.appendChild(U.el);U.status('Warte auf die Antwort …');root.appendChild(cancel())}
     catch(e){U.fail('Das ging nicht: '+(e.message||e))}}
-  async function startB(){clear();const U=ui();const inp=inputBox('1. Code vom anderen Gerät einlesen','Wähle auf dem anderen Gerät „Dieses Gerät startet“. Scanne den QR-Code hier oder füge den Text ein.',async txt=>{
-      try{const o=await unpack(txt);if(o.t!=='o')throw new Error('Das ist nicht der Start-Code.');clear();root.appendChild(U.el);U.status('Antwort wird erstellt …');await load(libs[0]);pc=new RTCPeerConnection(ICE());watch(pc,U);pc.ondatachannel=e=>{dc=e.channel;wire(dc,U)};await pc.setRemoteDescription({type:'offer',sdp:o.s});await pc.setLocalDescription(await pc.createAnswer());await gather(pc);const code=await pack({t:'a',s:pc.localDescription.sdp});
-        clear();root.appendChild(codeBox('2. Antwort-Code zeigen','Scanne diesen Code auf dem anderen Gerät mit „Antwort einlesen“ oder schicke den Text.',code));root.appendChild(U.el);U.status('Warte auf das andere Gerät …');const bk=document.createElement('button');bk.className='ghost';bk.textContent='Abbrechen';bk.onclick=home;root.appendChild(bk)}
+  async function startB(){clear();view='pair';const U=ui();const inp=inputBox('1. Code vom anderen Gerät einlesen','Wähle auf dem anderen Gerät „Dieses Gerät startet“. Scanne den QR-Code hier oder füge den Text ein.',async txt=>{
+      try{const o=await unpack(txt);if(o.t!=='o')throw new Error('Das ist nicht der Start-Code.');clear();root.appendChild(U.el);U.status('Antwort wird erstellt …');await load(libs[0]);const pc=new RTCPeerConnection(ICE());pc.ondatachannel=e=>LINK.attach(pc,e.channel);await pc.setRemoteDescription({type:'offer',sdp:o.s});await pc.setLocalDescription(await pc.createAnswer());await gather(pc);const code=await pack({t:'a',s:pc.localDescription.sdp});
+        clear();root.appendChild(codeBox('2. Antwort-Code zeigen','Scanne diesen Code auf dem anderen Gerät mit „Antwort einlesen“ oder schicke den Text.',code));root.appendChild(U.el);U.status('Warte auf das andere Gerät …');const bk=cancel();root.appendChild(bk);pcB=pc}
       catch(e){clear();root.appendChild(U.el);U.fail(e.message||'Code unlesbar.')}});root.appendChild(inp);const bk=document.createElement('button');bk.className='ghost';bk.textContent='Zurück';bk.onclick=home;root.appendChild(bk)}
+  let pcB=null;
   home();
-  return{key(){},pause(){},sound(){},stop(){gone=true;stopScan();closeConn()}};
+  return{key(){},pause(){},sound(){},stop(){gone=true;stopScan();offs.forEach(f=>f())}};
  }});
 }
