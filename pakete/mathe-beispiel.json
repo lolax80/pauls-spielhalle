@@ -1,0 +1,23 @@
+{
+  "id": "mathe-beispiel",
+  "fach": "Mathe",
+  "titel": "Beispiel: Negative Zahlen, Prozent und Gleichungen",
+  "klasse": 7,
+  "arbeit": "Beispielpaket zum Ausprobieren",
+  "fragen": [
+    {"thema": "Negative Zahlen", "typ": "wahl", "frage": "(−4) + 9 = ?", "antworten": ["5", "−5", "13", "−13"], "richtig": 0, "erklaerung": "Starte bei −4 und gehe 9 Schritte nach rechts: Du landest bei 5."},
+    {"thema": "Negative Zahlen", "typ": "wahl", "frage": "(−3) · (−6) = ?", "antworten": ["18", "−18", "9", "−9"], "richtig": 0, "erklaerung": "Minus mal Minus ergibt Plus: 3 · 6 = 18."},
+    {"thema": "Negative Zahlen", "typ": "wahl", "frage": "(−12) : 4 = ?", "antworten": ["−3", "3", "−8", "8"], "richtig": 0, "erklaerung": "Minus geteilt durch Plus ergibt Minus: 12 : 4 = 3, also −3."},
+    {"thema": "Negative Zahlen", "typ": "eingabe", "frage": "7 − 15 = ?", "loesung": ["-8"], "erklaerung": "15 ist um 8 größer als 7, also ist das Ergebnis −8."},
+    {"thema": "Negative Zahlen", "typ": "wahl", "frage": "Welche Zahl ist am kleinsten?", "antworten": ["−2", "−1,5", "−0,5", "0"], "richtig": 0, "erklaerung": "Auf dem Zahlenstrahl liegt −2 am weitesten links."},
+    {"thema": "Prozent", "typ": "wahl", "frage": "20 % von 150 = ?", "antworten": ["30", "20", "3", "300"], "richtig": 0, "erklaerung": "10 % von 150 sind 15. 20 % sind doppelt so viel: 30."},
+    {"thema": "Prozent", "typ": "eingabe", "frage": "Ein Pullover kostet 40 €. Er wird um 25 % billiger. Wie viel Euro kostet er jetzt?", "loesung": ["30", "30 €", "30€", "30.00"], "erklaerung": "25 % von 40 € sind 10 €. 40 € − 10 € = 30 €."},
+    {"thema": "Prozent", "typ": "wahl", "frage": "Wie viel Prozent sind 9 von 36?", "antworten": ["25 %", "9 %", "36 %", "4 %"], "richtig": 0, "erklaerung": "9 von 36 ist ein Viertel, und ein Viertel sind 25 %."},
+    {"thema": "Prozent", "typ": "wahl", "frage": "3/4 in Prozent = ?", "antworten": ["75 %", "34 %", "43 %", "0,75 %"], "richtig": 0, "erklaerung": "3 : 4 = 0,75 und 0,75 = 75 %."},
+    {"thema": "Terme und Gleichungen", "typ": "wahl", "frage": "3x + 5x = ?", "antworten": ["8x", "15x", "8x²", "8"], "richtig": 0, "erklaerung": "Gleiche Variablen fasst du zusammen: 3 + 5 = 8, also 8x."},
+    {"thema": "Terme und Gleichungen", "typ": "eingabe", "frage": "2x + 6 = 20. Wie groß ist x?", "loesung": ["7", "x=7"], "erklaerung": "Erst −6 auf beiden Seiten: 2x = 14. Dann : 2, also x = 7."},
+    {"thema": "Terme und Gleichungen", "typ": "wahl", "frage": "x − 7 = −2. Wie groß ist x?", "antworten": ["5", "−9", "9", "−5"], "richtig": 0, "erklaerung": "Rechne +7 auf beiden Seiten: x = −2 + 7 = 5."},
+    {"thema": "Zuordnungen", "typ": "wahl", "frage": "3 Hefte kosten 4,50 €. Was kosten 5 Hefte?", "antworten": ["7,50 €", "6,50 €", "7,00 €", "9,00 €"], "richtig": 0, "erklaerung": "1 Heft kostet 4,50 € : 3 = 1,50 €. 5 Hefte kosten 5 · 1,50 € = 7,50 €."},
+    {"thema": "Zuordnungen", "typ": "eingabe", "frage": "0,5 · 18 = ?", "loesung": ["9"], "erklaerung": "Mal 0,5 ist dasselbe wie die Hälfte nehmen: 18 : 2 = 9."}
+  ]
+}

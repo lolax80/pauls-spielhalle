@@ -7,7 +7,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Spielhalle">
 <title>Pauls Spielhalle</title>
-<meta name="claude:search" content="Eine Spielhalle im Browser mit einer drehbaren 3D-Halle voller Spielautomaten, sieben kleinen Spielen und einem Schulmodus mit Mathe-, Latein- und Englisch-Quiz: ein Rhythmus-Sprungspiel mit Flugabschnitten, ein Wurmspiel, fallende Klötze, ein Ballspiel mit Kristallen, ein Zahlen-Schiebespiel, ein Paare-Suchspiel und ein Autospiel mit Spurwechsel. Mit Bestenliste pro Spiel, sammelbaren Funken und freischaltbaren Skins. Abendlicher Arcade-Look in Violett, Orange und Mint, für Computer und Tablet.">
+<meta name="claude:search" content="Eine Spielhalle im Browser mit sieben kleinen Spielen und einem Schulmodus mit Mathe-, Latein- und Englisch-Quiz: ein Rhythmus-Sprungspiel mit Flugabschnitten, ein Wurmspiel, fallende Klötze, ein Ballspiel mit Kristallen, ein Zahlen-Schiebespiel, ein Paare-Suchspiel und ein Autospiel mit Spurwechsel. Mit Bestenliste pro Spiel, sammelbaren Funken und freischaltbaren Skins. Abendlicher Arcade-Look in Violett, Orange und Mint, für Computer und Tablet.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
 <style>
@@ -137,20 +137,6 @@ input{font:800 17px Nunito;min-height:52px;border-radius:14px;border:2px solid v
 #load s i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--mint),var(--gold));border-radius:9px;transition:width .3s}
 .toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:#1a0d38;font-weight:900;padding:12px 20px;border-radius:14px;z-index:60;box-shadow:var(--sh);animation:pop .3s;white-space:nowrap}
 @media(max-width:640px){.logo b{font-size:20px}.nav a{padding:0 10px;font-size:15px}.pad button{width:58px;height:58px}.top .wrap{gap:6px}}
-/* 3D-Halle */
-.h3d{position:relative;height:min(68vh,600px);min-height:420px;border-radius:28px;overflow:hidden;margin-bottom:26px;box-shadow:var(--sh),inset 0 0 0 1px var(--line);display:none;background:#140b2e;outline:none}
-.h3d.on{display:block;animation:enter .6s}
-.h3d canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y;cursor:grab}
-.h3i{position:absolute;left:20px;bottom:20px;width:min(380px,calc(100% - 40px));background:rgba(20,11,46,.72);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-radius:22px;padding:18px 20px;box-shadow:inset 0 0 0 1px var(--line);animation:enter .4s}
-.h3i h2{font-size:34px;color:var(--c)}
-.h3i p{margin:6px 0 8px;color:var(--soft);font-size:15px;line-height:1.45}
-.h3r{font-size:14px;color:var(--soft);margin-bottom:12px}.h3r b{color:var(--ink)}
-.h3i .play{min-height:48px}
-.h3b{position:absolute;right:20px;bottom:20px;display:flex;gap:10px}
-.h3b button{width:56px;height:56px;border-radius:18px;background:rgba(20,11,46,.72);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:#fff;font-size:22px;box-shadow:inset 0 0 0 1px var(--line)}
-.h3b button:active{transform:translateY(2px)}
-.h3h{position:absolute;top:16px;left:50%;transform:translateX(-50%);color:var(--soft);font-size:14px;background:rgba(20,11,46,.6);border-radius:99px;padding:4px 14px;white-space:nowrap;pointer-events:none}
-@media(max-width:640px){.h3d{height:76vh;min-height:520px}.h3i{bottom:86px;left:12px;width:calc(100% - 24px);padding:14px 16px}.h3i p{display:none}.h3b{right:auto;left:50%;transform:translateX(-50%);bottom:16px}.h3h{display:none}}
 .allg{font-size:28px;margin:6px 0 16px}
 .diff{margin-inline:auto}
 .seg.diff button[aria-pressed=true][data-d=l]{background:var(--mint)}.seg.diff button[aria-pressed=true][data-d=s]{background:#ff5f7e;color:#fff}
@@ -252,8 +238,6 @@ window.SH=(()=>{
 
 <main class="wrap view" id="v-home">
 <section class="hero"><div><h1>Was spielen wir heute?</h1><p>Sammle in jedem Spiel Funken und schalte damit neue Skins frei. Nach jeder Runde kannst du dich in die Bestenliste eintragen.</p></div></section>
-<section class="h3d" id="h3d" tabindex="0" aria-label="3D-Spielhalle: mit den Pfeiltasten Automaten wählen, Enter startet"><canvas aria-hidden="true"></canvas><span class="h3h">Wischen zum Drehen · Automat antippen zum Spielen</span><div class="h3i"></div><div class="h3b"><button class="h3l" aria-label="Vorheriger Automat">◀</button><button class="h3n" aria-label="Nächster Automat">▶</button></div></section>
-<h2 class="allg">Alle Spiele</h2>
 <div class="grid" id="cards"></div>
 </main>
 
@@ -264,7 +248,7 @@ window.SH=(()=>{
 </main>
 
 <main class="wrap view" id="v-school" hidden>
-<section class="hero"><div><h1>Schulmodus</h1><p>Lernen wie im Spiel: Je schneller und richtiger du antwortest, desto größer deine Combo. Für jede richtige Antwort gibt es Funken. Die Aufgaben passen zur 7. Klasse, Latein nach dem Grundwortschatz der ersten zwei Lernjahre.</p></div></section>
+<section class="hero"><div><h1>Schulmodus</h1><p>Lernen wie im Spiel: Je schneller und richtiger du antwortest, desto größer deine Combo. Für jede richtige Antwort gibt es Funken. Die Aufgaben passen zur 7. Klasse, Latein nach dem Grundwortschatz der ersten zwei Lernjahre. Im Prüfungstrainer übst du genau den Stoff für deine nächste Arbeit.</p></div></section>
 <div class="grid" id="scards"></div>
 </main>
 
@@ -294,7 +278,7 @@ window.SH=(()=>{
 <script src="spiele/paare.js"></script>
 <script src="spiele/turbo.js"></script>
 <script src="spiele/schule.js"></script>
-<script src="spiele/halle3d.js"></script>
+<script src="spiele/pruefung.js"></script>
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -305,9 +289,9 @@ function setSnd(){$('snd').innerHTML=SH.sound?ICON_ON:ICON_OFF;$('snd').setAttri
 $('snd').onclick=()=>{SH.sound=!SH.sound;SH.store.set('ton',SH.sound);setSnd();SH.click();cur&&cur.sound&&cur.sound(SH.sound)};
 function funk(bump){$('fk').textContent=SH.funken();if(bump){$('funk').classList.remove('bump');void $('funk').offsetWidth;$('funk').classList.add('bump')}}
 function toast(t){const d=document.createElement('div');d.className='toast';d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),2200)}
-function topOf(b,g){const d=g?SH.getDiff(g.id):'m';const l=SH.board(SH.bid(b.id,d));return l[0]}
+function topOf(b,g){if(!b)return null;const d=g?SH.getDiff(g.id):'m';const l=SH.board(SH.bid(b.id,d));return l[0]}
 function card(g,i){const t=topOf(g.boards[0],g);
-  return`<a class="card" href="#${g.id}" style="--c:${g.color};animation-delay:${i*60}ms"><div class="art">${g.art}${g.tag?`<span class="tag">${g.tag}</span>`:''}</div><div class="ct"><h3>${g.name}</h3><p>${g.desc}</p><div class="meta"><span>${t?`Rekord: <b>${SH.esc(t.n)}</b> · ${SH.esc(t.l)}`:'Noch kein Rekord'}</span><span class="go">Spielen</span></div></div></a>`}
+  return`<a class="card" href="#${g.id}" style="--c:${g.color};animation-delay:${i*60}ms"><div class="art">${g.art}${g.tag?`<span class="tag">${g.tag}</span>`:''}</div><div class="ct"><h3>${g.name}</h3><p>${g.desc}</p><div class="meta"><span>${t?`Rekord: <b>${SH.esc(t.n)}</b> · ${SH.esc(t.l)}`:g.boards.length?'Noch kein Rekord':'Eigener Stoff aus deiner Schule'}</span><span class="go">Spielen</span></div></div></a>`}
 function cards(){$('cards').innerHTML=SH.games.filter(g=>!g.school).map(card).join('');$('scards').innerHTML=SH.games.filter(g=>g.school).map(card).join('')}
 function list(b,hi){const l=SH.board(b);return l.length?l.map((e,i)=>`<li class="${i===hi?'me':''}"><b>${i+1}</b><span>${SH.esc(e.n)}</span><em>${SH.esc(e.l)}</em></li>`).join(''):'<li class="empty">Noch niemand eingetragen. Sei die Nummer 1!</li>'}
 const lbD={};
@@ -344,7 +328,6 @@ function route(){const h=location.hash.slice(1);if(cur&&cur.stop)cur.stop();cur=
   if(g){curG=g;$('gback').href=g.school?'#schule':'#';$('v-game').style.setProperty('--c',g.color);$('gname').textContent=g.name;$('ghelp').innerHTML=g.help;bestLine(g);$('box').innerHTML='';cur=g.mount($('box'),api)||null;document.title=g.name+' · Pauls Spielhalle'}
   else{curG=null;document.title='Pauls Spielhalle';if(v==='lb')boards();else if(v==='skins')skins();else cards()}
   SH.onDiff=g?()=>bestLine(g):null;
-  if(SH.halle){if(v==='home')SH.halle.mount($('h3d'));else SH.halle.unmount()}
   window.scrollTo(0,0)}
 window.addEventListener('hashchange',route);
 const GAMEKEYS=['Space','ArrowUp','ArrowDown','ArrowLeft','ArrowRight'];

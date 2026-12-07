@@ -1,8 +1,12 @@
 # Pauls Spielhalle
 
-Eine Spielhalle im Browser mit sechs Spielen, Bestenliste, Funken und Skins.
+Eine Spielhalle im Browser mit Bestenliste, Funken, Skins und Schulmodus. Alle Spiele haben die Stufen Leicht, Mittel und Schwer und laufen auch auf dem iPad.
 
-Spiele: Hüpfkomet (5 Level, Raketenflug, Übungsmodus), Wurmi, Klötzchenregen, Kristallbrecher, Verdoppler, Paarsuche.
+Spiele: Hüpfkomet (12 Level, Raketenflug, Übungsmodus), Wurmi, Klötzchenregen, Kristallbrecher, Verdoppler, Paarsuche, Turbostraße.
+
+Schule: Rechenrakete, Latein-Tempel, English Express und der Prüfungstrainer.
+
+Prüfungstrainer: Aufgabenpakete liegen als JSON in `pakete/` und sind in `pakete/index.json` eingetragen. Jedes Paket hat ein Lernspiel und eine Probe-Prüfung mit Auswertung nach Themen.
 
 Spielen: https://lolax80.github.io/pauls-spielhalle/
 

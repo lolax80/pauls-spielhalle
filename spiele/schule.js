@@ -84,8 +84,8 @@ const QCSS=`.qz{width:min(100%,720px);display:flex;flex-direction:column;gap:14p
 .qrev h3{font-size:20px;margin-bottom:6px}.qrev li{color:var(--soft)}.qrev b{color:var(--ink)}
 @keyframes pshake{25%{translate:-5px}75%{translate:5px}}
 @media(max-width:520px){.qa{grid-template-columns:1fr}.qa button{min-height:60px}}`;
+{const st=document.createElement('style');st.id='qcss';st.textContent=QCSS;document.head.appendChild(st)}
 function quiz(cfg){return function(box,api){
-  if(!document.getElementById('qcss')){const st=document.createElement('style');st.id='qcss';st.textContent=QCSS;document.head.appendChild(st)}
   let dif=SH.getDiff(cfg.id);SH.diffBar(box,cfg.id,d=>{dif=d;intro()});
   box.insertAdjacentHTML('beforeend',`<div class="qz"><div class="qtop"><canvas width="128" height="128" id="qk"></canvas><div class="qst"><small>Punkte</small><b id="qp">0</b></div><div class="qst"><small>Richtig</small><b id="qr">0</b></div><span class="sp"></span><div class="qst"><small>Zeit</small><b id="qt">0</b></div></div><div class="qbar" id="qb"><i></i></div><div id="qm"></div></div>`);
   const q=id=>box.querySelector('#'+id),kc=q('qk').getContext('2d');
@@ -112,6 +112,7 @@ function quiz(cfg){return function(box,api){
   return{key(e,down){if(!down)return;const n=['Digit1','Digit2','Digit3','Digit4','Numpad1','Numpad2','Numpad3','Numpad4'].indexOf(e.code);if(n>=0&&state==='play'){e.preventDefault();answer(n%4)}},
     pause(){},stop(){gone=true;clearInterval(tm);cancelAnimationFrame(raf)}};
 }}
+SH.quiz=quiz;SH.mkq=mk;SH.shuf=shuf;
 const SCH=[
  {id:'rechnen',name:'Rechenrakete',color:'#ffd23f',gen:math,kind:()=>'Rechne im Kopf',
   desc:'Kopfrechnen gegen die Zeit: Plus, Minus, Mal, negative Zahlen, Prozent, Brüche und Gleichungen.',
