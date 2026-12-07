@@ -136,7 +136,7 @@ input{font:800 17px Nunito;min-height:52px;border-radius:14px;border:2px solid v
 #load s{display:block;width:180px;height:8px;border-radius:9px;background:rgba(255,255,255,.12);overflow:hidden;margin:auto}
 #load s i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--mint),var(--gold));border-radius:9px;transition:width .3s}
 .toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:#1a0d38;font-weight:900;padding:12px 20px;border-radius:14px;z-index:60;box-shadow:var(--sh);animation:pop .3s;white-space:nowrap}
-.elt{text-align:center;margin:28px 0 8px}.elt a{color:var(--soft);font-size:13px;opacity:.55;text-decoration:none;padding:10px 14px;display:inline-block}.elt a:hover{opacity:1;text-decoration:underline}
+.elt{text-align:center;margin:32px 0 6px}.elt a{color:var(--ink);font-size:16px;font-weight:800;text-decoration:none;padding:12px 20px;display:inline-block;border-radius:14px;background:rgba(255,255,255,.1);box-shadow:inset 0 0 0 1px var(--line)}.elt a:hover{background:rgba(255,255,255,.18)}.ver{text-align:center;color:var(--soft);font-size:12px;margin:6px 0 24px;opacity:.7}.nav .npar{margin-left:6px;box-shadow:inset 0 0 0 1px var(--line)}
 .pgate{display:flex;flex-direction:column;gap:12px;max-width:420px;margin:8px 0}.pgate label{font:400 28px "Lilita One",Nunito}.prow{display:flex;gap:10px}.prow input{flex:1;min-width:0;font:inherit;font-size:20px;padding:12px 14px;border-radius:12px;border:0;color:inherit;background:rgba(255,255,255,.08);box-shadow:inset 0 0 0 1px var(--line)}.pmsg{color:var(--soft);min-height:22px}.pnote{color:var(--soft);max-width:640px;margin:16px 0}
 @media(max-width:640px){.logo b{font-size:20px}.nav a{padding:0 10px;font-size:15px}.pad button{width:58px;height:58px}.top .wrap{gap:6px}}
 .allg{font-size:28px;margin:6px 0 16px}
@@ -233,7 +233,7 @@ window.SH=(()=>{
 
 <header class="top"><div class="wrap">
 <a class="logo" href="#" aria-label="Zur Spielhalle"><canvas id="lg" width="88" height="88"></canvas><b>Pauls <span>Spielhalle</span></b></a>
-<nav class="nav"><a href="#" id="n-home">Spiele</a><a href="#schule" id="n-school">Schule</a><a href="#skins" id="n-skins">Skins</a><a href="#bestenliste" id="n-lb">Bestenliste</a></nav>
+<nav class="nav"><a href="#" id="n-home">Spiele</a><a href="#schule" id="n-school">Schule</a><a href="#skins" id="n-skins">Skins</a><a href="#bestenliste" id="n-lb">Bestenliste</a><a href="#eltern" id="n-par" class="npar" aria-label="Elternbereich">🔒 Eltern</a></nav>
 <span class="funk" id="funk" title="Funken: sammelst du beim Spielen"><i></i><span id="fk">0</span></span>
 <button class="snd" id="snd" aria-label="Ton an oder aus"></button>
 </div></header>
@@ -241,7 +241,7 @@ window.SH=(()=>{
 <main class="wrap view" id="v-home">
 <section class="hero"><div><h1>Was spielen wir heute?</h1><p>Sammle in jedem Spiel Funken und schalte damit neue Skins frei. Nach jeder Runde kannst du dich in die Bestenliste eintragen.</p></div></section>
 <div class="grid" id="cards"></div>
-<p class="elt"><a href="#eltern">Eltern</a></p>
+<p class="elt"><a href="#eltern">🔒 Elternbereich</a></p><p class="ver">Version 6</p>
 </main>
 
 <main class="wrap view" id="v-game" hidden>
@@ -343,7 +343,7 @@ function route(){const h=location.hash.slice(1);if(cur&&cur.stop)cur.stop();cur=
   if(g&&g.parent&&!parentOK()){location.hash='eltern';return}
   const v=g?'game':h==='eltern'?'parent':h==='bestenliste'?'lb':h==='skins'?'skins':h==='schule'?'school':'home';
   for(const k of['home','game','lb','skins','school','parent']){const el=$('v-'+k);el.hidden=k!==v;if(k===v){el.classList.remove('view');void el.offsetWidth;el.classList.add('view')}}
-  $('n-home').setAttribute('aria-current',v==='home'?'page':'false');$('n-skins').setAttribute('aria-current',v==='skins'?'page':'false');$('n-lb').setAttribute('aria-current',v==='lb'?'page':'false');$('n-school').setAttribute('aria-current',v==='school'||(g&&g.school)?'page':'false');
+  $('n-home').setAttribute('aria-current',v==='home'?'page':'false');$('n-skins').setAttribute('aria-current',v==='skins'?'page':'false');$('n-lb').setAttribute('aria-current',v==='lb'?'page':'false');$('n-school').setAttribute('aria-current',v==='school'||(g&&g.school)?'page':'false');$('n-par').setAttribute('aria-current',v==='parent'||(g&&g.parent)?'page':'false');
   if(g){curG=g;$('gback').href=g.school?'#schule':g.parent?'#eltern':'#';$('v-game').style.setProperty('--c',g.color);$('gname').textContent=g.name;$('ghelp').innerHTML=g.help;bestLine(g);$('box').innerHTML='';cur=g.mount($('box'),api)||null;document.title=g.name+' · Pauls Spielhalle'}
   else{curG=null;document.title=v==='parent'?'Elternbereich · Pauls Spielhalle':'Pauls Spielhalle';if(v==='parent')parentView();else if(v==='lb')boards();else if(v==='skins')skins();else cards()}
   SH.onDiff=g?()=>bestLine(g):null;
