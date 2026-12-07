@@ -7,7 +7,7 @@ SH.halle=(()=>{
   const svgUrl=svg=>'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg.replace('<svg ','<svg xmlns="http://www.w3.org/2000/svg" width="640" height="360" '));
   function glowTex(T,col){const c=document.createElement('canvas');c.width=c.height=128;const x=c.getContext('2d'),g=x.createRadialGradient(64,64,0,64,64,64);g.addColorStop(0,col);g.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=g;x.fillRect(0,0,128,128);return new T.CanvasTexture(c)}
   function build(el){
-    const T=THREE,cv=el.querySelector('canvas'),games=SH.games,n=games.length,R0=4.6,step=Math.PI*2/n;
+    const T=THREE,cv=el.querySelector('canvas'),games=SH.games.filter(g=>!g.school),n=games.length,R0=4.6,step=Math.PI*2/n;
     const R=new T.WebGLRenderer({canvas:cv,antialias:true,powerPreference:'high-performance'});
     R.setPixelRatio(Math.min(2,window.devicePixelRatio||1));if('outputEncoding'in R)R.outputEncoding=T.sRGBEncoding;
     const S=new T.Scene();S.background=new T.Color('#140b2e');S.fog=new T.Fog('#140b2e',11,28);

@@ -7,7 +7,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Spielhalle">
 <title>Pauls Spielhalle</title>
-<meta name="claude:search" content="Eine Spielhalle im Browser mit einer drehbaren 3D-Halle voller Spielautomaten und sechs kleinen Spielen: ein Rhythmus-Sprungspiel mit Flugabschnitten, ein Wurmspiel, fallende Klötze, ein Ballspiel mit Kristallen, ein Zahlen-Schiebespiel und ein Paare-Suchspiel. Mit Bestenliste pro Spiel, sammelbaren Funken und freischaltbaren Skins. Abendlicher Arcade-Look in Violett, Orange und Mint, für Computer und Tablet.">
+<meta name="claude:search" content="Eine Spielhalle im Browser mit einer drehbaren 3D-Halle voller Spielautomaten, sieben kleinen Spielen und einem Schulmodus mit Mathe-, Latein- und Englisch-Quiz: ein Rhythmus-Sprungspiel mit Flugabschnitten, ein Wurmspiel, fallende Klötze, ein Ballspiel mit Kristallen, ein Zahlen-Schiebespiel, ein Paare-Suchspiel und ein Autospiel mit Spurwechsel. Mit Bestenliste pro Spiel, sammelbaren Funken und freischaltbaren Skins. Abendlicher Arcade-Look in Violett, Orange und Mint, für Computer und Tablet.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
 <style>
@@ -152,6 +152,9 @@ input{font:800 17px Nunito;min-height:52px;border-radius:14px;border:2px solid v
 .h3h{position:absolute;top:16px;left:50%;transform:translateX(-50%);color:var(--soft);font-size:14px;background:rgba(20,11,46,.6);border-radius:99px;padding:4px 14px;white-space:nowrap;pointer-events:none}
 @media(max-width:640px){.h3d{height:76vh;min-height:520px}.h3i{bottom:86px;left:12px;width:calc(100% - 24px);padding:14px 16px}.h3i p{display:none}.h3b{right:auto;left:50%;transform:translateX(-50%);bottom:16px}.h3h{display:none}}
 .allg{font-size:28px;margin:6px 0 16px}
+.diff{margin-inline:auto}
+.seg.diff button[aria-pressed=true][data-d=l]{background:var(--mint)}.seg.diff button[aria-pressed=true][data-d=s]{background:#ff5f7e;color:#fff}
+.bcard .seg{margin:4px 0 8px}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 <script>
@@ -177,6 +180,14 @@ window.SH=(()=>{
     jingle(){[0,4,7,12].forEach((n,i)=>SH.tone(523*2**(n/12),.25,'triangle',.12,0,i*.09))},
     esc:s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),
     board(id){const l=st.get('lb.'+id,[]);return Array.isArray(l)?l:[]},
+    diffs:[['l','Leicht'],['m','Mittel'],['s','Schwer']],
+    getDiff(id){const d=st.get('diff.'+id,'m');return['l','m','s'].includes(d)?d:'m'},
+    bid(base,d){return d==='m'?base:base+'.'+d},
+    dname(d){return{l:'Leicht',m:'Mittel',s:'Schwer'}[d]||'Mittel'},
+    diffBar(box,id,cb){const d=document.createElement('div');d.className='seg diff';d.setAttribute('role','group');d.setAttribute('aria-label','Schwierigkeit');
+      const draw=()=>{const cur=SH.getDiff(id);d.innerHTML=SH.diffs.map(x=>`<button type="button" data-d="${x[0]}" aria-pressed="${x[0]===cur}">${x[1]}</button>`).join('')};draw();
+      d.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;st.set('diff.'+id,b.dataset.d);SH.click();draw();SH.onDiff&&SH.onDiff();cb(b.dataset.d)});
+      box.appendChild(d);return d},
     funken(){return st.get('funken',0)|0},
     skin(){const id=st.get('skin','glut');return skins.find(s=>s.id===id)||skins[0]},
     owns(id){const o=st.get('owned',['glut','eis']);return skins.find(s=>s.id===id)?.cost===0||o.includes(id)},
@@ -234,7 +245,7 @@ window.SH=(()=>{
 
 <header class="top"><div class="wrap">
 <a class="logo" href="#" aria-label="Zur Spielhalle"><canvas id="lg" width="88" height="88"></canvas><b>Pauls <span>Spielhalle</span></b></a>
-<nav class="nav"><a href="#" id="n-home">Spiele</a><a href="#skins" id="n-skins">Skins</a><a href="#bestenliste" id="n-lb">Bestenliste</a></nav>
+<nav class="nav"><a href="#" id="n-home">Spiele</a><a href="#schule" id="n-school">Schule</a><a href="#skins" id="n-skins">Skins</a><a href="#bestenliste" id="n-lb">Bestenliste</a></nav>
 <span class="funk" id="funk" title="Funken: sammelst du beim Spielen"><i></i><span id="fk">0</span></span>
 <button class="snd" id="snd" aria-label="Ton an oder aus"></button>
 </div></header>
@@ -247,9 +258,14 @@ window.SH=(()=>{
 </main>
 
 <main class="wrap view" id="v-game" hidden>
-<div class="gbar"><a class="btn ghost" href="#">← Zurück</a><h2 id="gname"></h2><div class="best" id="gbest"></div></div>
+<div class="gbar"><a class="btn ghost" href="#" id="gback">← Zurück</a><h2 id="gname"></h2><div class="best" id="gbest"></div></div>
 <div id="box"></div>
 <p class="help" id="ghelp"></p>
+</main>
+
+<main class="wrap view" id="v-school" hidden>
+<section class="hero"><div><h1>Schulmodus</h1><p>Lernen wie im Spiel: Je schneller und richtiger du antwortest, desto größer deine Combo. Für jede richtige Antwort gibt es Funken. Die Aufgaben passen zur 7. Klasse, Latein nach dem Grundwortschatz der ersten zwei Lernjahre.</p></div></section>
+<div class="grid" id="scards"></div>
 </main>
 
 <main class="wrap view" id="v-lb" hidden>
@@ -276,6 +292,8 @@ window.SH=(()=>{
 <script src="spiele/brecher.js"></script>
 <script src="spiele/verdoppler.js"></script>
 <script src="spiele/paare.js"></script>
+<script src="spiele/turbo.js"></script>
+<script src="spiele/schule.js"></script>
 <script src="spiele/halle3d.js"></script>
 <script>
 {
@@ -287,11 +305,15 @@ function setSnd(){$('snd').innerHTML=SH.sound?ICON_ON:ICON_OFF;$('snd').setAttri
 $('snd').onclick=()=>{SH.sound=!SH.sound;SH.store.set('ton',SH.sound);setSnd();SH.click();cur&&cur.sound&&cur.sound(SH.sound)};
 function funk(bump){$('fk').textContent=SH.funken();if(bump){$('funk').classList.remove('bump');void $('funk').offsetWidth;$('funk').classList.add('bump')}}
 function toast(t){const d=document.createElement('div');d.className='toast';d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),2200)}
-function topOf(b){const l=SH.board(b.id);return l[0]}
-function cards(){$('cards').innerHTML=SH.games.map((g,i)=>{const t=topOf(g.boards[0]);
-  return`<a class="card" href="#${g.id}" style="--c:${g.color};animation-delay:${i*60}ms"><div class="art">${g.art}${g.tag?`<span class="tag">${g.tag}</span>`:''}</div><div class="ct"><h3>${g.name}</h3><p>${g.desc}</p><div class="meta"><span>${t?`Rekord: <b>${SH.esc(t.n)}</b> · ${SH.esc(t.l)}`:'Noch kein Rekord'}</span><span class="go">Spielen</span></div></div></a>`}).join('')}
+function topOf(b,g){const d=g?SH.getDiff(g.id):'m';const l=SH.board(SH.bid(b.id,d));return l[0]}
+function card(g,i){const t=topOf(g.boards[0],g);
+  return`<a class="card" href="#${g.id}" style="--c:${g.color};animation-delay:${i*60}ms"><div class="art">${g.art}${g.tag?`<span class="tag">${g.tag}</span>`:''}</div><div class="ct"><h3>${g.name}</h3><p>${g.desc}</p><div class="meta"><span>${t?`Rekord: <b>${SH.esc(t.n)}</b> · ${SH.esc(t.l)}`:'Noch kein Rekord'}</span><span class="go">Spielen</span></div></div></a>`}
+function cards(){$('cards').innerHTML=SH.games.filter(g=>!g.school).map(card).join('');$('scards').innerHTML=SH.games.filter(g=>g.school).map(card).join('')}
 function list(b,hi){const l=SH.board(b);return l.length?l.map((e,i)=>`<li class="${i===hi?'me':''}"><b>${i+1}</b><span>${SH.esc(e.n)}</span><em>${SH.esc(e.l)}</em></li>`).join(''):'<li class="empty">Noch niemand eingetragen. Sei die Nummer 1!</li>'}
-function boards(){$('boards').innerHTML=SH.games.flatMap(g=>g.boards.map(b=>`<section class="bcard" style="--c:${g.color}"><h3>${SH.esc(b.name)}</h3><ol class="lb">${list(b.id,-1)}</ol>${SH.board(b.id).length?`<button class="clr" data-b="${b.id}">Liste leeren</button>`:''}</section>`)).join('')}
+const lbD={};
+function bcard(g,b){const d=lbD[b.id]||SH.getDiff(g.id),id=SH.bid(b.id,d);return`<section class="bcard" style="--c:${g.color}" data-base="${b.id}" data-g="${g.id}"><h3>${SH.esc(b.name)}</h3><div class="seg">${SH.diffs.map(x=>`<button data-ld="${x[0]}" aria-pressed="${x[0]===d}">${x[1]}</button>`).join('')}</div><ol class="lb">${list(id,-1)}</ol>${SH.board(id).length?`<button class="clr" data-b="${id}">Liste leeren</button>`:''}</section>`}
+function boards(){$('boards').innerHTML=SH.games.flatMap(g=>g.boards.map(b=>bcard(g,b))).join('')}
+$('boards').addEventListener('click',e=>{const t=e.target.closest('[data-ld]');if(!t)return;const sec=t.closest('.bcard');lbD[sec.dataset.base]=t.dataset.ld;SH.click();boards()});
 $('boards').addEventListener('click',e=>{const b=e.target.closest('.clr');if(!b)return;if(b.dataset.sure){SH.store.set('lb.'+b.dataset.b,[]);boards()}else{b.dataset.sure=1;b.textContent='Wirklich leeren? Nochmal tippen'}});
 const pv=[];
 function skins(){const cur=SH.skin(),f=SH.funken();
@@ -312,15 +334,16 @@ $('ff').addEventListener('submit',e=>{e.preventDefault();if(!fin)return;const r=
   const l=SH.board(r.board),en={n,s:r.score,l:r.label,d:Date.now()};l.push(en);l.sort((a,b)=>b.s-a.s||a.d-b.d);const top=l.slice(0,10);SH.store.set('lb.'+r.board,top);
   const at=top.indexOf(en);$('ff').hidden=true;$('fol').innerHTML=list(r.board,at);if(at>=0){SH.jingle();if(at===0)toast('Neuer Rekord!')}else toast('Diesmal nicht unter den besten 10');$('fagain').focus()});
 $('fagain').onclick=()=>{const a=fin&&fin.again;close();SH.click();a&&a()};
-$('fmenu').onclick=()=>{close();location.hash=''};
+$('fmenu').onclick=()=>{close();location.hash=curG&&curG.school?'schule':''};
 /* Navigation */
-function bestLine(g){const t=topOf(g.boards[0]);$('gbest').innerHTML=t?`Rekord<b>${SH.esc(t.n)} · ${SH.esc(t.l)}</b>`:''}
+function bestLine(g){const t=topOf(g.boards[0],g);$('gbest').innerHTML=t?`Rekord (${SH.dname(SH.getDiff(g.id))})<b>${SH.esc(t.n)} · ${SH.esc(t.l)}</b>`:''}
 function route(){const h=location.hash.slice(1);if(cur&&cur.stop)cur.stop();cur=null;close();
-  const g=SH.games.find(x=>x.id===h),v=g?'game':h==='bestenliste'?'lb':h==='skins'?'skins':'home';
-  for(const k of['home','game','lb','skins']){const el=$('v-'+k);el.hidden=k!==v;if(k===v){el.classList.remove('view');void el.offsetWidth;el.classList.add('view')}}
-  $('n-home').setAttribute('aria-current',v==='home'?'page':'false');$('n-skins').setAttribute('aria-current',v==='skins'?'page':'false');$('n-lb').setAttribute('aria-current',v==='lb'?'page':'false');
-  if(g){curG=g;$('v-game').style.setProperty('--c',g.color);$('gname').textContent=g.name;$('ghelp').innerHTML=g.help;bestLine(g);$('box').innerHTML='';cur=g.mount($('box'),api)||null;document.title=g.name+' · Pauls Spielhalle'}
+  const g=SH.games.find(x=>x.id===h),v=g?'game':h==='bestenliste'?'lb':h==='skins'?'skins':h==='schule'?'school':'home';
+  for(const k of['home','game','lb','skins','school']){const el=$('v-'+k);el.hidden=k!==v;if(k===v){el.classList.remove('view');void el.offsetWidth;el.classList.add('view')}}
+  $('n-home').setAttribute('aria-current',v==='home'?'page':'false');$('n-skins').setAttribute('aria-current',v==='skins'?'page':'false');$('n-lb').setAttribute('aria-current',v==='lb'?'page':'false');$('n-school').setAttribute('aria-current',v==='school'||(g&&g.school)?'page':'false');
+  if(g){curG=g;$('gback').href=g.school?'#schule':'#';$('v-game').style.setProperty('--c',g.color);$('gname').textContent=g.name;$('ghelp').innerHTML=g.help;bestLine(g);$('box').innerHTML='';cur=g.mount($('box'),api)||null;document.title=g.name+' · Pauls Spielhalle'}
   else{curG=null;document.title='Pauls Spielhalle';if(v==='lb')boards();else if(v==='skins')skins();else cards()}
+  SH.onDiff=g?()=>bestLine(g):null;
   if(SH.halle){if(v==='home')SH.halle.mount($('h3d'));else SH.halle.unmount()}
   window.scrollTo(0,0)}
 window.addEventListener('hashchange',route);

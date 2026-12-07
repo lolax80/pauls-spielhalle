@@ -1,7 +1,7 @@
 /* Hüpfkomet: Rhythmus-Läufer mit Flugabschnitten und Übungsmodus */
 {
 /*PHYS*/
-const T=40,PW=30,G=2600,JV=780,PADV=1060,FT=2600,FV=420,CEILH=7;
+const T=40,PW=30,G=2600,JV=780,PADV=1060,FT=1500,FV=300,CEILH=7;
 function buildLevel(segs){
   const H=8,rows=Array.from({length:H},()=>[]);
   for(const s of segs){const p=s.split('|').reverse();const n=Math.max(...p.map(r=>r.length));for(let h=0;h<H;h++)rows[h].push((p[h]||'').padEnd(n,'.'))}
@@ -88,11 +88,11 @@ const LEVELS=[
   '..............',
   '...^^^.......^^^........^........',
   '.......###......|....######.....|..##^^^^##......',
-  cols(['F......',...gap(5),...wall(1,3,2),...gap(3),...wall(3,5,2),...gap(3),...wall(0,2,2),...gap(3),...wall(4,6,2),...gap(3),...wall(2,3,2),...gap(3),...wall(4,5,2),...gap(3),...wall(1,2,2),...gap(5),'R......',...gap(6)]),
+  cols(['F......',...gap(5),...wall(1,3,2),...gap(5),...wall(3,5,2),...gap(5),...wall(0,2,2),...gap(6),...wall(4,6,2),...gap(5),...wall(2,3,2),...gap(5),...wall(4,5,2),...gap(5),...wall(1,2,2),...gap(5),'R......',...gap(6)]),
   '....^^....^^^......^^.......',
   '...o^^^^^.....o^^^^^.........',
   '.........##.........|......##.##.........|...##^^^^^^##......',
-  cols(['F......',...gap(5),...wall(3,4,3),...gap(4),...wall(0,1,2),...gap(6),...wall(5,6,2),...gap(5),...wall(2,3,2),...gap(4),'R......',...gap(6)]),
+  cols(['F......',...gap(5),...wall(3,4,3),...gap(5),...wall(0,1,2),...gap(6),...wall(4,6,2),...gap(6),...wall(2,3,2),...gap(5),'R......',...gap(6)]),
   '...^^^.....^^^......',
   '..................']}
 ];
@@ -120,6 +120,7 @@ SH.add({id:'huepfkomet',name:'Hüpfkomet',color:'#ff9548',tag:'5 Level · Rakete
  art:`<svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="a1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#24124f"/><stop offset=".6" stop-color="#a8357a"/><stop offset="1" stop-color="#ff8a3d"/></linearGradient><radialGradient id="a1b" cx=".35" cy=".35" r=".8"><stop offset="0" stop-color="#ffc06a"/><stop offset=".6" stop-color="#ff7a2f"/><stop offset="1" stop-color="#e2452a"/></radialGradient></defs><rect width="320" height="180" fill="url(#a1)"/><circle cx="240" cy="112" r="44" fill="#ffd27a"/><path d="M0 126 30 126 42 100 90 100 100 122 170 122 182 96 236 96 248 120 320 120 320 180 0 180Z" fill="#6b2a77"/><rect y="148" width="320" height="32" fill="#2a1550"/><rect y="148" width="320" height="3" fill="#9b6bff"/><g stroke="#0f5e5a" stroke-width="2" stroke-linejoin="round"><path d="M120 148 130 126 140 148Z" fill="#3fe0c5"/><path d="M140 148 150 126 160 148Z" fill="#3fe0c5"/><path d="M250 148 260 126 270 148Z" fill="#3fe0c5"/></g><rect x="190" y="124" width="24" height="24" rx="4" fill="#6a3fd1" stroke="#2b1260" stroke-width="2"/><path d="M40 92 8 84 12 94 0 98 14 102 8 110Z" fill="#ffd23f" opacity=".85"/><circle cx="62" cy="92" r="17" fill="url(#a1b)"/><ellipse cx="66" cy="88" rx="5" ry="6.5" fill="#fff"/><ellipse cx="74" cy="88" rx="4.5" ry="6" fill="#fff"/><circle cx="68" cy="89" r="2.6" fill="#2a1250"/><circle cx="75.5" cy="89" r="2.4" fill="#2a1250"/><path d="M66 98q5 4 10 0" stroke="#7a1f12" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg>`,
  mount(box,api){
   if(!document.getElementById('hkcss')){const st=document.createElement('style');st.id='hkcss';st.textContent=CSS;document.head.appendChild(st)}
+  SH.diffBar(box,'huepfkomet',d=>{dif=d;ui();newRun(true)});
   box.insertAdjacentHTML('beforeend',`<div class="hkc"><div class="seg" id="hkl"></div><div class="seg" id="hkm"><button data-m="0">Normal</button><button data-m="1">Übung</button></div></div>
 <div class="stage hks" id="hks" tabindex="0" aria-label="Spielfeld"><canvas id="hkc"></canvas>
 <div class="hud"><span id="hka">Versuch 1</span><div class="prog"><i id="hkb"></i><s id="hkr"></s></div><span id="hkp">0 %</span><button class="flag" id="hkf" hidden>Fähnchen</button><button id="hkz" aria-label="Pause">II</button></div>
@@ -129,7 +130,8 @@ SH.add({id:'huepfkomet',name:'Hüpfkomet',color:'#ff9548',tag:'5 Level · Rakete
   let practice=false,W=0,H=0,S=1,DPR=1,state='ready',P,parts=[],trail=[],camY=0,deadT=0,attempts=1,acc=0,last=0,raf=0,held=false,buf=0,checks=[],sessBest=0,gone=false;
   const stars=Array.from({length:60},()=>[Math.random(),Math.random()*.55,Math.random()*2+.6,Math.random()*6]);
   const VH=360,GY=300,AU={timer:0,next:0,i:0};
-  const bestOf=i=>SH.store.get('best'+i,0);
+  let dif=SH.getDiff('huepfkomet');const DF={l:.85,m:1,s:1.12};const spd=()=>LEVELS[lvl].speed*DF[dif];
+  const bestOf=i=>SH.store.get('best'+i+(dif==='m'?'':dif),0),setBest=(i,v)=>SH.store.set('best'+i+(dif==='m'?'':dif),v);
   /* Musik */
   const mtof=m=>440*2**((m-69)/12);
   const BASS=[[45,0,45,57,0,45,52,0,45,0,45,57,0,52,55,0],[41,0,41,53,0,41,48,0,43,0,43,55,0,50,47,0]];
@@ -158,7 +160,7 @@ SH.add({id:'huepfkomet',name:'Hüpfkomet',color:'#ff9548',tag:'5 Level · Rakete
     overlay('Pause','Kurz durchatmen.',b)}
   function resume(){q('hko').hidden=true;state='play';last=performance.now();music(true);stage.focus({preventScroll:true});loop()}
   function submit(){const p=sessBest;state='ready';music(false);sessBest=0;
-    api.finish({board:'hk'+lvl,boardName:'Hüpfkomet: '+LEVELS[lvl].name,score:p*1000,label:p+' % geschafft',headline:'Gut gekämpft!',funken:Math.floor(p/10)},()=>{newRun(true);start()})}
+    api.finish({board:SH.bid('hk'+lvl,dif),boardName:'Hüpfkomet: '+LEVELS[lvl].name+' · '+SH.dname(dif),score:p*1000,label:p+' % geschafft',headline:'Gut gekämpft!',funken:Math.floor(p/10)},()=>{newRun(true);start()})}
   function pct(){return Math.max(0,Math.min(100,Math.floor(P.x/built[lvl].end*100)))}
   function hud(){const p=pct();q('hkb').style.width=p+'%';q('hkp').textContent=p+' %'}
   function burst(x,y,n,cols,spd){for(let i=0;i<n;i++){const a=Math.random()*6.28,v=(Math.random()*.7+.3)*spd;parts.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v+spd*.3,life:.9,c:cols[i%cols.length],r:Math.random()*4+2})}}
@@ -166,13 +168,13 @@ SH.add({id:'huepfkomet',name:'Hüpfkomet',color:'#ff9548',tag:'5 Level · Rakete
   function unflag(){if(!practice||!checks.length)return;checks.pop();SH.tone(500,.08,'triangle',.06,300)}
   function win(){state='win';music(false);burst(P.x,P.y+60,70,['#3fe0c5','#ffd23f','#ff7a2f','#fff'],520);SH.jingle();
     if(practice){overlay('Übung geschafft!','Super! Traust du dich jetzt an den normalen Modus?',[['Normal spielen',()=>{practice=false;ui();newRun(true);start()}],['Nochmal üben',()=>{checks=[];newRun(true);start()},'ghost']]);return}
-    SH.store.set('best'+lvl,100);ui();
+    setBest(lvl,100);ui();
     const next=lvl<LEVELS.length-1?['Nächstes Level',()=>{lvl++;SH.store.set('lvl',lvl);ui();newRun(true);start()}]:null;
-    setTimeout(()=>api.finish({board:'hk'+lvl,boardName:'Hüpfkomet: '+LEVELS[lvl].name,score:100000+(999-Math.min(999,attempts)),label:'Geschafft im '+attempts+'. Versuch',headline:'Geschafft!',funken:30+lvl*20},()=>{newRun(true);start()},next),900)}
+    setTimeout(()=>api.finish({board:SH.bid('hk'+lvl,dif),boardName:'Hüpfkomet: '+LEVELS[lvl].name+' · '+SH.dname(dif),score:100000+(999-Math.min(999,attempts)),label:'Geschafft im '+attempts+'. Versuch',headline:'Geschafft!',funken:Math.round((30+lvl*20)*{l:.6,m:1,s:1.5}[dif])},()=>{newRun(true);start()},next),900)}
   function update(dt){
     const L=built[lvl];
     if(state==='play'){buf=Math.max(0,buf-dt);const wasG=P.g;P.jumped=0;P.pad=0;P.portal=0;
-      const res=step(P,held||buf>0,L,dt,LEVELS[lvl].speed);
+      const res=step(P,held||buf>0,L,dt,spd());
       if(P.jumped){buf=0;SH.tone(420,.12,'triangle',.1,820);P.sq=.75}
       if(P.pad)SH.tone(300,.25,'square',.07,1200);
       if(P.portal){SH.tone(P.portal==='fly'?500:900,.3,'sine',.12,P.portal==='fly'?1100:400);burst(P.x+15,P.y+15,24,P.portal==='fly'?['#3fe0c5','#fff']:['#ff9548','#fff'],300)}
@@ -181,7 +183,7 @@ SH.add({id:'huepfkomet',name:'Hüpfkomet',color:'#ff9548',tag:'5 Level · Rakete
       if(Math.random()<(P.m==='fly'?1:.7))trail.push({x:P.x+(P.m==='fly'?-4:6),y:P.y+(P.m==='fly'?9:15)+(Math.random()-.5)*10,life:.45,k:Math.random()<.5?0:1});
       const p=pct();if(!practice&&p>sessBest)sessBest=p;
       if(res==='dead'){state='dead';deadT=.75;SH.tone(220,.35,'sawtooth',.12,50);SH.hiss(.3,.25);music(false);burst(P.x+15,P.y+15,30,['#ff7a2f','#ffd23f','#fff'],380);
-        if(!practice&&p>bestOf(lvl)){SH.store.set('best'+lvl,p);ui()}}
+        if(!practice&&p>bestOf(lvl)){setBest(lvl,p);ui()}}
       if(res==='win')win();
       hud()}
     if(state==='dead'){deadT-=dt;if(deadT<=0){if(!practice)attempts++;reset();q('hka').textContent=practice?'Übung':'Versuch '+attempts;state='play';music(true);hud()}}

@@ -5,13 +5,14 @@ SH.add({id:'brecher',name:'Kristallbrecher',color:'#b07cff',
  boards:[{id:'brecher',name:'Kristallbrecher'}],
  art:`<svg viewBox="0 0 320 180"><defs><linearGradient id="bg3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1a0f3c"/><stop offset="1" stop-color="#3a1670"/></linearGradient></defs><rect width="320" height="180" fill="url(#bg3)"/><g stroke="#0e0828" stroke-width="2">${[0,1,2,3].map(r=>[0,1,2,3,4,5,6].map(k=>(r===2&&(k===2||k===3))||(r===3&&k===5)?'':`<rect x="${22+k*40}" y="${18+r*20}" width="36" height="16" rx="4" fill="${['#ff5f7e','#ff9548','#ffd23f','#3fe0c5'][r]}"/>`).join('')).join('')}</g><rect x="120" y="158" width="80" height="10" rx="5" fill="#ff7a2f"/><circle cx="178" cy="118" r="9" fill="#ffc06a"/><circle cx="181" cy="115" r="2.5" fill="#fff"/><path d="M178 118 150 146" stroke="#ffd23f" stroke-width="3" stroke-dasharray="4 6" opacity=".7"/></svg>`,
  mount(box,api){
-  const W=480,H=600,TOP=48,s=SH.stage(box,W,H,{vh:66}),COLS=['#ff5f7e','#ff9548','#ffd23f','#7be36a','#3fe0c5','#5aa8ff','#b07cff','#ff7ac0'];
+  let dif=SH.getDiff('brecher');SH.diffBar(box,'brecher',d=>{dif=d;reset()});
+  const W=480,H=600,TOP=48,s=SH.stage(box,W,H,{vh:62}),COLS=['#ff5f7e','#ff9548','#ffd23f','#7be36a','#3fe0c5','#5aa8ff','#b07cff','#ff7ac0'];
   let pad,ball,bricks,score,lives,lvl,state,last,raf,keys={l:0,r:0},parts=[],trail=[],banner=0,gone=false;
   function build(){bricks=[];const cols=8,bw=54,bh=22,g=4,x0=(W-(cols*bw+(cols-1)*g))/2,rows=Math.min(8,4+lvl);
     for(let r=0;r<rows;r++)for(let k=0;k<cols;k++){if(lvl>2&&(r+k)%5===0&&r>1)continue;const hp=(lvl>1&&r<Math.min(3,lvl-1))?2:1;bricks.push({x:x0+k*(bw+g),y:TOP+30+r*(bh+g),w:bw,h:bh,hp,col:COLS[r%COLS.length],pts:10+(rows-r)*5})}}
-  const speed=()=>Math.min(600,330+lvl*30);
+  const speed=()=>Math.min(640,(330+lvl*30)*{l:.85,m:1,s:1.15}[dif]);
   function serve(){ball={x:pad.x,y:pad.y-20,vx:0,vy:0,r:9,stuck:true}}
-  function reset(){pad={x:W/2,y:H-40,w:100,h:14,tx:W/2};score=0;lives=3;lvl=1;parts=[];trail=[];build();serve();state='ready';draw();
+  function reset(){pad={x:W/2,y:H-40,w:{l:130,m:100,s:78}[dif],h:14,tx:W/2};score=0;lives={l:5,m:3,s:2}[dif];lvl=1;parts=[];trail=[];build();serve();state='ready';draw();
     s.show('Kristallbrecher','Fahr mit dem Finger übers Spielfeld, um das Brett zu bewegen. Tippen schickt den Ball los.',[['Los geht’s!',start]])}
   function start(){s.hide();state='play';last=performance.now();banner=1.4;loop()}
   function launch(){if(state==='play'&&ball.stuck){const sp=speed(),a=Math.random()*.6-.3;ball.vx=Math.sin(a)*sp;ball.vy=-Math.cos(a)*sp;ball.stuck=false;SH.tone(440,.07,'triangle',.08,660)}}
@@ -36,7 +37,7 @@ SH.add({id:'brecher',name:'Kristallbrecher',color:'#b07cff',
           b.hp--;if(b.hp<=0){bricks.splice(j,1);score+=b.pts;burst(b.x+b.w/2,b.y+b.h/2,b.col,14);SH.tone(700+Math.random()*300,.08,'triangle',.08);SH.hiss(.06,.05)}else{SH.tone(380,.06,'square',.05);burst(ball.x,ball.y,'#fff',4)}break}}}
     if(ball.y>H+ball.r){lives--;SH.tone(300,.4,'sawtooth',.1,80);if(lives<=0)return over();serve()}
     if(!bricks.length){lvl++;build();serve();banner=1.6;SH.jingle();score+=100}}
-  function over(){state='over';draw();setTimeout(()=>{if(!gone&&state==='over')api.finish({board:'brecher',boardName:'Kristallbrecher',score,label:score+' Punkte · Level '+lvl,headline:lvl>2?'Super gespielt!':'Ball weg!',funken:Math.floor(score/60)},reset)},700)}
+  function over(){state='over';draw();setTimeout(()=>{if(!gone&&state==='over')api.finish({board:SH.bid('brecher',dif),boardName:'Kristallbrecher · '+SH.dname(dif),score,label:score+' Punkte · Level '+lvl,headline:lvl>2?'Super gespielt!':'Ball weg!',funken:Math.floor(score/60)},reset)},700)}
   function loop(){cancelAnimationFrame(raf);if(gone)return;raf=requestAnimationFrame(function f(now){if(gone)return;const dt=Math.min(.05,(now-last)/1000);last=now;update(dt);draw();if(state==='play'||parts.length)raf=requestAnimationFrame(f)})}
   function draw(){if(!pad)return;const c=s.c,t=performance.now()/1000,sk=SH.skin();s.begin();
     const bg=c.createLinearGradient(0,0,0,H);bg.addColorStop(0,'#160b36');bg.addColorStop(1,'#3a1670');c.fillStyle=bg;c.fillRect(0,0,W,H);

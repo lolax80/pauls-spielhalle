@@ -5,7 +5,8 @@ SH.add({id:'kloetzchen',name:'Klötzchenregen',color:'#3fe0c5',
  boards:[{id:'kloetzchen',name:'Klötzchenregen'}],
  art:`<svg viewBox="0 0 320 180"><rect width="320" height="180" fill="#1d1242"/><g stroke="#0e0828" stroke-width="2"><g fill="#3fe0c5"><rect x="100" y="150" width="20" height="20" rx="3"/><rect x="120" y="150" width="20" height="20" rx="3"/><rect x="140" y="150" width="20" height="20" rx="3"/><rect x="160" y="150" width="20" height="20" rx="3"/></g><g fill="#ff5f7e"><rect x="180" y="150" width="20" height="20" rx="3"/><rect x="200" y="150" width="20" height="20" rx="3"/><rect x="200" y="130" width="20" height="20" rx="3"/><rect x="220" y="130" width="20" height="20" rx="3"/></g><g fill="#ffd23f"><rect x="100" y="130" width="20" height="20" rx="3"/><rect x="120" y="130" width="20" height="20" rx="3"/><rect x="100" y="110" width="20" height="20" rx="3"/><rect x="120" y="110" width="20" height="20" rx="3"/></g><g fill="#b07cff"><rect x="150" y="40" width="20" height="20" rx="3"/><rect x="130" y="60" width="20" height="20" rx="3"/><rect x="150" y="60" width="20" height="20" rx="3"/><rect x="170" y="60" width="20" height="20" rx="3"/></g><g fill="#5aa8ff"><rect x="160" y="130" width="20" height="20" rx="3"/><rect x="140" y="130" width="20" height="20" rx="3"/><rect x="160" y="110" width="20" height="20" rx="3"/><rect x="160" y="90" width="20" height="20" rx="3"/></g></g><rect x="98" y="0" width="2" height="180" fill="#3fe0c5" opacity=".4"/><rect x="240" y="0" width="2" height="180" fill="#3fe0c5" opacity=".4"/><g fill="#fff" opacity=".7"><circle cx="40" cy="40" r="2"/><circle cx="280" cy="30" r="2"/><circle cx="60" cy="120" r="1.5"/><circle cx="290" cy="110" r="1.5"/></g></svg>`,
  mount(box,api){
-  const COLS=10,ROWS=20,C=28,SW=140,s=SH.stage(box,COLS*C+SW,ROWS*C,{vh:64});
+  let dif=SH.getDiff('kloetzchen');SH.diffBar(box,'kloetzchen',d=>{dif=d;state='gone2';reset()});
+  const COLS=10,ROWS=20,C=28,SW=140,s=SH.stage(box,COLS*C+SW,ROWS*C,{vh:60});
   const SHP=[[[1,1,1,1]],[[1,1],[1,1]],[[0,1,0],[1,1,1]],[[0,1,1],[1,1,0]],[[1,1,0],[0,1,1]],[[1,0,0],[1,1,1]],[[0,0,1],[1,1,1]]];
   const COL=['#3fe0c5','#ffd23f','#b07cff','#7be36a','#ff5f7e','#5aa8ff','#ff9548'];
   const rot=m=>m[0].map((_,i)=>m.map(r=>r[i]).reverse());
@@ -28,9 +29,9 @@ SH.add({id:'kloetzchen',name:'Klötzchenregen',color:'#3fe0c5',
       [0,4,7,12].slice(0,full.length+1).forEach((k,i)=>SH.tone(523*2**(k/12),.14,'triangle',.1,0,i*.06))}
     else SH.tone(150,.07,'sine',.15);
     acc=0;spawn()}
-  const gap=()=>Math.max(.06,.8-(lvl-1)*.07);
+  const gap=()=>dif==='l'?Math.max(.12,1.05-(lvl-1)*.05):dif==='s'?Math.max(.05,.45-(lvl-1)*.05):Math.max(.06,.8-(lvl-1)*.07);
   function over(){state='over';SH.tone(260,.6,'sawtooth',.1,60);draw();
-    setTimeout(()=>{if(!gone&&state==='over')api.finish({board:'kloetzchen',boardName:'Klötzchenregen',score,label:score+' Punkte · '+lines+' Reihen',headline:'Bis oben voll!',funken:lines*2},reset)},900)}
+    setTimeout(()=>{if(!gone&&state==='over')api.finish({board:SH.bid('kloetzchen',dif),boardName:'Klötzchenregen · '+SH.dname(dif),score,label:score+' Punkte · '+lines+' Reihen',headline:'Bis oben voll!',funken:Math.round(lines*{l:1.5,m:2,s:3}[dif])},reset)},900)}
   function loop(){cancelAnimationFrame(raf);if(gone)return;raf=requestAnimationFrame(function f(now){if(gone)return;const dt=Math.min(.1,(now-last)/1000);last=now;
     if(state==='play'){acc+=dt;const g=soft?Math.min(.04,gap()):gap();while(state==='play'&&acc>=g){acc-=g;down()}}
     for(const x of flash)x.t-=dt;flash=flash.filter(x=>x.t>0);shake=Math.max(0,shake-dt);

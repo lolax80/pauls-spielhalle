@@ -19,7 +19,7 @@ const NAMES=['Sonne','Mond','Stern','Herz','Tropfen','Blatt','Blitz','Kristall',
 SH.add({id:'paare',name:'Paarsuche',color:'#5aa8ff',
  desc:'Dreh zwei Karten um. Passen sie zusammen, bleiben sie offen. Finde alle Paare mit möglichst wenig Zügen.',
  help:'Tippe oder klicke auf eine Karte, um sie umzudrehen. Mit der Tastatur: <kbd>Tab</kbd> zum Wählen und <kbd>Enter</kbd> zum Umdrehen. Weniger Züge und weniger Zeit bringen einen besseren Platz.',
- boards:[{id:'paare16',name:'Paarsuche: 16 Karten'},{id:'paare24',name:'Paarsuche: 24 Karten'}],
+ boards:[{id:'paare',name:'Paarsuche'}],
  art:`<svg viewBox="0 0 320 180"><rect width="320" height="180" fill="#1b2d63"/><g transform="translate(70 40) rotate(-12)"><rect width="66" height="88" rx="10" fill="#7b4fd6" stroke="#fff" stroke-width="3"/><path d="${SP(33,44,14,6)}" fill="#ffd23f" opacity=".5"/></g><g transform="translate(130 30)"><rect width="66" height="88" rx="10" fill="#f6f0ff"/><g transform="translate(13 24) scale(1)">${'<path d="M20 34 6.5 20.5a8 8 0 0 1 13.5-10 8 8 0 0 1 13.5 10z" fill="#ff5f7e"/>'}</g></g><g transform="translate(196 44) rotate(12)"><rect width="66" height="88" rx="10" fill="#f6f0ff"/><g transform="translate(13 24)"><path d="M20 34 6.5 20.5a8 8 0 0 1 13.5-10 8 8 0 0 1 13.5 10z" fill="#ff5f7e"/></g></g></svg>`,
  mount(box,api){
   if(!document.getElementById('pcss')){const st=document.createElement('style');st.id='pcss';st.textContent=`
@@ -41,16 +41,16 @@ SH.add({id:'paare',name:'Paarsuche',color:'#5aa8ff',
 @keyframes pdone{50%{transform:rotateY(180deg) scale(1.08)}}
 .pc.x .in{animation:pshake .35s}
 @keyframes pshake{25%{translate:-5px}75%{translate:5px}}
-@media(max-width:600px){.pg.n24{--n:4!important}}`;document.head.appendChild(st)}
-  box.insertAdjacentHTML('beforeend',`<div class="pm"><div class="ptop"><div class="seg" id="pmd"><button data-n="16">16 Karten</button><button data-n="24">24 Karten</button></div><span class="sp"></span><div class="pst"><small>Züge</small><b id="pz">0</b></div><div class="pst"><small>Zeit</small><b id="pt">0 s</b></div><button class="ghost" id="pn">Neu</button></div><div class="pg" id="pg"></div></div>`);
+@media(max-width:600px){.pg.n24{--n:4!important}.ptop .diff{margin:0}}`;document.head.appendChild(st)}
+  box.insertAdjacentHTML('beforeend',`<div class="pm"><div class="ptop"><span id="pmd"></span><span class="sp"></span><div class="pst"><small>Züge</small><b id="pz">0</b></div><div class="pst"><small>Zeit</small><b id="pt">0 s</b></div><button class="ghost" id="pn">Neu</button></div><div class="pg" id="pg"></div></div>`);
   const q=id=>box.querySelector('#'+id),pg=q('pg');
-  let n=SH.store.get('paare',16)===24?24:16,cards,open=[],moves,found,t0,tm=0,lock=false,gone=false;
+  let dif=SH.getDiff('paare'),n={l:12,m:16,s:24}[dif],cards,open=[],moves,found,t0,tm=0,lock=false,gone=false;
   function deal(){clearInterval(tm);tm=0;t0=0;moves=0;found=0;open=[];lock=false;
     const k=n/2,ids=[...Array(12).keys()].sort(()=>Math.random()-.5).slice(0,k);cards=[...ids,...ids].sort(()=>Math.random()-.5);
     const sk=SH.skin(),cb=SH.skinCols(sk,0)[1];
-    pg.style.setProperty('--n',n===16?4:6);pg.className='pg n'+n;const nar=innerWidth<=600&&n===24;pg.style.width=`min(100%, ${n===16?'56vh':nar?'36vh':'78vh'})`;
+    n={l:12,m:16,s:24}[dif];pg.style.setProperty('--n',n===24?6:4);pg.className='pg n'+n;const nar=innerWidth<=600&&n===24;pg.style.width=`min(100%, ${n===12?'64vh':n===16?'56vh':nar?'36vh':'78vh'})`;
     pg.innerHTML=cards.map((s,i)=>`<button class="pc" data-i="${i}" style="--cb:${cb};animation:enter .4s ${i*25}ms backwards" aria-label="Karte ${i+1}, verdeckt"><span class="in"><span class="b"></span><span class="f">${svg(s)}</span></span></button>`).join('');
-    q('pmd').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.n===n));stat()}
+    stat()}
   function stat(){q('pz').textContent=moves;q('pt').textContent=(t0?Math.floor((Date.now()-t0)/1000):0)+' s'}
   function flip(b){if(lock||gone)return;const i=+b.dataset.i;if(b.classList.contains('o'))return;
     if(!t0){t0=Date.now();tm=setInterval(stat,500)}
@@ -58,10 +58,10 @@ SH.add({id:'paare',name:'Paarsuche',color:'#5aa8ff',
     if(open.length<2)return;moves++;stat();const[a,c]=open;open=[];
     if(cards[+a.dataset.i]===cards[+c.dataset.i]){a.classList.add('d');c.classList.add('d');found++;SH.tone(660,.12,'triangle',.1,1320);
       if(found===n/2){clearInterval(tm);const sec=Math.floor((Date.now()-t0)/1000);stat();SH.jingle();
-        setTimeout(()=>{if(!gone)api.finish({board:'paare'+n,boardName:'Paarsuche: '+n+' Karten',score:-(moves*1000+Math.min(999,sec)),label:moves+' Züge · '+sec+' s',headline:moves<=n*.75?'Super Gedächtnis!':'Alle gefunden!',funken:n===16?8:15},deal)},700)}}
+        setTimeout(()=>{if(!gone)api.finish({board:SH.bid('paare',dif),boardName:'Paarsuche · '+SH.dname(dif)+' ('+n+' Karten)',score:-(moves*1000+Math.min(999,sec)),label:moves+' Züge · '+sec+' s',headline:moves<=n*.75?'Super Gedächtnis!':'Alle gefunden!',funken:{12:5,16:8,24:15}[n]},deal)},700)}}
     else{lock=true;setTimeout(()=>{if(gone)return;for(const x of[a,c]){x.classList.add('x');x.classList.remove('o');x.setAttribute('aria-label','Karte '+(+x.dataset.i+1)+', verdeckt');setTimeout(()=>x.classList.remove('x'),400)}SH.tone(240,.08,'sine',.08);lock=false},800)}}
   pg.addEventListener('click',e=>{const b=e.target.closest('.pc');if(b)flip(b)});
-  q('pmd').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;SH.click();n=+b.dataset.n;SH.store.set('paare',n);deal()});
+  SH.diffBar(q('pmd'),'paare',d=>{dif=d;deal()});
   q('pn').onclick=()=>{SH.click();deal()};
   deal();
   return{stop(){gone=true;clearInterval(tm)}};
