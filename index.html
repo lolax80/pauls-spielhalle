@@ -121,6 +121,8 @@ input{font:800 17px Nunito;min-height:52px;border-radius:14px;border:2px solid v
 .clr{min-height:36px;font-size:13px;padding:0 12px;color:var(--soft);background:none}
 .skins{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,200px),1fr));gap:16px;padding-bottom:48px}
 .skin{background:var(--panel);border-radius:var(--r);padding:14px;box-shadow:var(--sh),inset 0 0 0 1px var(--line);display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center}
+.skin{position:relative;border-top:4px solid var(--rc,transparent)}.skin .rar{position:absolute;top:10px;left:10px;font-size:12px;font-weight:900;color:#1a1033;background:var(--rc);border-radius:99px;padding:2px 9px}.skin .cn{color:var(--soft);margin-top:-6px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 10px}.chip{min-height:40px;padding:0 14px;background:var(--panel);color:var(--soft);box-shadow:inset 0 0 0 1px var(--line);font-size:15px}.chip.on{background:#fff;color:#1a1033}.scount{color:var(--soft);margin:0 0 14px}
 .skin canvas{width:120px;height:120px}
 .skin h3{font-size:22px}
 .skin.on{box-shadow:var(--sh),inset 0 0 0 3px var(--mint)}
@@ -185,6 +187,7 @@ window.SH=(()=>{
     hero(c,x,y,r,sk,o={}){
       const t=o.t||0,[a,b,d]=SH.skinCols(sk,t),lk=o.look||[1,0];
       c.save();c.translate(x,y);
+      if(sk.ch&&sk.ch!=='komet'&&SH.chars&&SH.chars[sk.ch]){SH.chars[sk.ch](c,r,sk,o,t,[a,b,d],lk);c.restore();return}
       if(sk.hat==='stern'){c.strokeStyle='rgba(255,240,160,.9)';c.lineWidth=r*.12;c.beginPath();c.ellipse(0,-r*1.2,r*.62,r*.2,0,0,7);c.stroke()}
       if(sk.hat==='hoerner'){c.fillStyle='#3a0b0b';for(const s of[-1,1]){c.beginPath();c.moveTo(s*r*.5,-r*.7);c.quadraticCurveTo(s*r*.95,-r*1.25,s*r*.85,-r*1.5);c.quadraticCurveTo(s*r*.55,-r*1.1,s*r*.15,-r*.92);c.fill()}}
       const g=c.createRadialGradient(-r*.35,-r*.35,r*.1,0,0,r*1.1);g.addColorStop(0,a);g.addColorStop(.6,b);g.addColorStop(1,d);c.fillStyle=g;c.beginPath();c.arc(0,0,r,0,7);c.fill();
@@ -268,7 +271,9 @@ window.SH=(()=>{
 </main>
 
 <main class="wrap view" id="v-skins" hidden>
-<section class="hero"><div><h1>Skins</h1><p>Such dir deinen Look aus. Er gilt in Hüpfkomet, Wurmi, Kristallbrecher und Paarsuche. Neue Skins schaltest du mit Funken frei.</p></div></section>
+<section class="hero"><div><h1>Skins</h1><p>Such dir deinen Look aus. Du kannst ein Komet sein oder eine andere Figur: Roboter, Drache, Astronaut, Ninja-Katze, Geist oder UFO. Der Look gilt in allen Spielen. Je seltener, desto mehr Funken kostet er.</p></div></section>
+<div class="chips" id="schips" role="tablist" aria-label="Figuren"></div>
+<p class="scount" id="scount"></p>
 <div class="skins" id="skins"></div>
 </main>
 
@@ -280,18 +285,19 @@ window.SH=(()=>{
 <div class="row"><button class="play" id="fagain">Nochmal</button><button class="ghost" id="fx" hidden></button><button class="ghost" id="fmenu">Zur Spielhalle</button></div>
 </div></div>
 
-<script src="spiele/huepfkomet.js?v=8"></script>
-<script src="spiele/wurmi.js?v=8"></script>
-<script src="spiele/kloetzchen.js?v=8"></script>
-<script src="spiele/brecher.js?v=8"></script>
-<script src="spiele/verdoppler.js?v=8"></script>
-<script src="spiele/paare.js?v=8"></script>
-<script src="spiele/turbo.js?v=8"></script>
-<script src="spiele/klicker.js?v=8"></script>
-<script src="spiele/schule.js?v=8"></script>
-<script src="spiele/uebungen.js?v=8"></script>
-<script src="spiele/pruefung.js?v=8"></script>
-<script src="spiele/lernfoto.js?v=8"></script>
+<script src="spiele/figuren.js?v=9"></script>
+<script src="spiele/huepfkomet.js?v=9"></script>
+<script src="spiele/wurmi.js?v=9"></script>
+<script src="spiele/kloetzchen.js?v=9"></script>
+<script src="spiele/brecher.js?v=9"></script>
+<script src="spiele/verdoppler.js?v=9"></script>
+<script src="spiele/paare.js?v=9"></script>
+<script src="spiele/turbo.js?v=9"></script>
+<script src="spiele/klicker.js?v=9"></script>
+<script src="spiele/schule.js?v=9"></script>
+<script src="spiele/uebungen.js?v=9"></script>
+<script src="spiele/pruefung.js?v=9"></script>
+<script src="spiele/lernfoto.js?v=9"></script>
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -313,9 +319,13 @@ function boards(){$('boards').innerHTML=SH.games.flatMap(g=>g.boards.map(b=>bcar
 $('boards').addEventListener('click',e=>{const t=e.target.closest('[data-ld]');if(!t)return;const sec=t.closest('.bcard');lbD[sec.dataset.base]=t.dataset.ld;SH.click();boards()});
 $('boards').addEventListener('click',e=>{const b=e.target.closest('.clr');if(!b)return;if(b.dataset.sure){SH.store.set('lb.'+b.dataset.b,[]);boards()}else{b.dataset.sure=1;b.textContent='Wirklich leeren? Nochmal tippen'}});
 const pv=[];
-function skins(){const cur=SH.skin(),f=SH.funken();
-  $('skins').innerHTML=SH.skins.map(s=>{const own=SH.owns(s.id),on=s.id===cur.id;return`<div class="skin ${on?'on':''} ${own?'':'lock'}"><canvas width="240" height="240" data-s="${s.id}"></canvas><h3>${s.name}</h3>${on?'<button class="ghost" disabled>Ausgewählt</button>':own?`<button class="ghost" data-use="${s.id}">Auswählen</button>`:`<button class="gb" data-buy="${s.id}" ${f<s.cost?'disabled':''}>Freischalten · ${s.cost} Funken</button>`}</div>`}).join('');
+let skF='alle';
+function skins(){const cur=SH.skin(),f=SH.funken(),all=SH.skins,have=all.filter(s=>SH.owns(s.id)).length;
+  $('schips').innerHTML=[['alle','Alle']].concat(SH.chTypes||[]).map(([k,n])=>`<button class="chip ${skF===k?'on':''}" data-f="${k}" role="tab" aria-selected="${skF===k}">${n}</button>`).join('');
+  $('scount').textContent=have+' von '+all.length+' freigeschaltet';
+  $('skins').innerHTML=all.filter(s=>skF==='alle'||s.ch===skF).map(s=>{const own=SH.owns(s.id),on=s.id===cur.id,ra=SH.rarity?SH.rarity(s):{n:'',c:'#888'};return`<div class="skin ${on?'on':''} ${own?'':'lock'}" style="--rc:${ra.c}"><span class="rar">${ra.n}</span><canvas width="240" height="240" data-s="${s.id}"></canvas><h3>${s.name}</h3><small class="cn">${s.cn||''}</small>${on?'<button class="ghost" disabled>Ausgewählt</button>':own?`<button class="ghost" data-use="${s.id}">Auswählen</button>`:`<button class="gb" data-buy="${s.id}" ${f<s.cost?'disabled':''}>Freischalten · ${s.cost} Funken</button>`}</div>`}).join('');
   pv.length=0;$('skins').querySelectorAll('canvas').forEach(c=>pv.push([c,SH.skins.find(s=>s.id===c.dataset.s)]))}
+$('schips').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(b){skF=b.dataset.f;SH.click();skins()}});
 $('skins').addEventListener('click',e=>{const u=e.target.closest('[data-use]'),b=e.target.closest('[data-buy]');
   if(u){SH.store.set('skin',u.dataset.use);SH.click();skins()}
   if(b){const s=SH.skins.find(x=>x.id===b.dataset.buy),f=SH.funken();if(f<s.cost)return;SH.store.set('funken',f-s.cost);const o=SH.store.get('owned',['glut','eis']);o.push(s.id);SH.store.set('owned',o);SH.store.set('skin',s.id);SH.jingle();funk(true);toast(s.name+' freigeschaltet!');skins()}});
@@ -361,7 +371,7 @@ function route(){const h=location.hash.slice(1);if(cur&&cur.stop)cur.stop();cur=
   SH.onDiff=g?()=>bestLine(g):null;
   window.scrollTo(0,0)}
 window.addEventListener('hashchange',route);
-const BUILD={v:'8',t:'07.12.2026 20:45'};
+const BUILD={v:'9',t:'07.12.2026 20:47'};
 $('vnum').textContent=BUILD.v;$('vtime').textContent=BUILD.t;$('vtop').textContent='v'+BUILD.v;
 (function(){try{fetch('version.json?'+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(j=>{if(!j||!j.v||j.v===BUILD.v)return;
   const d=document.createElement('div');d.className='upd';d.setAttribute('role','status');d.innerHTML='Neue Version '+j.v+' ist da. <button>Jetzt laden</button>';
