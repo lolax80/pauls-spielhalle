@@ -315,20 +315,21 @@ window.SH=(()=>{
 <div class="row"><button class="play" id="fagain">Nochmal</button><button class="ghost" id="fx" hidden></button><button class="ghost" id="fmenu">Zur Spielhalle</button></div>
 </div></div>
 
-<script src="spiele/figuren.js?v=13"></script>
-<script src="spiele/huepfkomet.js?v=13"></script>
-<script src="spiele/wurmi.js?v=13"></script>
-<script src="spiele/kloetzchen.js?v=13"></script>
-<script src="spiele/brecher.js?v=13"></script>
-<script src="spiele/verdoppler.js?v=13"></script>
-<script src="spiele/paare.js?v=13"></script>
-<script src="spiele/turbo.js?v=13"></script>
-<script src="spiele/klicker.js?v=13"></script>
-<script src="spiele/kbot.js?v=13"></script>
-<script src="spiele/schule.js?v=13"></script>
-<script src="spiele/uebungen.js?v=13"></script>
-<script src="spiele/pruefung.js?v=13"></script>
-<script src="spiele/lernfoto.js?v=13"></script>
+<script src="spiele/figuren.js?v=14"></script>
+<script src="spiele/huepfkomet.js?v=14"></script>
+<script src="spiele/wurmi.js?v=14"></script>
+<script src="spiele/kloetzchen.js?v=14"></script>
+<script src="spiele/brecher.js?v=14"></script>
+<script src="spiele/verdoppler.js?v=14"></script>
+<script src="spiele/paare.js?v=14"></script>
+<script src="spiele/turbo.js?v=14"></script>
+<script src="spiele/klicker.js?v=14"></script>
+<script src="spiele/kbot.js?v=14"></script>
+<script src="spiele/parkour.js?v=14"></script>
+<script src="spiele/schule.js?v=14"></script>
+<script src="spiele/uebungen.js?v=14"></script>
+<script src="spiele/pruefung.js?v=14"></script>
+<script src="spiele/lernfoto.js?v=14"></script>
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -433,7 +434,7 @@ function route(){const h=location.hash.slice(1);if(cur&&cur.stop)cur.stop();cur=
   SH.onDiff=g?()=>bestLine(g):null;
   window.scrollTo(0,0)}
 window.addEventListener('hashchange',route);
-const BUILD={v:'13',t:'07.12.2026 21:04'};
+const BUILD={v:'14',t:'07.12.2026 21:07'};
 $('vnum').textContent=BUILD.v;$('vtime').textContent=BUILD.t;$('vtop').textContent='v'+BUILD.v;
 let verBusy=false,verShown=false;
 function checkVer(manual){if(verBusy||verShown)return;verBusy=true;
