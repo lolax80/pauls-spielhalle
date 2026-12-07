@@ -7,7 +7,7 @@ whenLink(()=>{SH.link.on('dstart',o=>{if(location.hash==='#duell'&&SH.link._duel
 const css=()=>{if(document.getElementById('dlcss'))return;const st=document.createElement('style');st.id='dlcss';st.textContent='.dlpad{display:flex;gap:12px;justify-content:center;margin-top:12px;touch-action:none;user-select:none;-webkit-user-select:none}.dlpad button{height:74px;flex:1;max-width:190px;font-size:32px;border-radius:20px;background:var(--panel);color:var(--ink);box-shadow:inset 0 0 0 2px var(--line),0 5px 0 rgba(0,0,0,.3);touch-action:none}.dlpad button.on{background:var(--ink);color:var(--panel);transform:translateY(3px)}';document.head.appendChild(st)};
 SH.add({id:'duell',name:'Funken-Duell',color:'#ff7a2f',tag:'Zu zweit',cat:'zweit',
  desc:'Pong zu zweit: Jeder spielt am eigenen Gerät, beide Geräte müssen gekoppelt sein. Wer zuerst fünf Punkte hat, gewinnt.',
- help:'Zuerst die beiden Geräte im Elternbereich koppeln. Dann öffnet eines das Duell und tippt auf „Duell starten“, das andere nimmt die Einladung an. Mit dem Finger auf dem Spielfeld ziehen oder ◀ ▶ benutzen, um den Schläger zu bewegen. Am Computer: Pfeile oder A und D.',
+ help:'Zuerst die beiden Geräte koppeln (Eltern-Kopplung im Elternbereich oder „Mit Freund spielen“ ohne PIN). Dann öffnet eines das Duell und tippt auf „Duell starten“, das andere nimmt die Einladung an. Mit dem Finger auf dem Spielfeld ziehen oder ◀ ▶ benutzen, um den Schläger zu bewegen. Am Computer: Pfeile oder A und D.',
  boards:[{id:'duell',name:'Funken-Duell'}],
  art:'<svg viewBox="0 0 320 180"><rect width="320" height="180" fill="#1a0f3c"/><path d="M0 90h320" stroke="#fff" stroke-opacity=".3" stroke-dasharray="10 10" stroke-width="3"/><rect x="110" y="18" width="100" height="12" rx="6" fill="#5aa8ff"/><rect x="110" y="150" width="100" height="12" rx="6" fill="#ff7a2f"/><circle cx="190" cy="85" r="9" fill="#ffd23f"/></svg>',
  mount(box,api){css();
@@ -15,8 +15,8 @@ SH.add({id:'duell',name:'Funken-Duell',color:'#ff7a2f',tag:'Zu zweit',cat:'zweit
   let mode='wait',host=false,gone=false,hold={L:0,R:0},keys={},drag=null,st={bx:W/2,by:H/2,vx:0,vy:0,hp:W/2,gp:W/2,hs:0,gs:0,ph:'wait'},dif=SH.getDiff('duell'),sendT=0,serveT=0,lastDir=1,done=false,t0=0,myX=W/2;
   const sp0={l:230,m:290,s:350};
   const PW=84,PH=12;
-  const peer=()=>L.peerRole==='kind'?'Pauls Gerät':L.peerRole==='eltern'?'Elterngerät':'das andere Gerät';
-  function wait(){mode='wait';if(L.state!=='connected'){s.show('Funken-Duell','Dafür müssen zwei Geräte gekoppelt sein. Das geht im Elternbereich unter „Geräte koppeln“.',[['Zurück',()=>{location.hash=''}]]);return}
+  const peer=()=>L.peerRole==='kind'?'Pauls Gerät':L.peerRole==='eltern'?'Elterngerät':L.peerRole==='freund'?'dem Freund':'dem anderen Gerät';
+  function wait(){mode='wait';if(L.state!=='connected'){s.show('Funken-Duell','Dafür müssen zwei Geräte gekoppelt sein. Das geht über „Mit Freund spielen“ im Ordner „Zu zweit“.',[['Zurück',()=>{location.hash=''}]]);return}
     s.show('Funken-Duell','Verbunden mit '+peer()+'. Wer zuerst 5 Punkte hat, gewinnt. Schwierigkeit gilt für den, der startet.',[['Duell starten',startHost],...(invite?[['Einladung annehmen',()=>guest(invite)]]:[])])}
   function startHost(){host=true;done=false;L.send({t:'dstart',dif});st={bx:W/2,by:H/2,vx:0,vy:0,hp:W/2,gp:W/2,hs:0,gs:0,ph:'play'};s.hide();mode='play';serveT=1;lastDir=1;s.show('Warte …','Das andere Gerät muss die Einladung annehmen.',[['Abbrechen',()=>{L.send({t:'dend',cancel:1});wait()}]]);mode='invited'}
   function guest(o){invite=null;banner(false);host=false;done=false;dif=o.dif||dif;L.send({t:'daccept'});st={bx:W/2,by:H/2,hp:W/2,gp:W/2,hs:0,gs:0,ph:'play'};s.hide();mode='play'}
