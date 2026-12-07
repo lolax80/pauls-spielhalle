@@ -11,3 +11,4 @@ Prüfungstrainer: Aufgabenpakete liegen als JSON in `pakete/` und sind in `paket
 Spielen: https://lolax80.github.io/pauls-spielhalle/
 
 Bestenliste, Funken und Skins werden im Browser des jeweiligen Geräts gespeichert.
+Geräte koppeln (Elternbereich): lib/ enthält qrcode-generator (MIT) und jsQR (Apache-2.0), siehe lib/README.txt.

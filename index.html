@@ -353,24 +353,25 @@ window.SH=(()=>{
 <div class="row"><button class="play" id="fagain">Nochmal</button><button class="ghost" id="fx" hidden></button><button class="ghost" id="fmenu">Zur Spielhalle</button></div>
 </div></div>
 
-<script src="spiele/figuren.js?v=20"></script>
-<script src="spiele/huepfkomet.js?v=20"></script>
-<script src="spiele/wurmi.js?v=20"></script>
-<script src="spiele/kloetzchen.js?v=20"></script>
-<script src="spiele/brecher.js?v=20"></script>
-<script src="spiele/verdoppler.js?v=20"></script>
-<script src="spiele/paare.js?v=20"></script>
-<script src="spiele/turbo.js?v=20"></script>
-<script src="spiele/klicker.js?v=20"></script>
-<script src="spiele/kbot.js?v=20"></script>
-<script src="spiele/parkour.js?v=20"></script>
-<script src="spiele/bau.js?v=20"></script>
-<script src="spiele/rennen.js?v=20"></script>
-<script src="spiele/jumprun.js?v=20"></script>
-<script src="spiele/schule.js?v=20"></script>
-<script src="spiele/uebungen.js?v=20"></script>
-<script src="spiele/pruefung.js?v=20"></script>
-<script src="spiele/lernfoto.js?v=20"></script>
+<script src="spiele/figuren.js?v=21"></script>
+<script src="spiele/huepfkomet.js?v=21"></script>
+<script src="spiele/wurmi.js?v=21"></script>
+<script src="spiele/kloetzchen.js?v=21"></script>
+<script src="spiele/brecher.js?v=21"></script>
+<script src="spiele/verdoppler.js?v=21"></script>
+<script src="spiele/paare.js?v=21"></script>
+<script src="spiele/turbo.js?v=21"></script>
+<script src="spiele/klicker.js?v=21"></script>
+<script src="spiele/kbot.js?v=21"></script>
+<script src="spiele/parkour.js?v=21"></script>
+<script src="spiele/bau.js?v=21"></script>
+<script src="spiele/rennen.js?v=21"></script>
+<script src="spiele/jumprun.js?v=21"></script>
+<script src="spiele/koppeln.js?v=21"></script>
+<script src="spiele/schule.js?v=21"></script>
+<script src="spiele/uebungen.js?v=21"></script>
+<script src="spiele/pruefung.js?v=21"></script>
+<script src="spiele/lernfoto.js?v=21"></script>
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -536,7 +537,7 @@ $('lockf').addEventListener('submit',async e=>{e.preventDefault();const m=$('loc
   if(ok){pFail=0;SH.store.set('lock',null);m.textContent='';$('lockpin').value='';$('lockf').hidden=true;$('lockeb').hidden=false;lockApply();route()}
   else{pFail++;$('lockpin').value='';if(pFail>=3){pLock=Date.now()+30000;pFail=0;m.textContent='Dreimal falsch. Bitte 30 Sekunden warten.'}else m.textContent='Falsche PIN.'}});
 setInterval(lockApply,15000);document.addEventListener('visibilitychange',lockApply);window.addEventListener('storage',lockApply);window.addEventListener('pageshow',lockApply);
-const BUILD={v:'20',t:'07.12.2026 21:29'};
+const BUILD={v:'21',t:'07.12.2026 21:34'};
 $('vnum').textContent=BUILD.v;$('vtime').textContent=BUILD.t;$('vtop').textContent='v'+BUILD.v;
 let verBusy=false,verShown=false;
 function checkVer(manual){if(verBusy||verShown)return;verBusy=true;
