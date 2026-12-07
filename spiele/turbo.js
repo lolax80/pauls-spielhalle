@@ -10,20 +10,29 @@ SH.add({id:'turbo',name:'Turbostraße',color:'#ff6b4a',tag:'Neu',
   const TCOL=['#5aa8ff','#7be36a','#b07cff','#ffd23f','#3fe0c5','#ff7ac0','#e8e4ff'];
   let lanes,RX,RW,player,cars,coins,speed,dist,coinN,lives,inv,nextRow,state,last,raf,parts=[],scroll=0,shake=0,gone=false;
   const laneX=i=>RX+RW/lanes*(i+.5);
-  function reset(){lanes=dif==='s'?4:3;RW=dif==='s'?320:300;RX=(W-RW)/2;player={lane:1,x:laneX(1),tilt:0};cars=[];coins=[];speed={l:250,m:320,s:380}[dif];dist=0;coinN=0;lives=dif==='l'?3:1;inv=0;nextRow=300;parts=[];state='ready';draw();
+  function reset(){lanes=dif==='s'?4:3;RW=dif==='s'?320:300;RX=(W-RW)/2;player={lane:1,x:laneX(1),tilt:0};cars=[];coins=[];speed={l:250,m:320,s:380}[dif];dist=0;coinN=0;lives=dif==='l'?3:1;inv=0;nextRow=300;safe=1;prevFree=[1];parts=[];state='ready';draw();
     s.show('Turbostraße','Tippe links oder rechts aufs Spielfeld, um die Spur zu wechseln. Weich den Autos aus und sammle Münzen!',[['Los geht’s!',start]])}
   function start(){s.hide();state='play';last=performance.now();loop()}
   function steer(d){if(state==='ready'){start();return}if(state!=='play')return;const nl=Math.max(0,Math.min(lanes-1,player.lane+d));if(nl!==player.lane){player.lane=nl;player.tilt=d*.18;SH.tone(360+nl*60,.05,'triangle',.05)}}
-  function spawn(){const n=1+(Math.random()<Math.min(.7,.25+dist/40000)?1:0)+(lanes===4&&Math.random()<.3?1:0),free=[...Array(lanes).keys()].sort(()=>Math.random()-.5),taken=free.slice(0,Math.min(n,lanes-1));
-    for(const l of taken)cars.push({lane:l,y:-CH,v:.45+Math.random()*.3,c:TCOL[Math.random()*TCOL.length|0]});
-    const fl=free.filter(l=>!taken.includes(l));if(fl.length&&Math.random()<.75){const l=fl[Math.random()*fl.length|0];for(let k=0;k<3;k++)coins.push({lane:l,y:-CH-k*46})}}
+  /*SPAWN*/
+  let safe=1,prevFree=null;
+  function spawn(){const n=1+(Math.random()<Math.min(.7,.25+dist/40000)?1:0)+(lanes===4&&Math.random()<.3?1:0),cnt=Math.min(n,lanes-1),all=[...Array(lanes).keys()];
+    let taken=[];
+    for(let tries=0;tries<40;tries++){const t=all.slice().sort(()=>Math.random()-.5).slice(0,tries<30?cnt:1),fr=all.filter(l=>!t.includes(l));
+      /* fair: von jeder freien Spur der letzten Reihe muss man eine freie Spur dieser Reihe (höchstens 1 daneben) erreichen */
+      if(!prevFree||prevFree.every(a=>fr.some(b=>Math.abs(a-b)<=1))){taken=t;break}}
+    const fl=all.filter(l=>!taken.includes(l));prevFree=fl;safe=fl[0];
+    for(const l of taken)cars.push({lane:l,y:-CH,v:.5,c:TCOL[Math.random()*TCOL.length|0]});
+    if(Math.random()<.75){const l=fl[Math.random()*fl.length|0];for(let k=0;k<3;k++)coins.push({lane:l,y:-CH-k*46})}}
+  function rowGap(){return Math.max(dif==='l'?300:240,speed*(dif==='s'?.62:.72),420-dist/100)}
+  /*ENDSPAWN*/
   function burst(x,y,col,n){for(let i=0;i<n;i++){const a=Math.random()*6.28,v=80+Math.random()*220;parts.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,life:.7,c:col})}}
   function update(dt){
     for(const p of parts){p.x+=p.vx*dt;p.y+=p.vy*dt;p.life-=dt}parts=parts.filter(p=>p.life>0);shake=Math.max(0,shake-dt);
     if(state!=='play')return;
     speed=Math.min(dif==='s'?760:680,speed+dt*({l:6,m:9,s:12}[dif]));dist+=speed*dt;scroll=(scroll+speed*dt)%80;inv=Math.max(0,inv-dt);
     player.x+=(laneX(player.lane)-player.x)*Math.min(1,dt*14);player.tilt*=Math.pow(.02,dt);
-    nextRow-=speed*dt;if(nextRow<=0){spawn();nextRow=Math.max(dif==='l'?220:170,300-dist/120)}
+    nextRow-=speed*dt;if(nextRow<=0){spawn();nextRow=rowGap()}
     for(const c of cars)c.y+=speed*(1-c.v)*dt;for(const o of coins)o.y+=speed*dt;
     cars=cars.filter(c=>c.y<H+CH);coins=coins.filter(o=>o.y<H+40&&!o.got);
     const px=player.x;
@@ -59,7 +68,7 @@ SH.add({id:'turbo',name:'Turbostraße',color:'#ff6b4a',tag:'Neu',
     c.fillStyle='rgba(255,255,255,.6)';c.font='800 13px Nunito, sans-serif';c.fillText(Math.round(speed/4)+' km/h',14,62)}
   function pause(){if(state!=='play')return;state='pause';s.show('Pause','',[['Weiter',resume]])}
   function resume(){s.hide();state='play';last=performance.now();loop()}
-  s.el.addEventListener('pointerdown',e=>{if(e.target.closest('.ov'))return;e.preventDefault();const p=s.pos(e);steer(p.x<W/2?-1:1)});
+  s.el.addEventListener('pointerdown',e=>{if(e.target.closest('.ov'))return;e.preventDefault();const p=s.pos(e);steer(p.x<W/2?-1:1)},{passive:false});s.el.style.touchAction='none';
   SH.pad(box,[['◀','l','links'],['▶','r','rechts']],k=>steer(k==='l'?-1:1));
   s.onfit=draw;reset();
   return{key(e,down){if(!down)return;const k={ArrowLeft:-1,KeyA:-1,ArrowRight:1,KeyD:1}[e.code];if(k){e.preventDefault();if(!e.repeat)steer(k)}else if(e.code==='Space'&&state==='ready'){e.preventDefault();start()}else if(e.code==='KeyP'||e.code==='Escape')state==='pause'?resume():pause()},

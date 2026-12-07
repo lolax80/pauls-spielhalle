@@ -70,9 +70,9 @@ SH.add({id:'kbot',name:'Kommando-Bot',color:'#5ad1ff',tag:'Programmieren',
   const stars=i=>(store()[i]|0);
   function chips(){q('kbl').innerHTML=LV.map((l,i)=>`<button data-l="${i}" class="${i===lvl?'on':''}" aria-label="Level ${i+1}: ${l.name}">${i+1}<small>${'★'.repeat(stars(i))||'&nbsp;'}</small></button>`).join('')}
   function load(i){lvl=Math.max(0,Math.min(LV.length-1,i));L=parse(LV[lvl]);prog=[];tgt=null;hist=[];uid=1;mode='edit';run=null;tpar=size(LV[lvl].sol);
-    limit=Math.ceil(tpar*{l:3,m:2,s:1.5}[dif]);if(L.jump===undefined)L.jump=0;
-    pose={x:L.sx,y:L.sy,a:L.d0*90,sc:1,sh:0};s.hide();chips();pal();draw0();info();renderProg();q('kbgo').textContent='▶ Start';q('kbtip').hidden=dif!=='l';
-    s.show('Level '+(lvl+1)+': '+L.name,'Bring den Roboter zur Flagge'+(L.cr.size?' und sammle alle '+L.cr.size+' Kristalle':'')+'. Du hast höchstens '+limit+' Blöcke.',[['Los geht’s',()=>s.hide()]])}
+    const fl=flat(LV[lvl].sol,[]).length;limit={l:Math.max(fl,Math.ceil(tpar*3)),m:Math.max(lvl<2?fl:0,tpar+2,Math.ceil((fl+tpar)/2)),s:Math.ceil(tpar*1.5)}[dif];if(L.jump===undefined)L.jump=0;
+    pose={x:L.sx,y:L.sy,a:L.d0*90,sc:1,sh:0};s.hide();chips();pal();draw0();info();renderProg();q('kbgo').textContent='▶ Start';q('kbtip').hidden=false;
+    s.show('Level '+(lvl+1)+': '+L.name,'Bring den Roboter zur Flagge'+(L.cr.size?' und sammle alle '+L.cr.size+' Kristalle':'')+'. Du hast höchstens '+limit+' Blöcke.'+(limit<fl?' Das sind weniger als Schritte, darum brauchst du 🔁 Wiederhole. Tippe auf „Tipp“, wenn du nicht weiterkommst.':' Du schaffst es auch ganz ohne Schleife.'),[['Los geht’s',()=>s.hide()]])}
   function pal(){q('kbpal').innerHTML=[['F','⬆','Vor'],['L','↺','Links'],['R','↻','Rechts']].concat(LV[lvl].jump?[['J','⤴','Sprung']]:[]).concat([['rep','🔁','Wiederhole']]).map(([k,i,n])=>`<button data-add="${k}"><i>${i}</i>${n}</button>`).join('')}
   function info(){q('kbi').innerHTML=`<span>Blöcke <b>${size(prog)}/${limit}</b></span><span>Kristalle <b>${run?run.got:0}/${L.cr.size}</b></span><span>Bestmarke <b>${tpar}</b></span>`}
   function findInfo(){const m=new Map();(function w(arr,par,dep){for(const n of arr){m.set(n.id,{n,arr,par,dep});if(n.t==='rep')w(n.c,n,dep+1)}})(prog,null,0);return m}

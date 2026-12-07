@@ -166,14 +166,26 @@ input{font:800 17px Nunito;min-height:52px;border-radius:14px;border:2px solid v
 #load s i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--mint),var(--gold));border-radius:9px;transition:width .3s}
 .toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:#1a0d38;font-weight:900;padding:12px 20px;border-radius:14px;z-index:60;box-shadow:var(--sh);animation:pop .3s;white-space:nowrap}
 .elt{text-align:center;margin:32px 0 6px}.elt a{color:var(--ink);font-size:16px;font-weight:800;text-decoration:none;padding:12px 20px;display:inline-block;border-radius:14px;background:rgba(255,255,255,.1);box-shadow:inset 0 0 0 1px var(--line)}.elt a:hover{background:rgba(255,255,255,.18)}.ver{text-align:center;color:var(--soft);font-size:14px;margin:8px 0 28px}.ver b{color:var(--ink)}.vtag{align-self:center;font-size:12px;color:var(--soft);opacity:.8;margin-left:8px;white-space:nowrap}.upd{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:60;background:#ffd23f;color:#1a1033;border-radius:16px;padding:12px 16px;font-weight:800;display:flex;gap:12px;align-items:center;box-shadow:0 8px 30px rgba(0,0,0,.45)}.upd button{min-height:40px;padding:0 14px;background:#1a1033;color:#fff}.nav .npar{margin-left:6px;box-shadow:inset 0 0 0 1px var(--line)}
+.lockov{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:14px;text-align:center;padding:calc(24px + env(safe-area-inset-top)) 24px calc(24px + env(safe-area-inset-bottom));background:radial-gradient(900px 500px at 50% 0,rgba(123,79,214,.5),transparent 60%),#140b2e;color:var(--ink)}
+.lockov[hidden]{display:none}.lockov h1{font:400 clamp(34px,9vw,60px) "Lilita One",Nunito;margin:0}.lockov p{margin:0;max-width:460px;color:var(--soft);font-size:18px}.lockov .moon{font-size:84px;line-height:1}
+.lockov .lt{font-weight:900;font-size:22px;color:#ffd23f}.lockov .lp{margin-top:18px;display:flex;flex-direction:column;gap:10px;align-items:center}.lockov .lp form{display:flex;gap:10px}.lockov .lp input{width:140px;font:inherit;font-size:20px;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.08);color:var(--ink)}
+.lockov .lmsg{min-height:22px;font-size:15px;color:#ff9ab0}.lockbtns{display:flex;gap:8px;flex-wrap:wrap}
 .pgate{display:flex;flex-direction:column;gap:12px;max-width:420px;margin:8px 0}.pgate label{font:400 28px "Lilita One",Nunito}.prow{display:flex;gap:10px}.prow input{flex:1;min-width:0;font:inherit;font-size:20px;padding:12px 14px;border-radius:12px;border:0;color:inherit;background:rgba(255,255,255,.08);box-shadow:inset 0 0 0 1px var(--line)}.pmsg{color:var(--soft);min-height:22px}.pnote{color:var(--soft);max-width:640px;margin:16px 0}
 @media(max-width:640px){.logo b{font-size:20px}.nav a{padding:0 10px;font-size:15px}.pad button{width:58px;height:58px}.top .wrap{gap:6px}}
 .allg{font-size:28px;margin:6px 0 16px}
 .diff{margin-inline:auto}
 .seg.diff button[aria-pressed=true][data-d=l]{background:var(--mint)}.seg.diff button[aria-pressed=true][data-d=s]{background:#ff5f7e;color:#fff}
 .bcard .seg{margin:4px 0 8px}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}button,a,summary,label{touch-action:manipulation}body{overscroll-behavior-y:none}
+.wrap{padding-left:max(4vw,16px,env(safe-area-inset-left));padding-right:max(4vw,16px,env(safe-area-inset-right))}
+@media(max-height:500px) and (orientation:landscape){
+ .ingame .top{display:none}.top{position:static}.top .wrap{min-height:0;padding-block:4px}.help{display:none}
+ #v-game .gbar{margin:6px 0}.stage{width:min(100%,calc((100svh - 175px) * var(--ar,1.6)))!important}
+ .lockov .moon{font-size:48px}.lockov h1{font-size:32px}.lockov p{font-size:15px}}
+@media(max-width:480px){.stage{width:min(100%,calc(66svh * var(--ar,1)))!important}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
+<div class="lockov" id="lockov" role="alertdialog" aria-labelledby="lockh" hidden><div class="moon">🌙</div><h1 id="lockh">Paul, zu viel gespielt!</h1><p>Die Spielhalle macht jetzt Pause. Geh mal raus, mach etwas anderes oder triff Freunde.</p><div class="lt" id="lockt"></div><div class="lp"><button class="btn ghost" id="lockeb" type="button">Eltern: entsperren</button><form id="lockf" hidden autocomplete="off"><input id="lockpin" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="8" aria-label="PIN" autocomplete="off"><button class="btn" type="submit">Entsperren</button></form><div class="lmsg" id="lockm" role="status"></div></div></div>
 <script>
 window.SH=(()=>{
   const st={get(k,d){try{const v=localStorage.getItem('spielhalle.'+k);return v===null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('spielhalle.'+k,JSON.stringify(v))}catch(e){}}};
@@ -234,7 +246,7 @@ window.SH=(()=>{
       c.restore()},
     star(c,x,y,r,col,rot=0){c.beginPath();for(let i=0;i<10;i++){const a=rot-Math.PI/2+i*Math.PI/5,rr=i%2?r*.45:r;c.lineTo(x+Math.cos(a)*rr,y+Math.sin(a)*rr)}c.closePath();c.fillStyle=col;c.fill()},
     stage(box,w,h,o={}){
-      const el=document.createElement('div');el.className='stage';el.tabIndex=0;el.style.aspectRatio=w+' / '+h;el.style.width=`min(100%, calc(${o.vh||68}vh * ${w/h}))`;
+      const el=document.createElement('div');el.className='stage';el.tabIndex=0;el.style.aspectRatio=w+' / '+h;el.style.setProperty('--ar',w/h);el.style.width=`min(100%, calc(${o.vh||68}vh * ${w/h}))`;
       el.innerHTML='<canvas></canvas><div class="ov" hidden><div><h3></h3><p></p><div class="row"></div></div></div>';box.appendChild(el);
       const cv=el.firstChild,c=cv.getContext('2d'),ov=el.querySelector('.ov');
       const s={el,cv,c,w,h,k:1,
@@ -285,7 +297,8 @@ window.SH=(()=>{
 <main class="wrap view" id="v-parent" hidden>
 <section class="hero"><div><h1>Elternbereich</h1><p id="pp">Dieser Bereich ist für Eltern. Gib die PIN ein, um weiterzukommen. Das ist nur ein Kinderschutz, damit Kinder nicht aus Versehen hier landen. Es ist keine echte Sicherheit.</p></div></section>
 <form class="pgate" id="pgate" autocomplete="off"><label for="pa" id="pq">PIN eingeben</label><div class="prow"><input id="pa" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="8" autocomplete="off" aria-label="PIN"><button class="btn" type="submit">Weiter</button></div><div class="pmsg" id="pmsg" role="status"></div></form>
-<div id="pin" hidden><div class="grid" id="pcards"></div><p class="pnote">Die Fotos gehen nirgendwohin, bis du im Teilen-Menü einen Empfänger wählst. Aus den Fotos baut Claude danach neue Lernpakete für den Prüfungstrainer.</p><p><a class="btn ghost" href="#" id="plock">Elternbereich sperren</a></p></div>
+<div id="pin" hidden><div class="grid" id="pcards"></div><section class="lockpanel"><h2>Spielhalle sperren</h2><p class="pnote">Für Paul erscheint dann „Zu viel gespielt“ und nichts ist spielbar. Entsperren geht nur mit der PIN. Die Sperre bleibt nach Neuladen und Neustart des Browsers. Das ist ein Kinderschutz im Browser: Wer die Website-Daten löscht oder ein anderes Gerät nutzt, kommt vorbei.</p><div class="lockbtns" id="lockbtns"><button class="btn" data-lk="30">30 Minuten</button><button class="btn" data-lk="60">1 Stunde</button><button class="btn" data-lk="morgen">Bis morgen</button><button class="btn ghost" data-lk="0">Bis ich entsperre</button></div></section>
+<p class="pnote">Die Fotos gehen nirgendwohin, bis du im Teilen-Menü einen Empfänger wählst. Aus den Fotos baut Claude danach neue Lernpakete für den Prüfungstrainer.</p><p><a class="btn ghost" href="#" id="plock">Elternbereich sperren</a></p></div>
 </main>
 
 <main class="wrap view" id="v-school" hidden>
@@ -315,21 +328,22 @@ window.SH=(()=>{
 <div class="row"><button class="play" id="fagain">Nochmal</button><button class="ghost" id="fx" hidden></button><button class="ghost" id="fmenu">Zur Spielhalle</button></div>
 </div></div>
 
-<script src="spiele/figuren.js?v=14"></script>
-<script src="spiele/huepfkomet.js?v=14"></script>
-<script src="spiele/wurmi.js?v=14"></script>
-<script src="spiele/kloetzchen.js?v=14"></script>
-<script src="spiele/brecher.js?v=14"></script>
-<script src="spiele/verdoppler.js?v=14"></script>
-<script src="spiele/paare.js?v=14"></script>
-<script src="spiele/turbo.js?v=14"></script>
-<script src="spiele/klicker.js?v=14"></script>
-<script src="spiele/kbot.js?v=14"></script>
-<script src="spiele/parkour.js?v=14"></script>
-<script src="spiele/schule.js?v=14"></script>
-<script src="spiele/uebungen.js?v=14"></script>
-<script src="spiele/pruefung.js?v=14"></script>
-<script src="spiele/lernfoto.js?v=14"></script>
+<script src="spiele/figuren.js?v=16"></script>
+<script src="spiele/huepfkomet.js?v=16"></script>
+<script src="spiele/wurmi.js?v=16"></script>
+<script src="spiele/kloetzchen.js?v=16"></script>
+<script src="spiele/brecher.js?v=16"></script>
+<script src="spiele/verdoppler.js?v=16"></script>
+<script src="spiele/paare.js?v=16"></script>
+<script src="spiele/turbo.js?v=16"></script>
+<script src="spiele/klicker.js?v=16"></script>
+<script src="spiele/kbot.js?v=16"></script>
+<script src="spiele/parkour.js?v=16"></script>
+<script src="spiele/bau.js?v=16"></script>
+<script src="spiele/schule.js?v=16"></script>
+<script src="spiele/uebungen.js?v=16"></script>
+<script src="spiele/pruefung.js?v=16"></script>
+<script src="spiele/lernfoto.js?v=16"></script>
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -423,18 +437,39 @@ $('pgate').addEventListener('submit',async e=>{e.preventDefault();
   if(ok){pFail=0;try{sessionStorage.setItem('sh.eltern','1')}catch(x){}parentView()}
   else{pFail++;if(pFail>=3){pLock=Date.now()+30000;pFail=0;parentView('Dreimal falsch. Bitte 30 Sekunden warten.')}else parentView('Falsche PIN.')}});
 $('plock').addEventListener('click',e=>{e.preventDefault();try{sessionStorage.removeItem('sh.eltern')}catch(x){}location.hash='';});
-function route(){const h=location.hash.slice(1);if(cur&&cur.stop)cur.stop();cur=null;close();
+function route(){const h=location.hash.slice(1);if(cur&&cur.stop)cur.stop();cur=null;close();if(typeof lockGet==='function'&&lockGet()&&(!lockGet().until||Date.now()<lockGet().until)){lockApply();return}
   const g=SH.games.find(x=>x.id===h);
   if(g&&g.parent&&!parentOK()){location.hash='eltern';return}
   const v=g?'game':h==='eltern'?'parent':h==='bestenliste'?'lb':h==='skins'?'skins':h==='schule'?'school':'home';
   for(const k of['home','game','lb','skins','school','parent']){const el=$('v-'+k);el.hidden=k!==v;if(k===v){el.classList.remove('view');void el.offsetWidth;el.classList.add('view')}}
   $('n-home').setAttribute('aria-current',v==='home'?'page':'false');$('n-skins').setAttribute('aria-current',v==='skins'?'page':'false');$('n-lb').setAttribute('aria-current',v==='lb'?'page':'false');$('n-school').setAttribute('aria-current',v==='school'||(g&&g.school)?'page':'false');$('n-par').setAttribute('aria-current',v==='parent'||(g&&g.parent)?'page':'false');
+  document.body.classList.toggle('ingame',!!g);
   if(g){curG=g;$('gback').href=g.hub?'#'+g.hub:g.school?'#schule':g.parent?'#eltern':'#';$('v-game').style.setProperty('--c',g.color);$('gname').textContent=g.name;$('ghelp').innerHTML=g.help;bestLine(g);$('box').innerHTML='';cur=g.mount($('box'),api)||null;document.title=g.name+' · Pauls Spielhalle'}
   else{curG=null;document.title=v==='parent'?'Elternbereich · Pauls Spielhalle':'Pauls Spielhalle';if(v==='parent')parentView();else if(v==='lb')boards();else if(v==='skins')skins();else cards()}
   SH.onDiff=g?()=>bestLine(g):null;
   window.scrollTo(0,0)}
 window.addEventListener('hashchange',route);
-const BUILD={v:'14',t:'07.12.2026 21:07'};
+/* Sperre */
+const lockEl=$('lockov');let lockT=0;
+function lockGet(){const l=SH.store.get('lock',null);return l&&typeof l==='object'?l:null}
+function lockApply(){const l=lockGet();let on=!!l;
+  if(l&&l.until&&Date.now()>=l.until){SH.store.set('lock',null);on=false;setTimeout(route,0)}
+  lockEl.hidden=!on;for(const e of document.querySelectorAll('header,main,footer,.upd'))e.inert=on;
+  if(on){if(cur&&cur.stop){try{cur.stop()}catch(x){}cur=null;$('box').innerHTML=''}if(!/^#?$/.test(location.hash)){}
+    const t=$('lockt');if(l.until){const m=Math.max(1,Math.ceil((l.until-Date.now())/60000));t.textContent=m>=120?'Noch etwa '+Math.round(m/60)+' Stunden Pause':'Noch '+m+' Minuten Pause'}else t.textContent='Eltern schalten wieder frei'}}
+function lockSet(k){const n=new Date();let until=0;if(k==='morgen'){const d=new Date(n);d.setDate(d.getDate()+1);d.setHours(7,0,0,0);until=d.getTime()}else if(+k>0)until=Date.now()+(+k)*60000;
+  SH.store.set('lock',{since:Date.now(),until});try{sessionStorage.removeItem('sh.eltern')}catch(x){}location.hash='';lockApply()}
+$('lockbtns').addEventListener('click',e=>{const b=e.target.closest('[data-lk]');if(b)lockSet(b.dataset.lk)});
+$('lockeb').onclick=()=>{$('lockf').hidden=false;$('lockeb').hidden=true;$('lockpin').focus()};
+$('lockf').addEventListener('submit',async e=>{e.preventDefault();const m=$('lockm');
+  if(Date.now()<pLock){m.textContent='Bitte kurz warten und dann nochmal versuchen.';return}
+  const v=$('lockpin').value.trim();if(!v)return;m.textContent='Prüfe …';
+  if(!(window.crypto&&crypto.subtle)){m.textContent='Dieser Browser kann die PIN nicht prüfen.';return}
+  let ok=false;try{ok=await pinOK(v)}catch(x){}
+  if(ok){pFail=0;SH.store.set('lock',null);m.textContent='';$('lockpin').value='';$('lockf').hidden=true;$('lockeb').hidden=false;lockApply();route()}
+  else{pFail++;$('lockpin').value='';if(pFail>=3){pLock=Date.now()+30000;pFail=0;m.textContent='Dreimal falsch. Bitte 30 Sekunden warten.'}else m.textContent='Falsche PIN.'}});
+setInterval(lockApply,15000);document.addEventListener('visibilitychange',lockApply);window.addEventListener('storage',lockApply);window.addEventListener('pageshow',lockApply);
+const BUILD={v:'16',t:'07.12.2026 21:15'};
 $('vnum').textContent=BUILD.v;$('vtime').textContent=BUILD.t;$('vtop').textContent='v'+BUILD.v;
 let verBusy=false,verShown=false;
 function checkVer(manual){if(verBusy||verShown)return;verBusy=true;
@@ -442,7 +477,7 @@ function checkVer(manual){if(verBusy||verShown)return;verBusy=true;
     if(!j||!j.v||String(j.v)===BUILD.v){if(manual)toast('Du hast die neueste Version ('+BUILD.v+').');return}
     verShown=true;const d=document.createElement('div');d.className='upd';d.setAttribute('role','status');d.innerHTML='Neue Version '+j.v+' ist da. <button>Jetzt laden</button>';
     d.querySelector('button').onclick=()=>{location.href=location.pathname+'?v='+encodeURIComponent(j.v)+'&t='+Date.now()+location.hash};document.body.appendChild(d)}).catch(()=>{verBusy=false;if(manual)toast('Prüfen ging nicht. Bist du online?')})}
-checkVer();
+lockApply();checkVer();
 setInterval(checkVer,120000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkVer()});
 window.addEventListener('focus',()=>checkVer());
