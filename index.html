@@ -136,6 +136,8 @@ input{font:800 17px Nunito;min-height:52px;border-radius:14px;border:2px solid v
 #load s{display:block;width:180px;height:8px;border-radius:9px;background:rgba(255,255,255,.12);overflow:hidden;margin:auto}
 #load s i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--mint),var(--gold));border-radius:9px;transition:width .3s}
 .toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:#1a0d38;font-weight:900;padding:12px 20px;border-radius:14px;z-index:60;box-shadow:var(--sh);animation:pop .3s;white-space:nowrap}
+.elt{text-align:center;margin:28px 0 8px}.elt a{color:var(--soft);font-size:13px;opacity:.55;text-decoration:none;padding:10px 14px;display:inline-block}.elt a:hover{opacity:1;text-decoration:underline}
+.pgate{display:flex;flex-direction:column;gap:12px;max-width:420px;margin:8px 0}.pgate label{font:400 28px "Lilita One",Nunito}.prow{display:flex;gap:10px}.prow input{flex:1;min-width:0;font:inherit;font-size:20px;padding:12px 14px;border-radius:12px;border:0;color:inherit;background:rgba(255,255,255,.08);box-shadow:inset 0 0 0 1px var(--line)}.pmsg{color:var(--soft);min-height:22px}.pnote{color:var(--soft);max-width:640px;margin:16px 0}
 @media(max-width:640px){.logo b{font-size:20px}.nav a{padding:0 10px;font-size:15px}.pad button{width:58px;height:58px}.top .wrap{gap:6px}}
 .allg{font-size:28px;margin:6px 0 16px}
 .diff{margin-inline:auto}
@@ -239,12 +241,19 @@ window.SH=(()=>{
 <main class="wrap view" id="v-home">
 <section class="hero"><div><h1>Was spielen wir heute?</h1><p>Sammle in jedem Spiel Funken und schalte damit neue Skins frei. Nach jeder Runde kannst du dich in die Bestenliste eintragen.</p></div></section>
 <div class="grid" id="cards"></div>
+<p class="elt"><a href="#eltern">Eltern</a></p>
 </main>
 
 <main class="wrap view" id="v-game" hidden>
 <div class="gbar"><a class="btn ghost" href="#" id="gback">← Zurück</a><h2 id="gname"></h2><div class="best" id="gbest"></div></div>
 <div id="box"></div>
 <p class="help" id="ghelp"></p>
+</main>
+
+<main class="wrap view" id="v-parent" hidden>
+<section class="hero"><div><h1>Elternbereich</h1><p id="pp">Dieser Bereich ist für Eltern. Löse die Aufgabe, um weiterzukommen. Das ist nur ein Schutz, damit Kinder nicht aus Versehen hier landen. Es ist keine echte Sicherheit.</p></div></section>
+<form class="pgate" id="pgate" autocomplete="off"><label for="pa" id="pq"></label><div class="prow"><input id="pa" inputmode="numeric" pattern="[0-9]*" aria-label="Antwort"><button class="btn" type="submit">Weiter</button></div><div class="pmsg" id="pmsg" role="status"></div></form>
+<div id="pin" hidden><div class="grid" id="pcards"></div><p class="pnote">Die Fotos gehen nirgendwohin, bis du im Teilen-Menü einen Empfänger wählst. Aus den Fotos baut Claude danach neue Lernpakete für den Prüfungstrainer.</p><p><a class="btn ghost" href="#" id="plock">Elternbereich sperren</a></p></div>
 </main>
 
 <main class="wrap view" id="v-school" hidden>
@@ -280,6 +289,7 @@ window.SH=(()=>{
 <script src="spiele/klicker.js"></script>
 <script src="spiele/schule.js"></script>
 <script src="spiele/pruefung.js"></script>
+<script src="spiele/lernfoto.js"></script>
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -292,8 +302,8 @@ function funk(bump){$('fk').textContent=SH.funken();if(bump){$('funk').classList
 function toast(t){const d=document.createElement('div');d.className='toast';d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),2200)}
 function topOf(b,g){if(!b)return null;const d=g?SH.getDiff(g.id):'m';const l=SH.board(SH.bid(b.id,d));return l[0]}
 function card(g,i){const t=topOf(g.boards[0],g);
-  return`<a class="card" href="#${g.id}" style="--c:${g.color};animation-delay:${i*60}ms"><div class="art">${g.art}${g.tag?`<span class="tag">${g.tag}</span>`:''}</div><div class="ct"><h3>${g.name}</h3><p>${g.desc}</p><div class="meta"><span>${t?`Rekord: <b>${SH.esc(t.n)}</b> · ${SH.esc(t.l)}`:g.boards.length?'Noch kein Rekord':'Eigener Stoff aus deiner Schule'}</span><span class="go">Spielen</span></div></div></a>`}
-function cards(){$('cards').innerHTML=SH.games.filter(g=>!g.school).map(card).join('');$('scards').innerHTML=SH.games.filter(g=>g.school).map(card).join('')}
+  return`<a class="card" href="#${g.id}" style="--c:${g.color};animation-delay:${i*60}ms"><div class="art">${g.art}${g.tag?`<span class="tag">${g.tag}</span>`:''}</div><div class="ct"><h3>${g.name}</h3><p>${g.desc}</p><div class="meta"><span>${t?`Rekord: <b>${SH.esc(t.n)}</b> · ${SH.esc(t.l)}`:g.boards.length?'Noch kein Rekord':g.parent?'Nur für Eltern':'Eigener Stoff aus deiner Schule'}</span><span class="go">${g.parent?'Öffnen':'Spielen'}</span></div></div></a>`}
+function cards(){$('cards').innerHTML=SH.games.filter(g=>!g.school&&!g.parent).map(card).join('');$('scards').innerHTML=SH.games.filter(g=>g.school).map(card).join('');const pc=$('pcards');if(pc)pc.innerHTML=SH.games.filter(g=>g.parent).map(card).join('')}
 function list(b,hi){const l=SH.board(b);return l.length?l.map((e,i)=>`<li class="${i===hi?'me':''}"><b>${i+1}</b><span>${SH.esc(e.n)}</span><em>${SH.esc(e.l)}</em></li>`).join(''):'<li class="empty">Noch niemand eingetragen. Sei die Nummer 1!</li>'}
 const lbD={};
 function bcard(g,b){const d=lbD[b.id]||SH.getDiff(g.id),id=SH.bid(b.id,d);return`<section class="bcard" style="--c:${g.color}" data-base="${b.id}" data-g="${g.id}"><h3>${SH.esc(b.name)}</h3><div class="seg">${SH.diffs.map(x=>`<button data-ld="${x[0]}" aria-pressed="${x[0]===d}">${x[1]}</button>`).join('')}</div><ol class="lb">${list(id,-1)}</ol>${SH.board(id).length?`<button class="clr" data-b="${id}">Liste leeren</button>`:''}</section>`}
@@ -322,12 +332,20 @@ $('fagain').onclick=()=>{const a=fin&&fin.again;close();SH.click();a&&a()};
 $('fmenu').onclick=()=>{close();location.hash=curG&&curG.school?'schule':''};
 /* Navigation */
 function bestLine(g){const t=topOf(g.boards[0],g);$('gbest').innerHTML=t?`Rekord (${SH.dname(SH.getDiff(g.id))})<b>${SH.esc(t.n)} · ${SH.esc(t.l)}</b>`:''}
+function parentOK(){try{return sessionStorage.getItem('sh.eltern')==='1'}catch(e){return false}}
+let pAns=0;
+function parentView(wrong){cards();const ok=parentOK();$('pgate').hidden=ok;$('pp').hidden=ok;$('pin').hidden=!ok;
+  if(!ok){const a=13+Math.floor(Math.random()*17),b=12+Math.floor(Math.random()*12);pAns=a*b;$('pq').textContent='Was ist '+a+' × '+b+'?';$('pa').value='';$('pmsg').textContent=wrong?'Nicht ganz. Hier ist eine neue Aufgabe.':''}}
+$('pgate').addEventListener('submit',e=>{e.preventDefault();if(+$('pa').value===pAns){try{sessionStorage.setItem('sh.eltern','1')}catch(x){}parentView()}else parentView(true)});
+$('plock').addEventListener('click',e=>{e.preventDefault();try{sessionStorage.removeItem('sh.eltern')}catch(x){}location.hash='';});
 function route(){const h=location.hash.slice(1);if(cur&&cur.stop)cur.stop();cur=null;close();
-  const g=SH.games.find(x=>x.id===h),v=g?'game':h==='bestenliste'?'lb':h==='skins'?'skins':h==='schule'?'school':'home';
-  for(const k of['home','game','lb','skins','school']){const el=$('v-'+k);el.hidden=k!==v;if(k===v){el.classList.remove('view');void el.offsetWidth;el.classList.add('view')}}
+  const g=SH.games.find(x=>x.id===h);
+  if(g&&g.parent&&!parentOK()){location.hash='eltern';return}
+  const v=g?'game':h==='eltern'?'parent':h==='bestenliste'?'lb':h==='skins'?'skins':h==='schule'?'school':'home';
+  for(const k of['home','game','lb','skins','school','parent']){const el=$('v-'+k);el.hidden=k!==v;if(k===v){el.classList.remove('view');void el.offsetWidth;el.classList.add('view')}}
   $('n-home').setAttribute('aria-current',v==='home'?'page':'false');$('n-skins').setAttribute('aria-current',v==='skins'?'page':'false');$('n-lb').setAttribute('aria-current',v==='lb'?'page':'false');$('n-school').setAttribute('aria-current',v==='school'||(g&&g.school)?'page':'false');
-  if(g){curG=g;$('gback').href=g.school?'#schule':'#';$('v-game').style.setProperty('--c',g.color);$('gname').textContent=g.name;$('ghelp').innerHTML=g.help;bestLine(g);$('box').innerHTML='';cur=g.mount($('box'),api)||null;document.title=g.name+' · Pauls Spielhalle'}
-  else{curG=null;document.title='Pauls Spielhalle';if(v==='lb')boards();else if(v==='skins')skins();else cards()}
+  if(g){curG=g;$('gback').href=g.school?'#schule':g.parent?'#eltern':'#';$('v-game').style.setProperty('--c',g.color);$('gname').textContent=g.name;$('ghelp').innerHTML=g.help;bestLine(g);$('box').innerHTML='';cur=g.mount($('box'),api)||null;document.title=g.name+' · Pauls Spielhalle'}
+  else{curG=null;document.title=v==='parent'?'Elternbereich · Pauls Spielhalle':'Pauls Spielhalle';if(v==='parent')parentView();else if(v==='lb')boards();else if(v==='skins')skins();else cards()}
   SH.onDiff=g?()=>bestLine(g):null;
   window.scrollTo(0,0)}
 window.addEventListener('hashchange',route);
