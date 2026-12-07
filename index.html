@@ -61,6 +61,14 @@ button:focus-visible,a:focus-visible,input:focus-visible,[tabindex]:focus-visibl
 .cat h2{font:400 26px "Lilita One",Nunito;margin:10px 0 12px;display:flex;gap:10px;align-items:center}.cat h2 small{font:700 14px Nunito;color:var(--soft)}.cat .grid{padding-bottom:26px}
 .thumbs{display:flex;gap:6px;align-items:center;margin-left:auto}.thumbs button{min-height:44px;min-width:48px;padding:0 10px;font-size:22px;background:var(--panel);box-shadow:inset 0 0 0 1px var(--line);filter:grayscale(.7);opacity:.8}.thumbs button.on{background:#fff;filter:none;opacity:1;transform:scale(1.08)}.thumbs.big{justify-content:center;margin:10px 0}.thumbs.big span{font-weight:800;color:var(--soft);margin-right:6px}
 .stl{display:grid;grid-template-columns:minmax(0,1fr) auto auto auto;gap:6px 14px;margin:8px 0 14px;font-size:15px;align-items:center}.stl b{color:var(--ink)}.stl .h{color:var(--soft);font-size:12px;text-transform:uppercase;letter-spacing:1px}#sttext{width:100%;margin-top:10px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.06);color:var(--ink);font:inherit;font-size:14px;padding:10px}
+.hh{padding-bottom:6px}.hh h1{font-size:clamp(28px,6vw,44px)}.searchbar{margin:4px 0 14px}.searchbar input{width:100%;font:inherit;font-size:17px;padding:13px 16px;border-radius:16px;border:1px solid var(--line);background:var(--panel);color:var(--ink)}
+.qkrow{display:flex;gap:10px;overflow-x:auto;scrollbar-width:none;margin:0 -2px 16px;padding:2px;-webkit-overflow-scrolling:touch}.qkrow::-webkit-scrollbar{display:none}.qk{flex:none;min-width:150px;display:flex;flex-direction:column;gap:2px;padding:12px 16px;border-radius:18px;background:var(--panel);box-shadow:inset 0 0 0 2px var(--c),var(--sh);text-decoration:none;color:var(--ink)}.qk span{font-size:12px;color:var(--soft);font-weight:800}.qk b{font:400 20px "Lilita One",Nunito}.qk.nw{background:linear-gradient(135deg,rgba(255,210,63,.25),var(--panel))}
+.tiles{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;padding-bottom:40px}@media(min-width:700px){.tiles{grid-template-columns:repeat(3,1fr);gap:16px}}
+.tile{display:flex;flex-direction:column;gap:2px;padding:18px 16px;min-height:132px;border-radius:22px;background:var(--panel);box-shadow:var(--sh),inset 0 0 0 1px var(--line);text-decoration:none;color:var(--ink);transition:transform .12s}.tile:active{transform:scale(.97)}.tile .ti{font-size:44px;line-height:1.1}.tile b{font:400 21px "Lilita One",Nunito;line-height:1.1;margin-top:6px}.tile small{color:var(--soft);font-weight:700}.tile em{font-style:normal;color:#e0a800;font-weight:900}
+.clist{display:grid;grid-template-columns:1fr;gap:10px}@media(min-width:760px){.clist{grid-template-columns:1fr 1fr}}
+.cc{display:flex;align-items:center;gap:12px;padding:8px 12px 8px 8px;border-radius:18px;background:var(--panel);box-shadow:inset 0 0 0 1px var(--line),var(--sh);text-decoration:none;color:var(--ink);min-height:76px}.cc:active{transform:scale(.98)}.cart{flex:none;width:104px;aspect-ratio:16/9;border-radius:12px;overflow:hidden;position:relative;background:var(--bg2)}.cart svg{position:absolute;inset:0;width:100%;height:100%}.cbody{flex:1;display:flex;flex-direction:column;min-width:0}.cbody b{font:400 21px "Lilita One",Nunito;color:var(--c);line-height:1.1}.cbody small{color:var(--soft);font-size:13px;font-weight:700}.cgo{flex:none;width:40px;height:40px;border-radius:50%;background:var(--c);color:#1a1033;display:grid;place-items:center;font-size:14px}
+.newb.s{position:static;display:inline-block;font-size:10px;padding:1px 7px;margin-left:6px;vertical-align:middle;animation:none}
+html[data-theme=light] .cbody b{filter:brightness(.72) saturate(1.2)}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:20px;padding-bottom:48px}
 .card{position:relative;border-radius:var(--r);background:var(--panel);box-shadow:var(--sh),inset 0 0 0 1px var(--line);overflow:hidden;display:flex;flex-direction:column;text-decoration:none;color:var(--ink);transition:transform .25s cubic-bezier(.2,.8,.2,1),box-shadow .25s;animation:enter .5s backwards}
 .card:hover{transform:translateY(-5px);box-shadow:0 26px 50px rgba(5,0,20,.55),0 0 0 2px var(--c),0 0 40px color-mix(in srgb,var(--c) 40%,transparent)}
@@ -305,8 +313,8 @@ window.SH=(()=>{
 </div></header>
 
 <main class="wrap view" id="v-home">
-<section class="hero"><div><h1>Was spielen wir heute?</h1><p>Sammle in jedem Spiel Funken und schalte damit neue Skins frei. Nach jeder Runde kannst du dich in die Bestenliste eintragen.</p></div></section>
-<div class="chips catchips" id="catchips" role="tablist" aria-label="Kategorie"></div>
+<section class="hero hh"><div><h1>Was spielen wir heute?</h1></div></section>
+<div class="searchbar"><input id="gsearch" type="search" placeholder="🔎 Spiel suchen …" enterkeyhint="search" autocomplete="off" aria-label="Spiel suchen"></div>
 <div id="cards"></div>
 <p class="elt"><a href="#eltern">🔒 Elternbereich</a></p><p class="ver">© Schlier · Version <b id="vnum"></b> · Stand <span id="vtime"></span></p>
 </main>
@@ -353,26 +361,27 @@ window.SH=(()=>{
 <div class="row"><button class="play" id="fagain">Nochmal</button><button class="ghost" id="fx" hidden></button><button class="ghost" id="fmenu">Zur Spielhalle</button></div>
 </div></div>
 
-<script src="spiele/figuren.js?v=22"></script>
-<script src="spiele/huepfkomet.js?v=22"></script>
-<script src="spiele/wurmi.js?v=22"></script>
-<script src="spiele/kloetzchen.js?v=22"></script>
-<script src="spiele/brecher.js?v=22"></script>
-<script src="spiele/verdoppler.js?v=22"></script>
-<script src="spiele/paare.js?v=22"></script>
-<script src="spiele/turbo.js?v=22"></script>
-<script src="spiele/klicker.js?v=22"></script>
-<script src="spiele/kbot.js?v=22"></script>
-<script src="spiele/parkour.js?v=22"></script>
-<script src="spiele/bau.js?v=22"></script>
-<script src="spiele/rennen.js?v=22"></script>
-<script src="spiele/jumprun.js?v=22"></script>
-<script src="spiele/koppeln.js?v=22"></script>
-<script src="spiele/arcade2.js?v=22"></script>
-<script src="spiele/schule.js?v=22"></script>
-<script src="spiele/uebungen.js?v=22"></script>
-<script src="spiele/pruefung.js?v=22"></script>
-<script src="spiele/lernfoto.js?v=22"></script>
+<script src="spiele/figuren.js?v=23"></script>
+<script src="spiele/huepfkomet.js?v=23"></script>
+<script src="spiele/wurmi.js?v=23"></script>
+<script src="spiele/kloetzchen.js?v=23"></script>
+<script src="spiele/brecher.js?v=23"></script>
+<script src="spiele/verdoppler.js?v=23"></script>
+<script src="spiele/paare.js?v=23"></script>
+<script src="spiele/turbo.js?v=23"></script>
+<script src="spiele/klicker.js?v=23"></script>
+<script src="spiele/kbot.js?v=23"></script>
+<script src="spiele/parkour.js?v=23"></script>
+<script src="spiele/bau.js?v=23"></script>
+<script src="spiele/rennen.js?v=23"></script>
+<script src="spiele/jumprun.js?v=23"></script>
+<script src="spiele/koppeln.js?v=23"></script>
+<script src="spiele/arcade2.js?v=23"></script>
+<script src="spiele/arcade3.js?v=23"></script>
+<script src="spiele/schule.js?v=23"></script>
+<script src="spiele/uebungen.js?v=23"></script>
+<script src="spiele/pruefung.js?v=23"></script>
+<script src="spiele/lernfoto.js?v=23"></script>
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -387,7 +396,7 @@ function topOf(b,g){if(!b)return null;const d=g?SH.getDiff(g.id):'m';const l=SH.
 function card(g,i){const t=topOf(g.boards[0],g);
   return`<a class="card" href="#${g.id}" style="--c:${g.color};animation-delay:${i*60}ms"><div class="art">${g.art}${g.tag?`<span class="tag">${g.tag}</span>`:''}${isNew(g)?'<span class="newb">NEU</span>':''}</div><div class="ct"><h3>${g.name}</h3><p>${g.desc}</p><div class="meta"><span>${t?`Rekord: <b>${SH.esc(t.n)}</b> · ${SH.esc(t.l)}`:g.boards.length?'Noch kein Rekord':g.meta||(g.parent?'Nur für Eltern':'Eigener Stoff aus deiner Schule')}</span><span class="go">${g.go||(g.parent?'Öffnen':'Spielen')}</span></div></div></a>`}
 /* NEU-Abzeichen: neue Spiele hier eintragen. Es verschwindet, sobald Paul das Spiel geöffnet hat. */
-const NEWIDS=['kbot','parkour','bau','rennen','jumprun','sterne','quaki','flatter'];
+const NEWIDS=['kbot','parkour','bau','rennen','jumprun','sterne','quaki','flatter','kruemel','muehl','flipper'];
 const playedGet=()=>{const a=SH.store.get('played',[]);return Array.isArray(a)?a:[]};
 const isNew=g=>NEWIDS.includes(g.id)&&!playedGet().includes(g.id);
 function playedAdd(id){const a=playedGet();if(!a.includes(id)){a.push(id);SH.store.set('played',a)}}
@@ -397,13 +406,21 @@ const CATOF={huepfkomet:'action',parkour:'action',jumprun:'action',turbo:'rennen
 const catOf=g=>g.cat||CATOF[g.id]||'arcade';
 function recentGet(){const r=SH.store.get('recent',[]);return Array.isArray(r)?r:[]}
 function recentAdd(id){const r=recentGet().filter(x=>x!==id);r.unshift(id);SH.store.set('recent',r.slice(0,6))}
-function cardsHome(){const all=SH.games.filter(g=>!g.school&&!g.parent),sel=SH.store.get('catf','alle'),rc=recentGet().map(id=>all.find(g=>g.id===id)).filter(Boolean).slice(0,4);
-  $('catchips').innerHTML=[{id:'alle',n:'Alle',i:'🎮'}].concat(CATS.filter(c=>all.some(g=>catOf(g)===c.id))).map(c=>`<button class="chip ${sel===c.id?'on':''}" role="tab" aria-selected="${sel===c.id}" data-c="${c.id}">${c.i} ${c.n}</button>`).join('');
-  let h='';const sec=(t,ic,list,n)=>list.length?`<section class="cat"><h2>${ic} ${t}${n?`<small>${list.length}</small>`:''}</h2><div class="grid">${list.map(card).join('')}</div></section>`:'';
-  if(sel==='alle'){h+=sec('Neu','✨',all.filter(isNew));h+=sec('Zuletzt gespielt','🕘',rc);for(const c of CATS)h+=sec(c.n,c.i,all.filter(g=>catOf(g)===c.id),1)}
-  else{const c=CATS.find(x=>x.id===sel);h=sec(c?c.n:'Spiele',c?c.i:'🎮',all.filter(g=>catOf(g)===sel),1)}
-  $('cards').innerHTML=h||'<p>Hier ist noch nichts.</p>'}
-$('catchips').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(!b)return;SH.click();SH.store.set('catf',b.dataset.c);cardsHome()});
+const favOf=g=>((stGet()[g.id]||{}).t||0)===1;
+function cardC(g){const t=topOf(g.boards[0],g),st=stGet()[g.id]||{};
+  return`<a class="cc" href="#${g.id}" style="--c:${g.color}"><span class="cart">${g.art}</span><span class="cbody"><b>${SH.esc(g.name)}${isNew(g)?'<i class="newb s">NEU</i>':''}${st.t===1?' 👍':''}</b><small>${SH.esc(g.tag||'')}${t?' · Rekord '+SH.esc(t.l):''}</small></span><span class="cgo">▶</span></a>`}
+function tileHTML(id,ic,n,cnt,nw,href,col){return`<a class="tile" href="${href}" style="--c:${col}"><span class="ti">${ic}</span><b>${n}</b><small>${cnt} Spiele${nw?` · <em>${nw} neu</em>`:''}</small></a>`}
+function cardsHome(){const all=SH.games.filter(g=>!g.school&&!g.parent),q=($('gsearch').value||'').trim().toLowerCase(),fo=curFolder;let h='';
+  if(q){const l=SH.games.filter(g=>!g.parent&&!g.hub&&(g.name+' '+(g.tag||'')+' '+g.desc).toLowerCase().includes(q));h=`<section class="cat"><h2>🔎 Treffer <small>${l.length}</small></h2><div class="clist">${l.map(cardC).join('')||'<p>Nichts gefunden.</p>'}</div></section>`}
+  else if(fo&&CATS.find(x=>x.id===fo)){const c=CATS.find(x=>x.id===fo),l=all.filter(g=>catOf(g)===fo);h=`<a class="btn ghost" href="#" id="fback">← Alle Ordner</a><section class="cat"><h2>${c.i} ${c.n} <small>${l.length}</small></h2><div class="clist">${l.map(cardC).join('')}</div></section>`}
+  else{const rc=recentGet().map(id=>all.find(g=>g.id===id)).find(Boolean),nw=all.filter(isNew),fv=all.filter(favOf);
+    const qk=[];if(rc)qk.push(`<a class="qk" href="#${rc.id}" style="--c:${rc.color}"><span>▶ Weiter spielen</span><b>${SH.esc(rc.name)}</b></a>`);
+    nw.slice(0,4).forEach(g=>qk.push(`<a class="qk nw" href="#${g.id}" style="--c:${g.color}"><span>✨ Neu</span><b>${SH.esc(g.name)}</b></a>`));
+    fv.slice(0,3).forEach(g=>qk.push(`<a class="qk" href="#${g.id}" style="--c:${g.color}"><span>👍 Favorit</span><b>${SH.esc(g.name)}</b></a>`));
+    if(qk.length)h+=`<div class="qkrow" aria-label="Schnellzugriff">${qk.join('')}</div>`;
+    h+='<div class="tiles">'+CATS.filter(c=>all.some(g=>catOf(g)===c.id)).map(c=>{const l=all.filter(g=>catOf(g)===c.id);return tileHTML(c.id,c.i,c.n,l.length,l.filter(isNew).length,'#o/'+c.id,'#7b4fd6')}).join('')+tileHTML('schule','🎓','Schule',SH.games.filter(g=>g.school&&!g.hub).length,0,'#schule','#3fe0c5')+'</div>'}
+  $('cards').innerHTML=h;const fb=$('fback');if(fb)fb.onclick=()=>{SH.click()}}
+$('gsearch').addEventListener('input',cardsHome);
 function cards(){cardsHome();$('scards').innerHTML=SH.games.filter(g=>g.school&&!g.hub).map(card).join('');const pc=$('pcards');if(pc)pc.innerHTML=SH.games.filter(g=>g.parent).map(card).join('')}
 function list(b,hi){const l=SH.board(b);return l.length?l.map((e,i)=>`<li class="${i===hi?'me':''}"><b>${i+1}</b><span>${SH.esc(e.n)}</span><em>${SH.esc(e.l)}</em></li>`).join(''):'<li class="empty">Noch niemand eingetragen. Sei die Nummer 1!</li>'}
 const lbD={};
@@ -484,7 +501,8 @@ $('pgate').addEventListener('submit',async e=>{e.preventDefault();
   if(ok){pFail=0;try{sessionStorage.setItem('sh.eltern','1')}catch(x){}parentView()}
   else{pFail++;if(pFail>=3){pLock=Date.now()+30000;pFail=0;parentView('Dreimal falsch. Bitte 30 Sekunden warten.')}else parentView('Falsche PIN.')}});
 $('plock').addEventListener('click',e=>{e.preventDefault();try{sessionStorage.removeItem('sh.eltern')}catch(x){}location.hash='';});
-function route(){stStop();stId=null;const h=location.hash.slice(1);if(cur&&cur.stop)cur.stop();cur=null;close();if(typeof lockGet==='function'&&lockGet()&&(!lockGet().until||Date.now()<lockGet().until)){lockApply();return}
+let curFolder=null;
+function route(){stStop();stId=null;let h=location.hash.slice(1);curFolder=null;if(h.startsWith('o/')){curFolder=h.slice(2);h=''}if(cur&&cur.stop)cur.stop();cur=null;close();if(typeof lockGet==='function'&&lockGet()&&(!lockGet().until||Date.now()<lockGet().until)){lockApply();return}
   const g=SH.games.find(x=>x.id===h);
   if(g&&g.parent&&!parentOK()){location.hash='eltern';return}
   const v=g?'game':h==='eltern'?'parent':h==='bestenliste'?'lb':h==='skins'?'skins':h==='schule'?'school':'home';
@@ -492,7 +510,7 @@ function route(){stStop();stId=null;const h=location.hash.slice(1);if(cur&&cur.s
   $('n-home').setAttribute('aria-current',v==='home'?'page':'false');$('n-skins').setAttribute('aria-current',v==='skins'?'page':'false');$('n-lb').setAttribute('aria-current',v==='lb'?'page':'false');$('n-school').setAttribute('aria-current',v==='school'||(g&&g.school)?'page':'false');
   document.body.classList.toggle('ingame',!!g);
   if(g){playedAdd(g.id)}if(g&&!g.school&&!g.parent)recentAdd(g.id);
-  if(g){stStart(g.id);curG=g;thumbsPaint();$('gback').href=g.hub?'#'+g.hub:g.school?'#schule':g.parent?'#eltern':'#';$('v-game').style.setProperty('--c',g.color);$('gname').textContent=g.name;$('ghelp').innerHTML=g.help;bestLine(g);$('box').innerHTML='';cur=g.mount($('box'),api)||null;document.title=g.name+' · Pauls Spielhalle'}
+  if(g){stStart(g.id);curG=g;thumbsPaint();$('gback').href=g.hub?'#'+g.hub:g.school?'#schule':g.parent?'#eltern':'#o/'+catOf(g);$('v-game').style.setProperty('--c',g.color);$('gname').textContent=g.name;$('ghelp').innerHTML=g.help;bestLine(g);$('box').innerHTML='';cur=g.mount($('box'),api)||null;document.title=g.name+' · Pauls Spielhalle'}
   else{curG=null;document.title=v==='parent'?'Elternbereich · Pauls Spielhalle':'Pauls Spielhalle';if(v==='parent')parentView();else if(v==='lb')boards();else if(v==='skins')skins();else cards()}
   SH.onDiff=g?()=>bestLine(g):null;
   window.scrollTo(0,0)}
@@ -538,7 +556,7 @@ $('lockf').addEventListener('submit',async e=>{e.preventDefault();const m=$('loc
   if(ok){pFail=0;SH.store.set('lock',null);m.textContent='';$('lockpin').value='';$('lockf').hidden=true;$('lockeb').hidden=false;lockApply();route()}
   else{pFail++;$('lockpin').value='';if(pFail>=3){pLock=Date.now()+30000;pFail=0;m.textContent='Dreimal falsch. Bitte 30 Sekunden warten.'}else m.textContent='Falsche PIN.'}});
 setInterval(lockApply,15000);document.addEventListener('visibilitychange',lockApply);window.addEventListener('storage',lockApply);window.addEventListener('pageshow',lockApply);
-const BUILD={v:'22',t:'07.12.2026 21:36'};
+const BUILD={v:'23',t:'07.12.2026 21:40'};
 $('vnum').textContent=BUILD.v;$('vtime').textContent=BUILD.t;$('vtop').textContent='v'+BUILD.v;
 let verBusy=false,verShown=false;
 function checkVer(manual){if(verBusy||verShown)return;verBusy=true;
