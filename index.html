@@ -2,6 +2,7 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
+<meta name="color-scheme" content="dark light">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#140b2e">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -9,6 +10,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
 <title>Pauls Spielhalle</title>
 <meta name="claude:search" content="Eine Spielhalle im Browser mit sieben kleinen Spielen und einem Schulmodus mit Mathe-, Latein- und Englisch-Quiz: ein Rhythmus-Sprungspiel mit Flugabschnitten, ein Wurmspiel, fallende Klötze, ein Ballspiel mit Kristallen, ein Zahlen-Schiebespiel, ein Paare-Suchspiel und ein Autospiel mit Spurwechsel. Mit Bestenliste pro Spiel, sammelbaren Funken und freischaltbaren Skins. Abendlicher Arcade-Look in Violett, Orange und Mint, für Computer und Tablet.">
+<script>try{var t=JSON.parse(localStorage.getItem("spielhalle.theme")||"null");var m=t==="light"||t==="dark"?t:(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark");document.documentElement.dataset.theme=m;var mt=document.createElement("meta");mt.name="theme-color";mt.content=m==="light"?"#f4f0ff":"#140b2e";document.head.appendChild(mt)}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
 <style>
@@ -71,6 +73,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,[tabindex]:focus-visibl
 .card .meta{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:8px;font-size:14px;color:var(--soft)}
 .card .meta b{color:var(--ink)}
 .card .go{background:var(--c);color:#1a0d38;border-radius:12px;padding:8px 16px;font-weight:900;white-space:nowrap}
+.newb{position:absolute;top:12px;right:12px;background:linear-gradient(#ffd23f,#ff9a2f);color:#2a1200;border-radius:99px;padding:3px 12px;font:900 13px Nunito;letter-spacing:1px;box-shadow:0 3px 10px rgba(255,170,40,.5);animation:pulse 1.6s ease-in-out infinite}@keyframes pulse{50%{transform:scale(1.08)}}
 .tag{position:absolute;top:12px;left:12px;background:rgba(20,11,46,.75);backdrop-filter:blur(6px);border-radius:99px;padding:3px 12px;font-size:13px;color:var(--ink)}
 /* Spielansicht */
 .gbar{display:flex;align-items:center;gap:12px;padding:18px 0 12px;flex-wrap:wrap}
@@ -180,6 +183,21 @@ input{font:800 17px Nunito;min-height:52px;border-radius:14px;border:2px solid v
 .diff{margin-inline:auto}
 .seg.diff button[aria-pressed=true][data-d=l]{background:var(--mint)}.seg.diff button[aria-pressed=true][data-d=s]{background:#ff5f7e;color:#fff}
 .bcard .seg{margin:4px 0 8px}
+html[data-theme=light]{color-scheme:light;--bg:#f4f0ff;--bg2:#e6deff;--panel:#ffffff;--line:rgba(40,20,90,.16);--ink:#1d1242;--soft:#5b4a90;--sh:0 14px 32px rgba(60,30,120,.16)}
+html[data-theme=light] body{background:radial-gradient(1200px 500px at 70% 110%,rgba(255,122,47,.16),transparent 60%),radial-gradient(900px 500px at 10% -10%,rgba(123,79,214,.18),transparent 60%),var(--bg)}
+html[data-theme=light] .top{background:rgba(255,255,255,.86)}
+html[data-theme=light] .ghost,html[data-theme=light] .snd,html[data-theme=light] .seg,html[data-theme=light] .elt a{background:rgba(40,20,90,.07)}
+html[data-theme=light] .ghost:hover,html[data-theme=light] .elt a:hover{background:rgba(40,20,90,.13)}
+html[data-theme=light] .chip.on,html[data-theme=light] .rrl button.on,html[data-theme=light] .jrl button.on,html[data-theme=light] .pkl button.on,html[data-theme=light] .kbl button.on,html[data-theme=light] .thumbs button.on{background:#1d1242;color:#fff}
+html[data-theme=light] .seg button.on,html[data-theme=light] .seg .on{background:#1d1242;color:#fff}
+html[data-theme=light] .nav a[aria-current=page]{background:#1d1242;color:#fff}
+html[data-theme=light] .card h3,html[data-theme=light] .gbar h2{filter:brightness(.72) saturate(1.2)}html[data-theme=light] .seg button[aria-pressed=true]:not([data-d]){color:#fff}html[data-theme=light] .toast{color:#fff}html[data-theme=light] .tag{color:#fbf3ff}html[data-theme=light] .card .meta,html[data-theme=light] .card p{color:var(--soft)}
+html[data-theme=light] .rrpad button,html[data-theme=light] .jrpad button{color:var(--ink)}html[data-theme=light] .rrpad button.on,html[data-theme=light] .jrpad button.on{background:#1d1242;color:#fff}html[data-theme=light] .rrpad .bo,html[data-theme=light] .jrpad .ju{color:#2a1200}
+html[data-theme=light] .lrows li,html[data-theme=light] .lbtools{background:rgba(40,20,90,.05)}
+html[data-theme=light] #sttext,html[data-theme=light] .prow input,html[data-theme=light] .in input{background:#fff;color:var(--ink)}
+/* Spielfelder, Sperrbildschirm und Ergebnisfenster im Spiel bleiben dunkel */
+.stage,.lockov,.kbpal,.pkbar+.stage{--ink:#fbf3ff;--soft:#b9a8e6;--panel:#241752;--line:rgba(255,255,255,.1);color:#fbf3ff}
+html[data-theme=light] .lockov{background:radial-gradient(900px 500px at 50% 0,rgba(123,79,214,.5),transparent 60%),#140b2e}
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}button,a,summary,label{touch-action:manipulation}body{overscroll-behavior-y:none}
 .wrap{padding-left:max(4vw,16px,env(safe-area-inset-left));padding-right:max(4vw,16px,env(safe-area-inset-right))}
 @media(max-height:500px) and (orientation:landscape){
@@ -281,9 +299,9 @@ window.SH=(()=>{
 
 <header class="top"><div class="wrap">
 <a class="logo" href="#" aria-label="Zur Spielhalle"><canvas id="lg" width="88" height="88"></canvas><b>Pauls <span>Spielhalle</span></b></a>
-<nav class="nav"><a href="#" id="n-home">Spiele</a><a href="#schule" id="n-school">Schule</a><a href="#skins" id="n-skins">Skins</a><a href="#bestenliste" id="n-lb">Bestenliste</a><a href="#eltern" id="n-par" class="npar" aria-label="Elternbereich">🔒 Eltern</a><span class="vtag" id="vtop"></span></nav>
+<nav class="nav"><a href="#" id="n-home">Spiele</a><a href="#schule" id="n-school">Schule</a><a href="#skins" id="n-skins">Skins</a><a href="#bestenliste" id="n-lb">Bestenliste</a><span class="vtag" id="vtop"></span></nav>
 <span class="funk" id="funk" title="Funken: sammelst du beim Spielen"><i></i><span id="fk">0</span></span>
-<button class="snd" id="snd" aria-label="Ton an oder aus"></button>
+<button class="snd" id="snd" aria-label="Ton an oder aus"></button><button class="snd" id="thm" aria-label="Hell oder dunkel"></button>
 </div></header>
 
 <main class="wrap view" id="v-home">
@@ -335,24 +353,24 @@ window.SH=(()=>{
 <div class="row"><button class="play" id="fagain">Nochmal</button><button class="ghost" id="fx" hidden></button><button class="ghost" id="fmenu">Zur Spielhalle</button></div>
 </div></div>
 
-<script src="spiele/figuren.js?v=19"></script>
-<script src="spiele/huepfkomet.js?v=19"></script>
-<script src="spiele/wurmi.js?v=19"></script>
-<script src="spiele/kloetzchen.js?v=19"></script>
-<script src="spiele/brecher.js?v=19"></script>
-<script src="spiele/verdoppler.js?v=19"></script>
-<script src="spiele/paare.js?v=19"></script>
-<script src="spiele/turbo.js?v=19"></script>
-<script src="spiele/klicker.js?v=19"></script>
-<script src="spiele/kbot.js?v=19"></script>
-<script src="spiele/parkour.js?v=19"></script>
-<script src="spiele/bau.js?v=19"></script>
-<script src="spiele/rennen.js?v=19"></script>
-<script src="spiele/jumprun.js?v=19"></script>
-<script src="spiele/schule.js?v=19"></script>
-<script src="spiele/uebungen.js?v=19"></script>
-<script src="spiele/pruefung.js?v=19"></script>
-<script src="spiele/lernfoto.js?v=19"></script>
+<script src="spiele/figuren.js?v=20"></script>
+<script src="spiele/huepfkomet.js?v=20"></script>
+<script src="spiele/wurmi.js?v=20"></script>
+<script src="spiele/kloetzchen.js?v=20"></script>
+<script src="spiele/brecher.js?v=20"></script>
+<script src="spiele/verdoppler.js?v=20"></script>
+<script src="spiele/paare.js?v=20"></script>
+<script src="spiele/turbo.js?v=20"></script>
+<script src="spiele/klicker.js?v=20"></script>
+<script src="spiele/kbot.js?v=20"></script>
+<script src="spiele/parkour.js?v=20"></script>
+<script src="spiele/bau.js?v=20"></script>
+<script src="spiele/rennen.js?v=20"></script>
+<script src="spiele/jumprun.js?v=20"></script>
+<script src="spiele/schule.js?v=20"></script>
+<script src="spiele/uebungen.js?v=20"></script>
+<script src="spiele/pruefung.js?v=20"></script>
+<script src="spiele/lernfoto.js?v=20"></script>
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -365,7 +383,12 @@ function funk(bump){$('fk').textContent=SH.funken();if(bump){$('funk').classList
 function toast(t){const d=document.createElement('div');d.className='toast';d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),2200)}
 function topOf(b,g){if(!b)return null;const d=g?SH.getDiff(g.id):'m';const l=SH.board(SH.bid(b.id,d));return l[0]}
 function card(g,i){const t=topOf(g.boards[0],g);
-  return`<a class="card" href="#${g.id}" style="--c:${g.color};animation-delay:${i*60}ms"><div class="art">${g.art}${g.tag?`<span class="tag">${g.tag}</span>`:''}</div><div class="ct"><h3>${g.name}</h3><p>${g.desc}</p><div class="meta"><span>${t?`Rekord: <b>${SH.esc(t.n)}</b> · ${SH.esc(t.l)}`:g.boards.length?'Noch kein Rekord':g.meta||(g.parent?'Nur für Eltern':'Eigener Stoff aus deiner Schule')}</span><span class="go">${g.go||(g.parent?'Öffnen':'Spielen')}</span></div></div></a>`}
+  return`<a class="card" href="#${g.id}" style="--c:${g.color};animation-delay:${i*60}ms"><div class="art">${g.art}${g.tag?`<span class="tag">${g.tag}</span>`:''}${isNew(g)?'<span class="newb">NEU</span>':''}</div><div class="ct"><h3>${g.name}</h3><p>${g.desc}</p><div class="meta"><span>${t?`Rekord: <b>${SH.esc(t.n)}</b> · ${SH.esc(t.l)}`:g.boards.length?'Noch kein Rekord':g.meta||(g.parent?'Nur für Eltern':'Eigener Stoff aus deiner Schule')}</span><span class="go">${g.go||(g.parent?'Öffnen':'Spielen')}</span></div></div></a>`}
+/* NEU-Abzeichen: neue Spiele hier eintragen. Es verschwindet, sobald Paul das Spiel geöffnet hat. */
+const NEWIDS=['kbot','parkour','bau','rennen','jumprun'];
+const playedGet=()=>{const a=SH.store.get('played',[]);return Array.isArray(a)?a:[]};
+const isNew=g=>NEWIDS.includes(g.id)&&!playedGet().includes(g.id);
+function playedAdd(id){const a=playedGet();if(!a.includes(id)){a.push(id);SH.store.set('played',a)}}
 /* Kategorien: neue Spiele bekommen ihre Kategorie über das Feld cat im SH.add oder hier in CATOF */
 const CATS=[{id:'action',n:'Action & Rhythmus',i:'⚡'},{id:'rennen',n:'Rennen',i:'🏎️'},{id:'denken',n:'Denken & Puzzle',i:'🧩'},{id:'bauen',n:'Bauen & Programmieren',i:'🧱'},{id:'arcade',n:'Arcade-Klassiker',i:'🕹️'},{id:'klicker',n:'Zum Entspannen',i:'🌟'}];
 const CATOF={huepfkomet:'action',parkour:'action',jumprun:'action',turbo:'rennen',rennen:'rennen',kbot:'bauen',bau:'bauen',paare:'denken',verdoppler:'denken',kloetzchen:'arcade',wurmi:'arcade',brecher:'arcade',klicker:'klicker'};
@@ -375,7 +398,7 @@ function recentAdd(id){const r=recentGet().filter(x=>x!==id);r.unshift(id);SH.st
 function cardsHome(){const all=SH.games.filter(g=>!g.school&&!g.parent),sel=SH.store.get('catf','alle'),rc=recentGet().map(id=>all.find(g=>g.id===id)).filter(Boolean).slice(0,4);
   $('catchips').innerHTML=[{id:'alle',n:'Alle',i:'🎮'}].concat(CATS.filter(c=>all.some(g=>catOf(g)===c.id))).map(c=>`<button class="chip ${sel===c.id?'on':''}" role="tab" aria-selected="${sel===c.id}" data-c="${c.id}">${c.i} ${c.n}</button>`).join('');
   let h='';const sec=(t,ic,list,n)=>list.length?`<section class="cat"><h2>${ic} ${t}${n?`<small>${list.length}</small>`:''}</h2><div class="grid">${list.map(card).join('')}</div></section>`:'';
-  if(sel==='alle'){h+=sec('Zuletzt gespielt','🕘',rc);for(const c of CATS)h+=sec(c.n,c.i,all.filter(g=>catOf(g)===c.id),1)}
+  if(sel==='alle'){h+=sec('Neu','✨',all.filter(isNew));h+=sec('Zuletzt gespielt','🕘',rc);for(const c of CATS)h+=sec(c.n,c.i,all.filter(g=>catOf(g)===c.id),1)}
   else{const c=CATS.find(x=>x.id===sel);h=sec(c?c.n:'Spiele',c?c.i:'🎮',all.filter(g=>catOf(g)===sel),1)}
   $('cards').innerHTML=h||'<p>Hier ist noch nichts.</p>'}
 $('catchips').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(!b)return;SH.click();SH.store.set('catf',b.dataset.c);cardsHome()});
@@ -464,9 +487,9 @@ function route(){stStop();stId=null;const h=location.hash.slice(1);if(cur&&cur.s
   if(g&&g.parent&&!parentOK()){location.hash='eltern';return}
   const v=g?'game':h==='eltern'?'parent':h==='bestenliste'?'lb':h==='skins'?'skins':h==='schule'?'school':'home';
   for(const k of['home','game','lb','skins','school','parent']){const el=$('v-'+k);el.hidden=k!==v;if(k===v){el.classList.remove('view');void el.offsetWidth;el.classList.add('view')}}
-  $('n-home').setAttribute('aria-current',v==='home'?'page':'false');$('n-skins').setAttribute('aria-current',v==='skins'?'page':'false');$('n-lb').setAttribute('aria-current',v==='lb'?'page':'false');$('n-school').setAttribute('aria-current',v==='school'||(g&&g.school)?'page':'false');$('n-par').setAttribute('aria-current',v==='parent'||(g&&g.parent)?'page':'false');
+  $('n-home').setAttribute('aria-current',v==='home'?'page':'false');$('n-skins').setAttribute('aria-current',v==='skins'?'page':'false');$('n-lb').setAttribute('aria-current',v==='lb'?'page':'false');$('n-school').setAttribute('aria-current',v==='school'||(g&&g.school)?'page':'false');
   document.body.classList.toggle('ingame',!!g);
-  if(g&&!g.school&&!g.parent)recentAdd(g.id);
+  if(g){playedAdd(g.id)}if(g&&!g.school&&!g.parent)recentAdd(g.id);
   if(g){stStart(g.id);curG=g;thumbsPaint();$('gback').href=g.hub?'#'+g.hub:g.school?'#schule':g.parent?'#eltern':'#';$('v-game').style.setProperty('--c',g.color);$('gname').textContent=g.name;$('ghelp').innerHTML=g.help;bestLine(g);$('box').innerHTML='';cur=g.mount($('box'),api)||null;document.title=g.name+' · Pauls Spielhalle'}
   else{curG=null;document.title=v==='parent'?'Elternbereich · Pauls Spielhalle':'Pauls Spielhalle';if(v==='parent')parentView();else if(v==='lb')boards();else if(v==='skins')skins();else cards()}
   SH.onDiff=g?()=>bestLine(g):null;
@@ -487,6 +510,12 @@ const mins=ms=>ms<60000?Math.max(1,Math.round(ms/1000))+' s':Math.round(ms/60000
 function statView(){const r=stRows();$('stlist').innerHTML=r.length?'<div class="stl"><span class="h">Spiel</span><span class="h">Zeit</span><span class="h">Runden</span><span class="h">Daumen</span>'+r.map(x=>`<b>${SH.esc(x.g.name)}</b><span>${mins(x.e.ms)}</span><span>${x.e.p}</span><span>${x.e.t>0?'👍':x.e.t<0?'👎':'–'}</span>`).join('')+'</div>':'<p class="pnote">Noch nichts gespielt.</p>'}
 function statText(){const r=stRows(),d=new Date().toLocaleDateString('de-DE');return 'Spielhalle-Auswertung ('+d+')\n'+(r.length?r.map(x=>`${x.g.name}: ${mins(x.e.ms)}, ${x.e.p} Runden, ${x.e.t>0?'Daumen hoch':x.e.t<0?'Daumen runter':'keine Bewertung'}`).join('\n'):'Noch keine Daten.')}
 $('stcopy').addEventListener('click',async()=>{const t=statText(),ta=$('sttext');ta.value=t;ta.hidden=false;let ok=false;try{await navigator.clipboard.writeText(t);ok=true}catch(x){}if(!ok){ta.focus();ta.select();try{ok=document.execCommand('copy')}catch(x){}}toast(ok?'Kopiert! Jetzt bei Claude einfügen.':'Text markiert. Bitte lange drücken und kopieren.')});
+/* Hell/Dunkel */
+const THM={auto:{i:'🌓',n:'Automatisch'},light:{i:'☀️',n:'Hell'},dark:{i:'🌙',n:'Dunkel'}};
+function thmApply(){const t=SH.store.get('theme','auto'),eff=t==='light'||t==='dark'?t:(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark');document.documentElement.dataset.theme=eff;const m=document.querySelector('meta[name=theme-color]');if(m)m.content=eff==='light'?'#f4f0ff':'#140b2e';const b=$('thm'),k=THM[t]||THM.auto;b.textContent=k.i;b.title='Darstellung: '+k.n;b.setAttribute('aria-label','Darstellung: '+k.n+'. Tippen zum Wechseln')}
+$('thm').onclick=()=>{const t=SH.store.get('theme','auto'),n={auto:'light',light:'dark',dark:'auto'}[t]||'light';SH.store.set('theme',n);thmApply();SH.click();toast('Darstellung: '+THM[n].n)};
+try{matchMedia('(prefers-color-scheme: light)').addEventListener('change',thmApply)}catch(e){}
+thmApply();
 /* Sperre */
 const lockEl=$('lockov');let lockT=0;
 function lockGet(){const l=SH.store.get('lock',null);return l&&typeof l==='object'?l:null}
@@ -507,7 +536,7 @@ $('lockf').addEventListener('submit',async e=>{e.preventDefault();const m=$('loc
   if(ok){pFail=0;SH.store.set('lock',null);m.textContent='';$('lockpin').value='';$('lockf').hidden=true;$('lockeb').hidden=false;lockApply();route()}
   else{pFail++;$('lockpin').value='';if(pFail>=3){pLock=Date.now()+30000;pFail=0;m.textContent='Dreimal falsch. Bitte 30 Sekunden warten.'}else m.textContent='Falsche PIN.'}});
 setInterval(lockApply,15000);document.addEventListener('visibilitychange',lockApply);window.addEventListener('storage',lockApply);window.addEventListener('pageshow',lockApply);
-const BUILD={v:'19',t:'07.12.2026 21:24'};
+const BUILD={v:'20',t:'07.12.2026 21:29'};
 $('vnum').textContent=BUILD.v;$('vtime').textContent=BUILD.t;$('vtop').textContent='v'+BUILD.v;
 let verBusy=false,verShown=false;
 function checkVer(manual){if(verBusy||verShown)return;verBusy=true;
