@@ -57,6 +57,8 @@ button:focus-visible,a:focus-visible,input:focus-visible,[tabindex]:focus-visibl
 .hero p{margin:6px 0 0;color:var(--soft);font-size:17px;max-width:60ch}
 .catchips{flex-wrap:nowrap!important;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding-bottom:4px;margin-bottom:14px}.catchips::-webkit-scrollbar{display:none}.catchips .chip{flex:none;min-height:44px;font-size:16px;font-weight:800}
 .cat h2{font:400 26px "Lilita One",Nunito;margin:10px 0 12px;display:flex;gap:10px;align-items:center}.cat h2 small{font:700 14px Nunito;color:var(--soft)}.cat .grid{padding-bottom:26px}
+.thumbs{display:flex;gap:6px;align-items:center;margin-left:auto}.thumbs button{min-height:44px;min-width:48px;padding:0 10px;font-size:22px;background:var(--panel);box-shadow:inset 0 0 0 1px var(--line);filter:grayscale(.7);opacity:.8}.thumbs button.on{background:#fff;filter:none;opacity:1;transform:scale(1.08)}.thumbs.big{justify-content:center;margin:10px 0}.thumbs.big span{font-weight:800;color:var(--soft);margin-right:6px}
+.stl{display:grid;grid-template-columns:minmax(0,1fr) auto auto auto;gap:6px 14px;margin:8px 0 14px;font-size:15px;align-items:center}.stl b{color:var(--ink)}.stl .h{color:var(--soft);font-size:12px;text-transform:uppercase;letter-spacing:1px}#sttext{width:100%;margin-top:10px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.06);color:var(--ink);font:inherit;font-size:14px;padding:10px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:20px;padding-bottom:48px}
 .card{position:relative;border-radius:var(--r);background:var(--panel);box-shadow:var(--sh),inset 0 0 0 1px var(--line);overflow:hidden;display:flex;flex-direction:column;text-decoration:none;color:var(--ink);transition:transform .25s cubic-bezier(.2,.8,.2,1),box-shadow .25s;animation:enter .5s backwards}
 .card:hover{transform:translateY(-5px);box-shadow:0 26px 50px rgba(5,0,20,.55),0 0 0 2px var(--c),0 0 40px color-mix(in srgb,var(--c) 40%,transparent)}
@@ -292,7 +294,7 @@ window.SH=(()=>{
 </main>
 
 <main class="wrap view" id="v-game" hidden>
-<div class="gbar"><a class="btn ghost" href="#" id="gback">← Zurück</a><h2 id="gname"></h2><div class="best" id="gbest"></div></div>
+<div class="gbar"><a class="btn ghost" href="#" id="gback">← Zurück</a><h2 id="gname"></h2><div class="best" id="gbest"></div><div class="thumbs" id="thumbs" role="group" aria-label="Wie gefällt dir das Spiel?"><button type="button" data-t="1" aria-label="Daumen hoch">👍</button><button type="button" data-t="-1" aria-label="Daumen runter">👎</button></div></div>
 <div id="box"></div>
 <p class="help" id="ghelp"></p>
 </main>
@@ -300,7 +302,8 @@ window.SH=(()=>{
 <main class="wrap view" id="v-parent" hidden>
 <section class="hero"><div><h1>Elternbereich</h1><p id="pp">Dieser Bereich ist für Eltern. Gib die PIN ein, um weiterzukommen. Das ist nur ein Kinderschutz, damit Kinder nicht aus Versehen hier landen. Es ist keine echte Sicherheit.</p></div></section>
 <form class="pgate" id="pgate" autocomplete="off"><label for="pa" id="pq">PIN eingeben</label><div class="prow"><input id="pa" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="8" autocomplete="off" aria-label="PIN"><button class="btn" type="submit">Weiter</button></div><div class="pmsg" id="pmsg" role="status"></div></form>
-<div id="pin" hidden><div class="grid" id="pcards"></div><section class="lockpanel"><h2>Spielhalle sperren</h2><p class="pnote">Für Paul erscheint dann „Zu viel gespielt“ und nichts ist spielbar. Entsperren geht nur mit der PIN. Die Sperre bleibt nach Neuladen und Neustart des Browsers. Das ist ein Kinderschutz im Browser: Wer die Website-Daten löscht oder ein anderes Gerät nutzt, kommt vorbei.</p><div class="lockbtns" id="lockbtns"><button class="btn" data-lk="30">30 Minuten</button><button class="btn" data-lk="60">1 Stunde</button><button class="btn" data-lk="morgen">Bis morgen</button><button class="btn ghost" data-lk="0">Bis ich entsperre</button></div></section>
+<div id="pin" hidden><div class="grid" id="pcards"></div><section class="lockpanel" id="statpanel"><h2>Pauls Bewertungen</h2><p class="pnote">Daumen, Spielzeit und Runden pro Spiel. Alles liegt nur auf diesem Gerät im Browser. Mit „Zusammenfassung kopieren“ bekommst du einen kurzen Text ohne persönliche Daten, den du Claude im Chat einfügen kannst.</p><div id="stlist"></div><div class="lockbtns"><button class="btn" id="stcopy">Zusammenfassung kopieren</button></div><textarea id="sttext" readonly rows="6" hidden></textarea></section>
+<section class="lockpanel"><h2>Spielhalle sperren</h2><p class="pnote">Für Paul erscheint dann „Zu viel gespielt“ und nichts ist spielbar. Entsperren geht nur mit der PIN. Die Sperre bleibt nach Neuladen und Neustart des Browsers. Das ist ein Kinderschutz im Browser: Wer die Website-Daten löscht oder ein anderes Gerät nutzt, kommt vorbei.</p><div class="lockbtns" id="lockbtns"><button class="btn" data-lk="30">30 Minuten</button><button class="btn" data-lk="60">1 Stunde</button><button class="btn" data-lk="morgen">Bis morgen</button><button class="btn ghost" data-lk="0">Bis ich entsperre</button></div></section>
 <p class="pnote">Die Fotos gehen nirgendwohin, bis du im Teilen-Menü einen Empfänger wählst. Aus den Fotos baut Claude danach neue Lernpakete für den Prüfungstrainer.</p><p><a class="btn ghost" href="#" id="plock">Elternbereich sperren</a></p></div>
 </main>
 
@@ -327,28 +330,29 @@ window.SH=(()=>{
 <h3 id="fh"></h3><p class="res" id="fr"></p><p class="sub" id="fb"></p>
 <div class="earn" id="fe"><i></i><span></span></div>
 <form id="ff"><label for="fn">Trag dich in die Bestenliste ein</label><div class="in"><input id="fn" maxlength="14" autocomplete="off" placeholder="Dein Name"><button class="play" type="submit">Eintragen</button></div></form>
+<div class="thumbs big" id="fthumbs"><span>Wie fandest du das Spiel?</span><button type="button" data-t="1" aria-label="Daumen hoch">👍</button><button type="button" data-t="-1" aria-label="Daumen runter">👎</button></div>
 <ol class="lb" id="fol"></ol>
 <div class="row"><button class="play" id="fagain">Nochmal</button><button class="ghost" id="fx" hidden></button><button class="ghost" id="fmenu">Zur Spielhalle</button></div>
 </div></div>
 
-<script src="spiele/figuren.js?v=18"></script>
-<script src="spiele/huepfkomet.js?v=18"></script>
-<script src="spiele/wurmi.js?v=18"></script>
-<script src="spiele/kloetzchen.js?v=18"></script>
-<script src="spiele/brecher.js?v=18"></script>
-<script src="spiele/verdoppler.js?v=18"></script>
-<script src="spiele/paare.js?v=18"></script>
-<script src="spiele/turbo.js?v=18"></script>
-<script src="spiele/klicker.js?v=18"></script>
-<script src="spiele/kbot.js?v=18"></script>
-<script src="spiele/parkour.js?v=18"></script>
-<script src="spiele/bau.js?v=18"></script>
-<script src="spiele/rennen.js?v=18"></script>
-<script src="spiele/jumprun.js?v=18"></script>
-<script src="spiele/schule.js?v=18"></script>
-<script src="spiele/uebungen.js?v=18"></script>
-<script src="spiele/pruefung.js?v=18"></script>
-<script src="spiele/lernfoto.js?v=18"></script>
+<script src="spiele/figuren.js?v=19"></script>
+<script src="spiele/huepfkomet.js?v=19"></script>
+<script src="spiele/wurmi.js?v=19"></script>
+<script src="spiele/kloetzchen.js?v=19"></script>
+<script src="spiele/brecher.js?v=19"></script>
+<script src="spiele/verdoppler.js?v=19"></script>
+<script src="spiele/paare.js?v=19"></script>
+<script src="spiele/turbo.js?v=19"></script>
+<script src="spiele/klicker.js?v=19"></script>
+<script src="spiele/kbot.js?v=19"></script>
+<script src="spiele/parkour.js?v=19"></script>
+<script src="spiele/bau.js?v=19"></script>
+<script src="spiele/rennen.js?v=19"></script>
+<script src="spiele/jumprun.js?v=19"></script>
+<script src="spiele/schule.js?v=19"></script>
+<script src="spiele/uebungen.js?v=19"></script>
+<script src="spiele/pruefung.js?v=19"></script>
+<script src="spiele/lernfoto.js?v=19"></script>
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -425,7 +429,7 @@ $('skins').addEventListener('click',e=>{const u=e.target.closest('[data-use]'),b
   if(u){SH.store.set('skin',u.dataset.use);SH.click();skins()}
   if(b){const s=SH.skins.find(x=>x.id===b.dataset.buy),f=SH.funken();if(f<s.cost)return;SH.store.set('funken',f-s.cost);const o=SH.store.get('owned',['glut','eis']);o.push(s.id);SH.store.set('owned',o);SH.store.set('skin',s.id);SH.jingle();funk(true);toast(s.name+' freigeschaltet!');skins()}});
 /* Ergebnisblatt */
-const api={finish(res,again,extra){fin={res,again};
+const api={finish(res,again,extra){fin={res,again};if(curG)stMod(curG.id,e=>{e.p++});thumbsPaint();
   $('fh').textContent=res.headline||'Runde vorbei!';$('fr').textContent=res.label;$('fb').textContent=res.boardName;
   const fk=Math.max(0,Math.round(res.funken||0));$('fe').hidden=!fk;$('fe').querySelector('span').textContent='+'+fk+' Funken';if(fk){SH.store.set('funken',SH.funken()+fk);funk(true)}
   $('ff').hidden=res.board==null;$('fn').value=SH.store.get('name','');$('fol').innerHTML=res.board==null?'':list(res.board,-1);
@@ -446,7 +450,7 @@ const hex=b=>[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join(
 const unhex=h=>new Uint8Array(h.match(/../g).map(x=>parseInt(x,16)));
 async function pinOK(v){const k=await crypto.subtle.importKey('raw',new TextEncoder().encode(v),'PBKDF2',false,['deriveBits']);
   const r=await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:unhex(PINCFG.salt),iterations:PINCFG.it},k,256);return hex(r)===PINCFG.hash}
-function parentView(msg){cards();const ok=parentOK();$('pgate').hidden=ok;$('pp').hidden=ok;$('pin').hidden=!ok;if(!ok){$('pa').value='';$('pmsg').textContent=msg||''}}
+function parentView(msg){cards();statView();const ok=parentOK();$('pgate').hidden=ok;$('pp').hidden=ok;$('pin').hidden=!ok;if(!ok){$('pa').value='';$('pmsg').textContent=msg||''}}
 $('pgate').addEventListener('submit',async e=>{e.preventDefault();
   if(Date.now()<pLock){$('pmsg').textContent='Bitte kurz warten und dann nochmal versuchen.';return}
   const v=$('pa').value.trim();if(!v)return;$('pmsg').textContent='Prüfe …';
@@ -455,7 +459,7 @@ $('pgate').addEventListener('submit',async e=>{e.preventDefault();
   if(ok){pFail=0;try{sessionStorage.setItem('sh.eltern','1')}catch(x){}parentView()}
   else{pFail++;if(pFail>=3){pLock=Date.now()+30000;pFail=0;parentView('Dreimal falsch. Bitte 30 Sekunden warten.')}else parentView('Falsche PIN.')}});
 $('plock').addEventListener('click',e=>{e.preventDefault();try{sessionStorage.removeItem('sh.eltern')}catch(x){}location.hash='';});
-function route(){const h=location.hash.slice(1);if(cur&&cur.stop)cur.stop();cur=null;close();if(typeof lockGet==='function'&&lockGet()&&(!lockGet().until||Date.now()<lockGet().until)){lockApply();return}
+function route(){stStop();stId=null;const h=location.hash.slice(1);if(cur&&cur.stop)cur.stop();cur=null;close();if(typeof lockGet==='function'&&lockGet()&&(!lockGet().until||Date.now()<lockGet().until)){lockApply();return}
   const g=SH.games.find(x=>x.id===h);
   if(g&&g.parent&&!parentOK()){location.hash='eltern';return}
   const v=g?'game':h==='eltern'?'parent':h==='bestenliste'?'lb':h==='skins'?'skins':h==='schule'?'school':'home';
@@ -463,18 +467,33 @@ function route(){const h=location.hash.slice(1);if(cur&&cur.stop)cur.stop();cur=
   $('n-home').setAttribute('aria-current',v==='home'?'page':'false');$('n-skins').setAttribute('aria-current',v==='skins'?'page':'false');$('n-lb').setAttribute('aria-current',v==='lb'?'page':'false');$('n-school').setAttribute('aria-current',v==='school'||(g&&g.school)?'page':'false');$('n-par').setAttribute('aria-current',v==='parent'||(g&&g.parent)?'page':'false');
   document.body.classList.toggle('ingame',!!g);
   if(g&&!g.school&&!g.parent)recentAdd(g.id);
-  if(g){curG=g;$('gback').href=g.hub?'#'+g.hub:g.school?'#schule':g.parent?'#eltern':'#';$('v-game').style.setProperty('--c',g.color);$('gname').textContent=g.name;$('ghelp').innerHTML=g.help;bestLine(g);$('box').innerHTML='';cur=g.mount($('box'),api)||null;document.title=g.name+' · Pauls Spielhalle'}
+  if(g){stStart(g.id);curG=g;thumbsPaint();$('gback').href=g.hub?'#'+g.hub:g.school?'#schule':g.parent?'#eltern':'#';$('v-game').style.setProperty('--c',g.color);$('gname').textContent=g.name;$('ghelp').innerHTML=g.help;bestLine(g);$('box').innerHTML='';cur=g.mount($('box'),api)||null;document.title=g.name+' · Pauls Spielhalle'}
   else{curG=null;document.title=v==='parent'?'Elternbereich · Pauls Spielhalle':'Pauls Spielhalle';if(v==='parent')parentView();else if(v==='lb')boards();else if(v==='skins')skins();else cards()}
   SH.onDiff=g?()=>bestLine(g):null;
   window.scrollTo(0,0)}
 window.addEventListener('hashchange',route);
+/* Bewertungen & Spielzeit (nur auf diesem Gerät) */
+const stGet=()=>{const o=SH.store.get('stats',{});return o&&typeof o==='object'?o:{}};
+function stMod(id,fn){const o=stGet();const e=o[id]||(o[id]={p:0,ms:0,t:0});fn(e);SH.store.set('stats',o)}
+let stId=null,stT=0;
+function stStop(){if(stId&&stT){const d=Math.min(Date.now()-stT,3600000),id=stId;stMod(id,e=>{e.ms+=d})}stT=0}
+function stStart(id){stStop();stId=id;stT=id?Date.now():0}
+document.addEventListener('visibilitychange',()=>{if(document.hidden)stStop();else if(stId)stT=Date.now()});window.addEventListener('pagehide',stStop);
+function thumbsPaint(){const v=curG?(stGet()[curG.id]||{}).t||0:0;for(const b of document.querySelectorAll('#thumbs button,#fthumbs button'))b.classList.toggle('on',+b.dataset.t===v)}
+function thumbsClick(e){const b=e.target.closest('[data-t]');if(!b||!curG)return;SH.click();const t=+b.dataset.t;stMod(curG.id,x=>{x.t=x.t===t?0:t});thumbsPaint();toast(t>0&&(stGet()[curG.id].t===1)?'Danke! Das merke ich mir 👍':stGet()[curG.id].t===-1?'Danke, das sage ich weiter 👎':'Bewertung entfernt')}
+$('thumbs').addEventListener('click',thumbsClick);$('fthumbs').addEventListener('click',thumbsClick);
+function stRows(){const o=stGet();return SH.games.filter(g=>o[g.id]&&(o[g.id].ms>1000||o[g.id].p||o[g.id].t)).map(g=>({g,e:o[g.id]})).sort((a,b)=>b.e.ms-a.e.ms)}
+const mins=ms=>ms<60000?Math.max(1,Math.round(ms/1000))+' s':Math.round(ms/60000)+' Min'
+function statView(){const r=stRows();$('stlist').innerHTML=r.length?'<div class="stl"><span class="h">Spiel</span><span class="h">Zeit</span><span class="h">Runden</span><span class="h">Daumen</span>'+r.map(x=>`<b>${SH.esc(x.g.name)}</b><span>${mins(x.e.ms)}</span><span>${x.e.p}</span><span>${x.e.t>0?'👍':x.e.t<0?'👎':'–'}</span>`).join('')+'</div>':'<p class="pnote">Noch nichts gespielt.</p>'}
+function statText(){const r=stRows(),d=new Date().toLocaleDateString('de-DE');return 'Spielhalle-Auswertung ('+d+')\n'+(r.length?r.map(x=>`${x.g.name}: ${mins(x.e.ms)}, ${x.e.p} Runden, ${x.e.t>0?'Daumen hoch':x.e.t<0?'Daumen runter':'keine Bewertung'}`).join('\n'):'Noch keine Daten.')}
+$('stcopy').addEventListener('click',async()=>{const t=statText(),ta=$('sttext');ta.value=t;ta.hidden=false;let ok=false;try{await navigator.clipboard.writeText(t);ok=true}catch(x){}if(!ok){ta.focus();ta.select();try{ok=document.execCommand('copy')}catch(x){}}toast(ok?'Kopiert! Jetzt bei Claude einfügen.':'Text markiert. Bitte lange drücken und kopieren.')});
 /* Sperre */
 const lockEl=$('lockov');let lockT=0;
 function lockGet(){const l=SH.store.get('lock',null);return l&&typeof l==='object'?l:null}
 function lockApply(){const l=lockGet();let on=!!l;
   if(l&&l.until&&Date.now()>=l.until){SH.store.set('lock',null);on=false;setTimeout(route,0)}
   lockEl.hidden=!on;for(const e of document.querySelectorAll('header,main,footer,.upd'))e.inert=on;
-  if(on){if(cur&&cur.stop){try{cur.stop()}catch(x){}cur=null;$('box').innerHTML=''}if(!/^#?$/.test(location.hash)){}
+  if(on){stStop();stId=null;if(cur&&cur.stop){try{cur.stop()}catch(x){}cur=null;$('box').innerHTML=''}if(!/^#?$/.test(location.hash)){}
     const t=$('lockt');if(l.until){const m=Math.max(1,Math.ceil((l.until-Date.now())/60000));t.textContent=m>=120?'Noch etwa '+Math.round(m/60)+' Stunden Pause':'Noch '+m+' Minuten Pause'}else t.textContent='Eltern schalten wieder frei'}}
 function lockSet(k){const n=new Date();let until=0;if(k==='morgen'){const d=new Date(n);d.setDate(d.getDate()+1);d.setHours(7,0,0,0);until=d.getTime()}else if(+k>0)until=Date.now()+(+k)*60000;
   SH.store.set('lock',{since:Date.now(),until});try{sessionStorage.removeItem('sh.eltern')}catch(x){}location.hash='';lockApply()}
@@ -488,7 +507,7 @@ $('lockf').addEventListener('submit',async e=>{e.preventDefault();const m=$('loc
   if(ok){pFail=0;SH.store.set('lock',null);m.textContent='';$('lockpin').value='';$('lockf').hidden=true;$('lockeb').hidden=false;lockApply();route()}
   else{pFail++;$('lockpin').value='';if(pFail>=3){pLock=Date.now()+30000;pFail=0;m.textContent='Dreimal falsch. Bitte 30 Sekunden warten.'}else m.textContent='Falsche PIN.'}});
 setInterval(lockApply,15000);document.addEventListener('visibilitychange',lockApply);window.addEventListener('storage',lockApply);window.addEventListener('pageshow',lockApply);
-const BUILD={v:'18',t:'07.12.2026 21:21'};
+const BUILD={v:'19',t:'07.12.2026 21:24'};
 $('vnum').textContent=BUILD.v;$('vtime').textContent=BUILD.t;$('vtop').textContent='v'+BUILD.v;
 let verBusy=false,verShown=false;
 function checkVer(manual){if(verBusy||verShown)return;verBusy=true;
