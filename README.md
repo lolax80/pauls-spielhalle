@@ -13,3 +13,4 @@ Spielen: https://lolax80.github.io/pauls-spielhalle/
 Bestenliste, Funken und Skins werden im Browser des jeweiligen Geräts gespeichert.
 Geräte koppeln (Elternbereich): lib/ enthält qrcode-generator (MIT) und jsQR (Apache-2.0), siehe lib/README.txt.
 Koppeln: globale Verbindung SH.link (koppeln.js), Statussymbol in der Kopfleiste, Fernsperre (Elterngerät -> Pauls Gerät), Funken-Duell (duell.js).
+Spielmodus auf Handys (body.pfs, Menü-Knopf), Vollbild-Knopf, PWA (manifest.webmanifest, icons/).
