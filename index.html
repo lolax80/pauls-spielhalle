@@ -6,6 +6,7 @@
 <meta name="theme-color" content="#140b2e">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Spielhalle">
+<meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
 <title>Pauls Spielhalle</title>
 <meta name="claude:search" content="Eine Spielhalle im Browser mit sieben kleinen Spielen und einem Schulmodus mit Mathe-, Latein- und Englisch-Quiz: ein Rhythmus-Sprungspiel mit Flugabschnitten, ein Wurmspiel, fallende Klötze, ein Ballspiel mit Kristallen, ein Zahlen-Schiebespiel, ein Paare-Suchspiel und ein Autospiel mit Spurwechsel. Mit Bestenliste pro Spiel, sammelbaren Funken und freischaltbaren Skins. Abendlicher Arcade-Look in Violett, Orange und Mint, für Computer und Tablet.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -136,7 +137,7 @@ input{font:800 17px Nunito;min-height:52px;border-radius:14px;border:2px solid v
 #load s{display:block;width:180px;height:8px;border-radius:9px;background:rgba(255,255,255,.12);overflow:hidden;margin:auto}
 #load s i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--mint),var(--gold));border-radius:9px;transition:width .3s}
 .toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:#1a0d38;font-weight:900;padding:12px 20px;border-radius:14px;z-index:60;box-shadow:var(--sh);animation:pop .3s;white-space:nowrap}
-.elt{text-align:center;margin:32px 0 6px}.elt a{color:var(--ink);font-size:16px;font-weight:800;text-decoration:none;padding:12px 20px;display:inline-block;border-radius:14px;background:rgba(255,255,255,.1);box-shadow:inset 0 0 0 1px var(--line)}.elt a:hover{background:rgba(255,255,255,.18)}.ver{text-align:center;color:var(--soft);font-size:12px;margin:6px 0 24px;opacity:.7}.nav .npar{margin-left:6px;box-shadow:inset 0 0 0 1px var(--line)}
+.elt{text-align:center;margin:32px 0 6px}.elt a{color:var(--ink);font-size:16px;font-weight:800;text-decoration:none;padding:12px 20px;display:inline-block;border-radius:14px;background:rgba(255,255,255,.1);box-shadow:inset 0 0 0 1px var(--line)}.elt a:hover{background:rgba(255,255,255,.18)}.ver{text-align:center;color:var(--soft);font-size:14px;margin:8px 0 28px}.ver b{color:var(--ink)}.vtag{align-self:center;font-size:12px;color:var(--soft);opacity:.8;margin-left:8px;white-space:nowrap}.upd{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:60;background:#ffd23f;color:#1a1033;border-radius:16px;padding:12px 16px;font-weight:800;display:flex;gap:12px;align-items:center;box-shadow:0 8px 30px rgba(0,0,0,.45)}.upd button{min-height:40px;padding:0 14px;background:#1a1033;color:#fff}.nav .npar{margin-left:6px;box-shadow:inset 0 0 0 1px var(--line)}
 .pgate{display:flex;flex-direction:column;gap:12px;max-width:420px;margin:8px 0}.pgate label{font:400 28px "Lilita One",Nunito}.prow{display:flex;gap:10px}.prow input{flex:1;min-width:0;font:inherit;font-size:20px;padding:12px 14px;border-radius:12px;border:0;color:inherit;background:rgba(255,255,255,.08);box-shadow:inset 0 0 0 1px var(--line)}.pmsg{color:var(--soft);min-height:22px}.pnote{color:var(--soft);max-width:640px;margin:16px 0}
 @media(max-width:640px){.logo b{font-size:20px}.nav a{padding:0 10px;font-size:15px}.pad button{width:58px;height:58px}.top .wrap{gap:6px}}
 .allg{font-size:28px;margin:6px 0 16px}
@@ -233,7 +234,7 @@ window.SH=(()=>{
 
 <header class="top"><div class="wrap">
 <a class="logo" href="#" aria-label="Zur Spielhalle"><canvas id="lg" width="88" height="88"></canvas><b>Pauls <span>Spielhalle</span></b></a>
-<nav class="nav"><a href="#" id="n-home">Spiele</a><a href="#schule" id="n-school">Schule</a><a href="#skins" id="n-skins">Skins</a><a href="#bestenliste" id="n-lb">Bestenliste</a><a href="#eltern" id="n-par" class="npar" aria-label="Elternbereich">🔒 Eltern</a></nav>
+<nav class="nav"><a href="#" id="n-home">Spiele</a><a href="#schule" id="n-school">Schule</a><a href="#skins" id="n-skins">Skins</a><a href="#bestenliste" id="n-lb">Bestenliste</a><a href="#eltern" id="n-par" class="npar" aria-label="Elternbereich">🔒 Eltern</a><span class="vtag" id="vtop"></span></nav>
 <span class="funk" id="funk" title="Funken: sammelst du beim Spielen"><i></i><span id="fk">0</span></span>
 <button class="snd" id="snd" aria-label="Ton an oder aus"></button>
 </div></header>
@@ -241,7 +242,7 @@ window.SH=(()=>{
 <main class="wrap view" id="v-home">
 <section class="hero"><div><h1>Was spielen wir heute?</h1><p>Sammle in jedem Spiel Funken und schalte damit neue Skins frei. Nach jeder Runde kannst du dich in die Bestenliste eintragen.</p></div></section>
 <div class="grid" id="cards"></div>
-<p class="elt"><a href="#eltern">🔒 Elternbereich</a></p><p class="ver">Version 6</p>
+<p class="elt"><a href="#eltern">🔒 Elternbereich</a></p><p class="ver">© Schlier · Version <b id="vnum"></b> · Stand <span id="vtime"></span></p>
 </main>
 
 <main class="wrap view" id="v-game" hidden>
@@ -279,17 +280,17 @@ window.SH=(()=>{
 <div class="row"><button class="play" id="fagain">Nochmal</button><button class="ghost" id="fx" hidden></button><button class="ghost" id="fmenu">Zur Spielhalle</button></div>
 </div></div>
 
-<script src="spiele/huepfkomet.js"></script>
-<script src="spiele/wurmi.js"></script>
-<script src="spiele/kloetzchen.js"></script>
-<script src="spiele/brecher.js"></script>
-<script src="spiele/verdoppler.js"></script>
-<script src="spiele/paare.js"></script>
-<script src="spiele/turbo.js"></script>
-<script src="spiele/klicker.js"></script>
-<script src="spiele/schule.js"></script>
-<script src="spiele/pruefung.js"></script>
-<script src="spiele/lernfoto.js"></script>
+<script src="spiele/huepfkomet.js?v=6"></script>
+<script src="spiele/wurmi.js?v=6"></script>
+<script src="spiele/kloetzchen.js?v=6"></script>
+<script src="spiele/brecher.js?v=6"></script>
+<script src="spiele/verdoppler.js?v=6"></script>
+<script src="spiele/paare.js?v=6"></script>
+<script src="spiele/turbo.js?v=6"></script>
+<script src="spiele/klicker.js?v=6"></script>
+<script src="spiele/schule.js?v=6"></script>
+<script src="spiele/pruefung.js?v=6"></script>
+<script src="spiele/lernfoto.js?v=6"></script>
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -349,6 +350,11 @@ function route(){const h=location.hash.slice(1);if(cur&&cur.stop)cur.stop();cur=
   SH.onDiff=g?()=>bestLine(g):null;
   window.scrollTo(0,0)}
 window.addEventListener('hashchange',route);
+const BUILD={v:'6',t:'07.12.2026 20:35'};
+$('vnum').textContent=BUILD.v;$('vtime').textContent=BUILD.t;$('vtop').textContent='v'+BUILD.v;
+(function(){try{fetch('version.json?'+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(j=>{if(!j||!j.v||j.v===BUILD.v)return;
+  const d=document.createElement('div');d.className='upd';d.setAttribute('role','status');d.innerHTML='Neue Version '+j.v+' ist da. <button>Jetzt laden</button>';
+  d.querySelector('button').onclick=()=>{location.href=location.pathname+'?v='+encodeURIComponent(j.v)+location.hash};document.body.appendChild(d)}).catch(()=>{})}catch(e){}})();
 const GAMEKEYS=['Space','ArrowUp','ArrowDown','ArrowLeft','ArrowRight'];
 window.addEventListener('keydown',e=>{if(!cur||!cur.key||!$('fin').hidden||e.target.tagName==='INPUT')return;if(e.target.tagName==='BUTTON'&&(e.code==='Space'||e.code==='Enter')&&!e.target.closest('.stage'))return;if(GAMEKEYS.includes(e.code))e.preventDefault();cur.key(e,true)});
 window.addEventListener('keyup',e=>{if(cur&&cur.key)cur.key(e,false)});
