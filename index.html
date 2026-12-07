@@ -252,8 +252,8 @@ window.SH=(()=>{
 </main>
 
 <main class="wrap view" id="v-parent" hidden>
-<section class="hero"><div><h1>Elternbereich</h1><p id="pp">Dieser Bereich ist für Eltern. Löse die Aufgabe, um weiterzukommen. Das ist nur ein Schutz, damit Kinder nicht aus Versehen hier landen. Es ist keine echte Sicherheit.</p></div></section>
-<form class="pgate" id="pgate" autocomplete="off"><label for="pa" id="pq"></label><div class="prow"><input id="pa" inputmode="numeric" pattern="[0-9]*" aria-label="Antwort"><button class="btn" type="submit">Weiter</button></div><div class="pmsg" id="pmsg" role="status"></div></form>
+<section class="hero"><div><h1>Elternbereich</h1><p id="pp">Dieser Bereich ist für Eltern. Gib die PIN ein, um weiterzukommen. Das ist nur ein Kinderschutz, damit Kinder nicht aus Versehen hier landen. Es ist keine echte Sicherheit.</p></div></section>
+<form class="pgate" id="pgate" autocomplete="off"><label for="pa" id="pq">PIN eingeben</label><div class="prow"><input id="pa" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="8" autocomplete="off" aria-label="PIN"><button class="btn" type="submit">Weiter</button></div><div class="pmsg" id="pmsg" role="status"></div></form>
 <div id="pin" hidden><div class="grid" id="pcards"></div><p class="pnote">Die Fotos gehen nirgendwohin, bis du im Teilen-Menü einen Empfänger wählst. Aus den Fotos baut Claude danach neue Lernpakete für den Prüfungstrainer.</p><p><a class="btn ghost" href="#" id="plock">Elternbereich sperren</a></p></div>
 </main>
 
@@ -280,17 +280,17 @@ window.SH=(()=>{
 <div class="row"><button class="play" id="fagain">Nochmal</button><button class="ghost" id="fx" hidden></button><button class="ghost" id="fmenu">Zur Spielhalle</button></div>
 </div></div>
 
-<script src="spiele/huepfkomet.js?v=6"></script>
-<script src="spiele/wurmi.js?v=6"></script>
-<script src="spiele/kloetzchen.js?v=6"></script>
-<script src="spiele/brecher.js?v=6"></script>
-<script src="spiele/verdoppler.js?v=6"></script>
-<script src="spiele/paare.js?v=6"></script>
-<script src="spiele/turbo.js?v=6"></script>
-<script src="spiele/klicker.js?v=6"></script>
-<script src="spiele/schule.js?v=6"></script>
-<script src="spiele/pruefung.js?v=6"></script>
-<script src="spiele/lernfoto.js?v=6"></script>
+<script src="spiele/huepfkomet.js?v=7"></script>
+<script src="spiele/wurmi.js?v=7"></script>
+<script src="spiele/kloetzchen.js?v=7"></script>
+<script src="spiele/brecher.js?v=7"></script>
+<script src="spiele/verdoppler.js?v=7"></script>
+<script src="spiele/paare.js?v=7"></script>
+<script src="spiele/turbo.js?v=7"></script>
+<script src="spiele/klicker.js?v=7"></script>
+<script src="spiele/schule.js?v=7"></script>
+<script src="spiele/pruefung.js?v=7"></script>
+<script src="spiele/lernfoto.js?v=7"></script>
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -334,10 +334,20 @@ $('fmenu').onclick=()=>{close();location.hash=curG&&curG.school?'schule':''};
 /* Navigation */
 function bestLine(g){const t=topOf(g.boards[0],g);$('gbest').innerHTML=t?`Rekord (${SH.dname(SH.getDiff(g.id))})<b>${SH.esc(t.n)} · ${SH.esc(t.l)}</b>`:''}
 function parentOK(){try{return sessionStorage.getItem('sh.eltern')==='1'}catch(e){return false}}
-let pAns=0;
-function parentView(wrong){cards();const ok=parentOK();$('pgate').hidden=ok;$('pp').hidden=ok;$('pin').hidden=!ok;
-  if(!ok){const a=13+Math.floor(Math.random()*17),b=12+Math.floor(Math.random()*12);pAns=a*b;$('pq').textContent='Was ist '+a+' × '+b+'?';$('pa').value='';$('pmsg').textContent=wrong?'Nicht ganz. Hier ist eine neue Aufgabe.':''}}
-$('pgate').addEventListener('submit',e=>{e.preventDefault();if(+$('pa').value===pAns){try{sessionStorage.setItem('sh.eltern','1')}catch(x){}parentView()}else parentView(true)});
+const PINCFG={salt:'d8a71c6a6fe1a0a3e0d77027a3c47c0b',it:600000,hash:'42319cc6f778d6362ad737821610326668c19edd9f63436968e1f7666cfd4f62'};
+let pFail=0,pLock=0;
+const hex=b=>[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('');
+const unhex=h=>new Uint8Array(h.match(/../g).map(x=>parseInt(x,16)));
+async function pinOK(v){const k=await crypto.subtle.importKey('raw',new TextEncoder().encode(v),'PBKDF2',false,['deriveBits']);
+  const r=await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:unhex(PINCFG.salt),iterations:PINCFG.it},k,256);return hex(r)===PINCFG.hash}
+function parentView(msg){cards();const ok=parentOK();$('pgate').hidden=ok;$('pp').hidden=ok;$('pin').hidden=!ok;if(!ok){$('pa').value='';$('pmsg').textContent=msg||''}}
+$('pgate').addEventListener('submit',async e=>{e.preventDefault();
+  if(Date.now()<pLock){$('pmsg').textContent='Bitte kurz warten und dann nochmal versuchen.';return}
+  const v=$('pa').value.trim();if(!v)return;$('pmsg').textContent='Prüfe …';
+  if(!(window.crypto&&crypto.subtle)){$('pmsg').textContent='Dieser Browser kann die PIN nicht prüfen. Bitte die Seite über https öffnen.';return}
+  let ok=false;try{ok=await pinOK(v)}catch(x){}
+  if(ok){pFail=0;try{sessionStorage.setItem('sh.eltern','1')}catch(x){}parentView()}
+  else{pFail++;if(pFail>=3){pLock=Date.now()+30000;pFail=0;parentView('Dreimal falsch. Bitte 30 Sekunden warten.')}else parentView('Falsche PIN.')}});
 $('plock').addEventListener('click',e=>{e.preventDefault();try{sessionStorage.removeItem('sh.eltern')}catch(x){}location.hash='';});
 function route(){const h=location.hash.slice(1);if(cur&&cur.stop)cur.stop();cur=null;close();
   const g=SH.games.find(x=>x.id===h);
@@ -350,7 +360,7 @@ function route(){const h=location.hash.slice(1);if(cur&&cur.stop)cur.stop();cur=
   SH.onDiff=g?()=>bestLine(g):null;
   window.scrollTo(0,0)}
 window.addEventListener('hashchange',route);
-const BUILD={v:'6',t:'07.12.2026 20:35'};
+const BUILD={v:'7',t:'07.12.2026 20:40'};
 $('vnum').textContent=BUILD.v;$('vtime').textContent=BUILD.t;$('vtop').textContent='v'+BUILD.v;
 (function(){try{fetch('version.json?'+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(j=>{if(!j||!j.v||j.v===BUILD.v)return;
   const d=document.createElement('div');d.className='upd';d.setAttribute('role','status');d.innerHTML='Neue Version '+j.v+' ist da. <button>Jetzt laden</button>';
