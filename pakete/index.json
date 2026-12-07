@@ -1,4 +1,8 @@
 {
-  "hinweis": "Liste aller Aufgabenpakete. Neue Pakete: Datei hier ablegen und den Dateinamen unten eintragen.",
-  "pakete": ["mathe-beispiel.json", "latein-beispiel.json"]
+ "hinweis": "Liste aller Aufgabenpakete. Neue Pakete: Datei hier ablegen und den Dateinamen unten eintragen.",
+ "pakete": [
+  "mathe-beispiel.json",
+  "latein-beispiel.json",
+  "englisch-headlight3-1.json"
+ ]
 }

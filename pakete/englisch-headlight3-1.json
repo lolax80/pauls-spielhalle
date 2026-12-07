@@ -1,0 +1,484 @@
+{
+ "id": "englisch-headlight3-1",
+ "fach": "Englisch",
+ "titel": "Headlight 3: Present Perfect, Erzählen, Bild, Mediation",
+ "klasse": 7,
+ "arbeit": "Nächste Englischarbeit (nach Checkliste „Ich kann …“)",
+ "fragen": [
+  {
+   "thema": "Present Perfect: since und for",
+   "typ": "wahl",
+   "frage": "Ergänze: I have lived in Berlin ___ 2018.",
+   "antworten": [
+    "for",
+    "since",
+    "ago",
+    "from"
+   ],
+   "richtig": 1,
+   "erklaerung": "since + Zeitpunkt (2018, Monday, 5 o'clock). for + Zeitraum (three years)."
+  },
+  {
+   "thema": "Present Perfect: since und for",
+   "typ": "wahl",
+   "frage": "Ergänze: She has played the guitar ___ three years.",
+   "antworten": [
+    "since",
+    "at",
+    "for",
+    "in"
+   ],
+   "richtig": 2,
+   "erklaerung": "for + Zeitraum: for three years, for two weeks."
+  },
+  {
+   "thema": "Present Perfect: since und for",
+   "typ": "wahl",
+   "frage": "Welcher Satz ist richtig?",
+   "antworten": [
+    "He has been ill since a week.",
+    "He has been ill for a week.",
+    "He is ill for a week.",
+    "He was ill since a week."
+   ],
+   "richtig": 1,
+   "erklaerung": "Dauer bis jetzt: Present Perfect. „a week“ ist ein Zeitraum, also for."
+  },
+  {
+   "thema": "Present Perfect: since und for",
+   "typ": "wahl",
+   "frage": "Wie fragt man nach der Dauer („Wie lange …?“)?",
+   "antworten": [
+    "How long have you had your bike?",
+    "When have you had your bike?",
+    "How many have you had your bike?",
+    "How long you have your bike?"
+   ],
+   "richtig": 0,
+   "erklaerung": "How long + have/has + Person + Partizip? Zum Beispiel: How long have you had your bike?"
+  },
+  {
+   "thema": "Present Perfect: since und for",
+   "typ": "eingabe",
+   "frage": "Ergänze since oder for: We have known each other ___ September.",
+   "loesung": [
+    "since"
+   ],
+   "erklaerung": "September ist ein Zeitpunkt, also since."
+  },
+  {
+   "thema": "Present Perfect: since und for",
+   "typ": "eingabe",
+   "frage": "Ergänze since oder for: They have been here ___ two hours.",
+   "loesung": [
+    "for"
+   ],
+   "erklaerung": "two hours ist ein Zeitraum, also for."
+  },
+  {
+   "thema": "Present Perfect: since und for",
+   "typ": "eingabe",
+   "frage": "Bilde das Partizip von „be“ (I have ___ here for an hour).",
+   "loesung": [
+    "been"
+   ],
+   "erklaerung": "be – was/were – been."
+  },
+  {
+   "thema": "Erfahrungen (ever, never, yet)",
+   "typ": "wahl",
+   "frage": "Ergänze: Have you ___ been to London?",
+   "antworten": [
+    "ever",
+    "never",
+    "yet",
+    "still"
+   ],
+   "richtig": 0,
+   "erklaerung": "ever = jemals, in Fragen. Have you ever been to London?"
+  },
+  {
+   "thema": "Erfahrungen (ever, never, yet)",
+   "typ": "wahl",
+   "frage": "Welcher Satz sagt: „Ich war noch nie in Schottland“?",
+   "antworten": [
+    "I have ever been to Scotland.",
+    "I have never been to Scotland.",
+    "I never have been in Scotland.",
+    "I haven't never been to Scotland."
+   ],
+   "richtig": 1,
+   "erklaerung": "never steht zwischen have und Partizip: I have never been …"
+  },
+  {
+   "thema": "Erfahrungen (ever, never, yet)",
+   "typ": "wahl",
+   "frage": "Ergänze: I haven't finished my homework ___.",
+   "antworten": [
+    "already",
+    "ever",
+    "yet",
+    "since"
+   ],
+   "richtig": 2,
+   "erklaerung": "yet = noch (in Verneinung und Fragen am Satzende). already = schon (in Aussagen)."
+  },
+  {
+   "thema": "Erfahrungen (ever, never, yet)",
+   "typ": "eingabe",
+   "frage": "Partizip von „see“? (I have ___ that film.)",
+   "loesung": [
+    "seen"
+   ],
+   "erklaerung": "see – saw – seen."
+  },
+  {
+   "thema": "Erfahrungen (ever, never, yet)",
+   "typ": "eingabe",
+   "frage": "Partizip von „eat“? (We have never ___ sushi.)",
+   "loesung": [
+    "eaten"
+   ],
+   "erklaerung": "eat – ate – eaten."
+  },
+  {
+   "thema": "Erfahrungen (ever, never, yet)",
+   "typ": "eingabe",
+   "frage": "Partizip von „go“? (She has ___ to Paris twice.)",
+   "loesung": [
+    "gone",
+    "been"
+   ],
+   "erklaerung": "go – went – gone. Für „schon dort gewesen“ nimmt man meist been."
+  },
+  {
+   "thema": "Telefonieren",
+   "typ": "wahl",
+   "frage": "Wie meldet man sich am Telefon höflich?",
+   "antworten": [
+    "Hello, this is Paul speaking.",
+    "Hello, I am Paul here.",
+    "Hello, here Paul.",
+    "Hello, it is me Paul."
+   ],
+   "richtig": 0,
+   "erklaerung": "This is … speaking. = Hier spricht …"
+  },
+  {
+   "thema": "Telefonieren",
+   "typ": "wahl",
+   "frage": "Was heißt „Can I take a message?“",
+   "antworten": [
+    "Darf ich anrufen?",
+    "Kann ich etwas ausrichten?",
+    "Haben Sie eine Nachricht?",
+    "Wer ist da?"
+   ],
+   "richtig": 1,
+   "erklaerung": "take a message = eine Nachricht entgegennehmen / etwas ausrichten."
+  },
+  {
+   "thema": "Telefonieren",
+   "typ": "wahl",
+   "frage": "Du willst, dass jemand wartet. Was sagst du?",
+   "antworten": [
+    "Hold on, please.",
+    "Hang up, please.",
+    "Call me, please.",
+    "Put on, please."
+   ],
+   "richtig": 0,
+   "erklaerung": "Hold on = Moment, bitte (am Apparat bleiben). Hang up = auflegen."
+  },
+  {
+   "thema": "Telefonieren",
+   "typ": "eingabe",
+   "frage": "Wie heißt „auflegen“ am Telefon? (hang ___)",
+   "loesung": [
+    "up",
+    "hang up"
+   ],
+   "erklaerung": "hang up = auflegen."
+  },
+  {
+   "thema": "Radiointerview",
+   "typ": "wahl",
+   "frage": "Welche Frage passt zu einem Interview?",
+   "antworten": [
+    "Where do you come from?",
+    "Where comes you from?",
+    "From where you come?",
+    "What you come from?"
+   ],
+   "richtig": 0,
+   "erklaerung": "Fragen im Present Simple mit do/does: Where do you come from?"
+  },
+  {
+   "thema": "Radiointerview",
+   "typ": "wahl",
+   "frage": "Ergänze: ___ have you been a football player? – For ten years.",
+   "antworten": [
+    "When",
+    "How long",
+    "How much",
+    "What"
+   ],
+   "richtig": 1,
+   "erklaerung": "For ten years antwortet auf How long …?"
+  },
+  {
+   "thema": "Radiointerview",
+   "typ": "wahl",
+   "frage": "Was bedeutet „interviewer“?",
+   "antworten": [
+    "Der Gast",
+    "Der Zuhörer",
+    "Die Person, die fragt",
+    "Der Sprecher der Nachrichten"
+   ],
+   "richtig": 2,
+   "erklaerung": "Der interviewer stellt die Fragen, der interviewee antwortet."
+  },
+  {
+   "thema": "Geschichten erzählen",
+   "typ": "wahl",
+   "frage": "Ergänze: While I ___ TV, the phone rang.",
+   "antworten": [
+    "watched",
+    "was watching",
+    "have watched",
+    "watch"
+   ],
+   "richtig": 1,
+   "erklaerung": "Eine längere Handlung im Hintergrund: Past Progressive (was watching). Das Klingeln ist die kurze Handlung."
+  },
+  {
+   "thema": "Geschichten erzählen",
+   "typ": "wahl",
+   "frage": "Welches Wort passt? ___ , we went home. (am Ende)",
+   "antworten": [
+    "Suddenly",
+    "Finally",
+    "Because",
+    "But"
+   ],
+   "richtig": 1,
+   "erklaerung": "Finally = schließlich, zum Schluss. Signalwörter machen Geschichten lebendig: first, then, after that, suddenly, finally."
+  },
+  {
+   "thema": "Geschichten erzählen",
+   "typ": "eingabe",
+   "frage": "Past Simple von „run“?",
+   "loesung": [
+    "ran"
+   ],
+   "erklaerung": "run – ran – run."
+  },
+  {
+   "thema": "Geschichten erzählen",
+   "typ": "eingabe",
+   "frage": "Past Simple von „buy“?",
+   "loesung": [
+    "bought"
+   ],
+   "erklaerung": "buy – bought – bought."
+  },
+  {
+   "thema": "Geschichten erzählen",
+   "typ": "wahl",
+   "frage": "Welcher Satz ist ein guter Anfang für eine Geschichte?",
+   "antworten": [
+    "It was a dark and stormy night.",
+    "Dark night stormy was.",
+    "Night is dark.",
+    "I am happy."
+   ],
+   "richtig": 0,
+   "erklaerung": "Ein Anfang nennt Zeit, Ort und Stimmung. Past Simple oder Past Progressive passen."
+  },
+  {
+   "thema": "Zeitungsartikel",
+   "typ": "wahl",
+   "frage": "Was ist eine „headline“?",
+   "antworten": [
+    "Der Name des Autors",
+    "Die Überschrift",
+    "Das Foto",
+    "Der letzte Satz"
+   ],
+   "richtig": 1,
+   "erklaerung": "headline = Überschrift. Sie steht oben im Artikel."
+  },
+  {
+   "thema": "Zeitungsartikel",
+   "typ": "wahl",
+   "frage": "Was sagt ein Zeitungsartikel vor allem?",
+   "antworten": [
+    "Wer, was, wann, wo, warum",
+    "Nur die Meinung des Autors",
+    "Einen Witz",
+    "Eine Einkaufsliste"
+   ],
+   "richtig": 0,
+   "erklaerung": "Die fünf W-Fragen: who, what, when, where, why."
+  },
+  {
+   "thema": "Zeitungsartikel",
+   "typ": "eingabe",
+   "frage": "Was heißt „newspaper“ auf Deutsch?",
+   "loesung": [
+    "Zeitung",
+    "die Zeitung",
+    "eine Zeitung"
+   ],
+   "erklaerung": "newspaper = Zeitung."
+  },
+  {
+   "thema": "Bild beschreiben",
+   "typ": "wahl",
+   "frage": "Wie sagt man „im Hintergrund“?",
+   "antworten": [
+    "in the background",
+    "at the back-ground",
+    "on the ground back",
+    "in the foreground"
+   ],
+   "richtig": 0,
+   "erklaerung": "in the background = im Hintergrund, in the foreground = im Vordergrund."
+  },
+  {
+   "thema": "Bild beschreiben",
+   "typ": "wahl",
+   "frage": "Wie sagt man „links im Bild“?",
+   "antworten": [
+    "on the left",
+    "in the left",
+    "at left",
+    "by the left side only"
+   ],
+   "richtig": 0,
+   "erklaerung": "on the left = links, on the right = rechts, in the middle = in der Mitte."
+  },
+  {
+   "thema": "Bild beschreiben",
+   "typ": "wahl",
+   "frage": "Wie beschreibt man, was gerade auf dem Bild passiert?",
+   "antworten": [
+    "Present Progressive: A boy is running.",
+    "Past Simple: A boy ran.",
+    "Present Perfect: A boy has run.",
+    "Future: A boy will run."
+   ],
+   "richtig": 0,
+   "erklaerung": "Bildbeschreibung: Present Progressive für das, was man gerade sieht (is running, are playing)."
+  },
+  {
+   "thema": "Bild beschreiben",
+   "typ": "eingabe",
+   "frage": "Ergänze: In the ___ of the picture I can see a tree. (Mitte)",
+   "loesung": [
+    "middle",
+    "centre",
+    "center"
+   ],
+   "erklaerung": "in the middle of the picture = in der Mitte des Bildes."
+  },
+  {
+   "thema": "Mediation (Broschüren)",
+   "typ": "wahl",
+   "frage": "Eine Broschüre sagt: „Opening hours: 9 am to 5 pm“. Was sagst du auf Deutsch?",
+   "antworten": [
+    "Das Museum ist von 9 bis 17 Uhr geöffnet.",
+    "Das Museum kostet 9 Euro.",
+    "Das Museum schließt um 9 Uhr.",
+    "Das Museum ist nur nachmittags offen."
+   ],
+   "richtig": 0,
+   "erklaerung": "Bei Mediation gibst du nur die wichtigen Infos wieder: opening hours = Öffnungszeiten. Du musst nicht Wort für Wort übersetzen."
+  },
+  {
+   "thema": "Mediation (Broschüren)",
+   "typ": "wahl",
+   "frage": "Was heißt „admission fee“?",
+   "antworten": [
+    "Eintrittspreis",
+    "Öffnungszeit",
+    "Führung",
+    "Eingang"
+   ],
+   "richtig": 0,
+   "erklaerung": "admission fee = Eintrittspreis. Auch: entrance fee."
+  },
+  {
+   "thema": "Mediation (Broschüren)",
+   "typ": "eingabe",
+   "frage": "Was heißt „guided tour“ auf Deutsch?",
+   "loesung": [
+    "Führung",
+    "die Führung",
+    "eine Führung"
+   ],
+   "erklaerung": "guided tour = Führung durch ein Gebäude oder eine Stadt."
+  },
+  {
+   "thema": "Sehenswürdigkeiten",
+   "typ": "wahl",
+   "frage": "Welche Sehenswürdigkeit steht in London?",
+   "antworten": [
+    "Eiffel Tower",
+    "Big Ben",
+    "Brandenburg Gate",
+    "Colosseum"
+   ],
+   "richtig": 1,
+   "erklaerung": "Big Ben steht in London. Eiffelturm = Paris, Brandenburger Tor = Berlin, Kolosseum = Rom."
+  },
+  {
+   "thema": "Sehenswürdigkeiten",
+   "typ": "wahl",
+   "frage": "Welcher Fluss fließt durch London?",
+   "antworten": [
+    "The Thames",
+    "The Rhine",
+    "The Seine",
+    "The Danube"
+   ],
+   "richtig": 0,
+   "erklaerung": "The River Thames = die Themse."
+  },
+  {
+   "thema": "Sehenswürdigkeiten",
+   "typ": "wahl",
+   "frage": "Ergänze: The Tower Bridge ___ built in 1894.",
+   "antworten": [
+    "were",
+    "is",
+    "was",
+    "has"
+   ],
+   "richtig": 2,
+   "erklaerung": "Passiv im Past Simple: was built. Das Bauwerk steht im Singular, also was."
+  },
+  {
+   "thema": "Sehenswürdigkeiten",
+   "typ": "eingabe",
+   "frage": "Was heißt „sights“ oder „sightseeing“? Übersetze „sight“ (Plural: Sehens…).",
+   "loesung": [
+    "Sehenswürdigkeit",
+    "die Sehenswürdigkeit",
+    "Sehenswürdigkeiten"
+   ],
+   "erklaerung": "sights = Sehenswürdigkeiten, to go sightseeing = Sehenswürdigkeiten besichtigen."
+  },
+  {
+   "thema": "Sehenswürdigkeiten",
+   "typ": "eingabe",
+   "frage": "Ergänze: Hungerford Bridge is ___ the River Thames. (über)",
+   "loesung": [
+    "over",
+    "across"
+   ],
+   "erklaerung": "over / across the river = über den Fluss."
+  }
+ ]
+}
