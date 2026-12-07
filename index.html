@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pauls Spielhalle</title>
+<meta name="claude:search" content="Eine kleine Spielhalle im Browser: ein Menü, in dem man Spiele auswählt. Das erste Spiel heißt Hüpfkomet, ein Rhythmus-Läufer mit einem Knopf, in dem ein runder Komet automatisch durch eine Kristallschlucht rennt und über Kristalle und Blöcke springt. Abendlicher Look in Violett und Orange, funktioniert mit Tastatur, Maus und Touch.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: fröhlich, mutig, für einen 12-Jährigen – kurze Sätze, große Knöpfe
+   IDEA: eine kleine Spielhalle am Abend; jedes Spiel ist ein leuchtender Automat
+   PICTURE: Hüpfkomet springt über Kristalle vor Abendsonne und Tafelbergen
+   COLOUR and TYPE: tiefes Violett, Sonnen-Orange, Kristall-Minz; Lilita One + Nunito
+   LAYOUT: Titel, großer Spielautomat, dann Plätze für kommende Spiele; Spiel füllt die Breite */
+:root{color-scheme:light dark;--bg:light-dark(#fff1e0,#1a1033);--ink:light-dark(#2a1250,#fbefff);--card:light-dark(#ffffff,#271a4a);--vio:#5b2bb5;--org:#ff7a2f;--mint:#3fe0c5;--soft:light-dark(#7a5aa8,#bba6e6)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:600 16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Lilita One",Nunito,sans-serif;font-weight:400;line-height:1.05;margin:0;text-wrap:balance}
+.band{padding:clamp(20px,4vw,48px) max(5vw,16px);max-width:1240px;margin:0 auto}
+button{font:inherit;cursor:pointer;border:0;border-radius:14px;min-height:44px;padding:0 18px;font-weight:800}
+button:focus-visible,a:focus-visible,.stage:focus-visible{outline:3px solid var(--org);outline-offset:3px}
+.hide{display:none!important}
+/* Menü */
+header.band{display:flex;align-items:center;gap:16px;padding-bottom:8px}
+header svg{width:56px;height:56px;flex:none}
+h1{font-size:clamp(34px,6vw,52px);color:var(--vio)}
+:root[data-theme=dark] h1{color:#fff}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) h1{color:#fff}}
+.sub{margin:4px 0 0;color:var(--soft);font-size:17px}
+.hero{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);background:#2a1557;color:#fff;border-radius:28px;overflow:hidden;box-shadow:0 14px 0 #1a0c3a,0 24px 50px rgba(40,10,90,.35)}
+.hero svg{width:100%;height:100%;display:block;min-height:260px}
+.hero .txt{padding:clamp(20px,3vw,40px);display:flex;flex-direction:column;justify-content:center;gap:14px}
+.hero h2{font-size:clamp(36px,5vw,52px);color:#ffb35c}
+.hero p{margin:0;font-size:17px;color:#e6dcff}
+.tag{align-self:flex-start;background:var(--mint);color:#0b3b36;border-radius:99px;padding:2px 12px;font-size:14px;font-weight:800}
+.play{background:var(--org);color:#fff;font-size:20px;min-height:56px;box-shadow:0 5px 0 #b84a12;align-self:flex-start;padding:0 28px}
+.play:active{transform:translateY(3px);box-shadow:0 2px 0 #b84a12}
+.soon{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:18px;margin-top:22px}
+.slot{border:3px dashed color-mix(in srgb,var(--soft) 60%,transparent);border-radius:22px;padding:22px;display:flex;gap:14px;align-items:center;color:var(--soft)}
+.slot b{display:block;color:var(--ink);font-size:18px}
+.slot .q{font-family:"Lilita One";font-size:34px;width:56px;height:56px;border-radius:16px;display:grid;place-items:center;background:color-mix(in srgb,var(--soft) 18%,transparent);flex:none}
+footer{color:var(--soft);font-size:14px}
+@media(max-width:700px){.hero{grid-template-columns:1fr}.hero svg{min-height:200px;max-height:240px}}
+/* Spiel */
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.back{background:transparent;color:var(--ink);border:2px solid color-mix(in srgb,var(--soft) 50%,transparent)}
+.bar h2{font-size:30px;margin-inline-end:auto;color:var(--org)}
+.lv{background:var(--card);color:var(--ink);border:2px solid transparent;text-align:start;line-height:1.2;padding:6px 14px}
+.lv small{display:block;font-weight:600;color:var(--soft);font-size:13px}
+.lv[aria-pressed=true]{border-color:var(--org)}
+.snd{background:var(--card);color:var(--ink)}
+.stage{position:relative;margin-top:14px;border-radius:22px;overflow:hidden;background:#2a1557;aspect-ratio:16/9;max-height:78vh;width:100%;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.hud{position:absolute;top:10px;left:12px;right:12px;display:flex;gap:12px;align-items:center;color:#fff;pointer-events:none;font-weight:800;text-shadow:0 2px 0 rgba(0,0,0,.35)}
+.prog{flex:1;height:14px;border-radius:99px;background:rgba(255,255,255,.22);overflow:hidden;position:relative}
+.prog i{position:absolute;inset:0 auto 0 0;background:linear-gradient(90deg,var(--mint),#ffe45c);border-radius:99px;width:0}
+.prog s{position:absolute;top:-3px;bottom:-3px;width:3px;background:#fff;border-radius:2px;text-decoration:none;left:0}
+.hud span{white-space:nowrap;font-size:15px}
+.pause{pointer-events:auto;min-height:36px;padding:0 12px;background:rgba(255,255,255,.2);color:#fff;border-radius:10px}
+.ov{position:absolute;inset:0;display:grid;place-items:center;text-align:center;background:rgba(20,8,48,.55);color:#fff;padding:16px}
+.ov h3{font-size:clamp(30px,5vw,48px);color:#ffb35c}
+.ov p{margin:8px 0 16px;font-size:17px}
+.ov .row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.ov .ghost{background:rgba(255,255,255,.18);color:#fff}
+.help{color:var(--soft);margin:12px 0 0;font-size:15px}
+kbd{font:800 13px Nunito;background:var(--card);border-radius:6px;padding:1px 7px;color:var(--ink)}
+@media(max-width:600px){.bar h2{font-size:26px;width:100%;order:-1}.stage{aspect-ratio:4/3}}
+@media(prefers-reduced-motion:reduce){.play:active{transform:none}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<radialGradient id="cb" cx=".35" cy=".35" r=".8"><stop offset="0" stop-color="#ffc06a"/><stop offset=".6" stop-color="#ff7a2f"/><stop offset="1" stop-color="#e2452a"/></radialGradient>
+<g id="kometi"><path d="M-14 4 L-62 -10 L-58 2 L-80 6 L-56 12 L-62 22 Z" fill="#ffd23f" opacity=".85"/><circle r="22" fill="url(#cb)"/><ellipse cx="6" cy="-5" rx="7" ry="9" fill="#fff"/><ellipse cx="17" cy="-5" rx="6" ry="8" fill="#fff"/><circle cx="9" cy="-4" r="3.6" fill="#2a1250"/><circle cx="19" cy="-4" r="3.2" fill="#2a1250"/><path d="M6 9 Q13 15 20 9" stroke="#7a1f12" stroke-width="3" fill="none" stroke-linecap="round"/></g>
+<g id="kris"><path d="M-20 0 L0 -44 L20 0 Z" fill="#3fe0c5"/><path d="M-20 0 L0 -44 L0 0 Z" fill="#b8fff1"/><path d="M-20 0 L0 -44 L20 0 Z" fill="none" stroke="#0f5e5a" stroke-width="3" stroke-linejoin="round"/></g>
+</defs></svg>
+
+<main id="menu">
+<header class="band">
+<svg viewBox="-40 -40 80 80" aria-hidden="true"><use href="#kometi" transform="scale(1.2) translate(8 0)"/></svg>
+<div><h1>Pauls Spielhalle</h1><p class="sub">Such dir ein Spiel aus und leg los.</p></div>
+</header>
+<section class="band" style="padding-top:12px">
+<article class="hero">
+<svg viewBox="0 0 640 360" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Der Hüpfkomet springt über leuchtende Kristalle">
+<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a1557"/><stop offset=".55" stop-color="#b3367a"/><stop offset="1" stop-color="#ff8a3d"/></linearGradient></defs>
+<rect width="640" height="360" fill="url(#sky)"/>
+<circle cx="470" cy="215" r="88" fill="#ffd27a"/><circle cx="470" cy="215" r="88" fill="none" stroke="#ffe8b0" stroke-width="6" opacity=".5"/>
+<g fill="#fff" opacity=".8"><circle cx="60" cy="40" r="2"/><circle cx="150" cy="80" r="1.5"/><circle cx="260" cy="30" r="2.2"/><circle cx="380" cy="60" r="1.4"/><circle cx="560" cy="36" r="2"/><circle cx="610" cy="100" r="1.5"/></g>
+<path d="M0 250 L40 250 L60 200 L150 200 L170 245 L300 245 L320 190 L420 190 L440 240 L640 240 L640 360 L0 360Z" fill="#6b2a77"/>
+<path d="M0 285 L90 285 L110 255 L200 255 L215 280 L520 280 L540 250 L640 250 L640 360 L0 360Z" fill="#43195e"/>
+<rect y="300" width="640" height="60" fill="#2a1550"/><rect y="300" width="640" height="5" fill="#9b6bff"/>
+<rect x="360" y="252" width="48" height="48" rx="6" fill="#6a3fd1" stroke="#2b1260" stroke-width="3"/><path d="M363 255 L405 255 L363 290Z" fill="#9b78f0"/>
+<use href="#kris" x="250" y="300"/><use href="#kris" x="290" y="300"/><use href="#kris" x="470" y="300"/>
+<g fill="#ffd23f"><circle cx="110" cy="230" r="5"/><circle cx="140" cy="205" r="4"/><circle cx="160" cy="185" r="3"/></g>
+<use href="#kometi" transform="translate(220 170) rotate(-12) scale(1.5)"/>
+</svg>
+<div class="txt">
+<span class="tag">Neu · 2 Level</span>
+<h2>Hüpfkomet</h2>
+<p>Dein Komet rennt von allein zum Takt. Du musst nur springen! Weich den Kristallen aus und schaff es bis ins Ziel.</p>
+<button class="play" id="go">Spielen</button>
+</div>
+</article>
+<div class="soon">
+<div class="slot"><span class="q">?</span><div><b>Spiel Nummer 2</b>Hier kommt dein nächstes Spiel hin.</div></div>
+<div class="slot"><span class="q">?</span><div><b>Spiel Nummer 3</b>Was wünschst du dir als Nächstes?</div></div>
+</div>
+</section>
+<footer class="band">Pauls Spielhalle · Version 1</footer>
+</main>
+
+<main id="game" class="hide">
+<div class="band">
+<div class="bar">
+<button class="back" id="back">← Spielhalle</button>
+<h2>Hüpfkomet</h2>
+<div class="bar" id="lvls"></div>
+<button class="snd" id="snd" aria-pressed="true">Ton an</button>
+</div>
+<div class="stage" id="stage" tabindex="0" aria-label="Spielfeld. Leertaste oder Tippen zum Springen">
+<canvas id="cv"></canvas>
+<div class="hud"><span id="att">Versuch 1</span><div class="prog"><i id="pb"></i><s id="best"></s></div><span id="pct">0 %</span><button class="pause" id="pz" aria-label="Pause">II</button></div>
+<div class="ov" id="ov"><div><h3 id="ovt">Bereit?</h3><p id="ovp">Tippe, klicke oder drücke die Leertaste zum Springen.</p><div class="row" id="ovb"></div></div></div>
+</div>
+<p class="help">Springen: <kbd>Leertaste</kbd>, <kbd>↑</kbd>, Klick oder Tippen. Gedrückt halten heißt: immer wieder springen. Gelbe Pilze schleudern dich hoch. Pause: <kbd>P</kbd></p>
+</div>
+</main>
+
+<script>
+{
+/*PHYS*/
+const T=40,PW=30,G=2600,JV=780,PADV=1060;
+function buildLevel(segs){
+  const rows=[[],[],[],[]];
+  for(const s of segs){const p=s.split('|').reverse();const n=Math.max(...p.map(r=>r.length));for(let h=0;h<4;h++)rows[h].push((p[h]||'').padEnd(n,'.'))}
+  const R=rows.map(a=>a.join('')),len=R[0].length,blocks=[],spikes=[],pads=[];
+  for(let h=0;h<4;h++)for(let i=0;i<len;i++){const c=R[h][i],x=i*T,y=h*T;
+    if(c==='#')blocks.push({x,y,w:T,h:T});else if(c==='^')spikes.push({x,y});else if(c==='o')pads.push({x,y})}
+  return{blocks,spikes,pads,end:len*T};
+}
+function step(p,jump,L,dt,sp){
+  const py=p.y;p.x+=sp*dt;
+  if(p.g&&jump){p.vy=JV;p.g=false;p.jumped=1}
+  p.vy-=G*dt;p.y+=p.vy*dt;p.g=false;
+  const l=p.x,r=p.x+PW;
+  if(p.y<=0){p.y=0;p.vy=0;p.g=true}
+  for(const b of L.blocks){if(r>b.x+1&&l<b.x+b.w-1){const top=b.y+b.h;if(py>=top-0.01&&p.y<=top){p.y=top;p.vy=0;p.g=true}}}
+  for(const b of L.blocks)if(r-3>b.x&&l+3<b.x+b.w&&p.y+3<b.y+b.h&&p.y+PW-3>b.y)return'dead';
+  for(const s of L.spikes)if(r-3>s.x+13&&l+3<s.x+27&&p.y+3<s.y+22&&p.y+PW>s.y)return'dead';
+  for(const d of L.pads)if(r>d.x+6&&l<d.x+34&&p.y<=d.y+8&&p.y+PW>d.y){p.vy=PADV;p.g=false;p.pad=1}
+  return p.x>L.end?'win':null;
+}
+const LEVELS=[
+ {name:'Kristallschlucht',hint:'leicht',speed:320,segs:[
+  '...............',
+  '.....^..........^.........^.........',
+  '....^^...........^^..........^.......',
+  '.......##........|...#######.......',
+  '.....^....^^......^........',
+  '....o^^^^^...........',
+  '......####......|....^^^^^^.......',
+  '...#.....##......^^......',
+  '........##..........|...#.##....^^....',
+  '...^^^........o^^^^^.......^......',
+  '....##...##...##.......',
+  '.....^^.....^^^...........',
+  '..................']},
+ {name:'Sternenturm',hint:'mittel',speed:370,segs:[
+  '..............',
+  '....^^.......^^^.........^.....',
+  '..........##........|......####.........|....##^^####.........',
+  '...o^^^^^^.....^^......',
+  '.......####.....|...#..^^^^......',
+  '.............##.......|.........##^^##.......|....#.^^^^.##.....',
+  '..^.^.....^^^........',
+  '....o.....#.......|....^^^^^^...........',
+  '........###......|....##^^^##.......|.^^#####^^^.......',
+  '...##..##..##..##.......',
+  '..^^^......o^^^^^^.......^^^.......',
+  '..................']}
+];
+/*ENDPHYS*/
+
+const $=id=>document.getElementById(id);
+const store={get(k,d){try{const v=localStorage.getItem('spielhalle.'+k);return v===null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('spielhalle.'+k,JSON.stringify(v))}catch(e){}}};
+const built=LEVELS.map(l=>buildLevel(l.segs));
+let lvl=store.get('lvl',0)|0;if(!LEVELS[lvl])lvl=0;
+let soundOn=store.get('ton',true);
+
+/* Ton: eigener kleiner Takt mit WebAudio */
+const AU={ctx:null,noise:null,timer:null,next:0,i:0};
+function auInit(){if(AU.ctx)return;try{const C=window.AudioContext||window.webkitAudioContext;AU.ctx=new C();const n=AU.ctx.createBuffer(1,AU.ctx.sampleRate*.3,AU.ctx.sampleRate),d=n.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;AU.noise=n}catch(e){AU.ctx=null}}
+function tone(f,t,len,type,vol,f2){const c=AU.ctx,o=c.createOscillator(),g=c.createGain();o.type=type;o.frequency.setValueAtTime(f,t);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+len);g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.001,t+len);o.connect(g).connect(c.destination);o.start(t);o.stop(t+len+.02)}
+function hat(t,vol){const c=AU.ctx,s=c.createBufferSource(),f=c.createBiquadFilter(),g=c.createGain();s.buffer=AU.noise;f.type='highpass';f.frequency.value=7000;g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.001,t+.05);s.connect(f).connect(g).connect(c.destination);s.start(t);s.stop(t+.06)}
+const mtof=m=>440*2**((m-69)/12);
+const BASS=[[45,0,45,57,0,45,52,0,45,0,45,57,0,52,55,0],[41,0,41,53,0,41,48,0,43,0,43,55,0,50,47,0]];
+const LEAD=[69,0,72,0,76,0,72,74,0,71,0,67,69,0,0,64];
+function sched(){const c=AU.ctx;if(!c)return;const sp=60/(LEVELS[lvl].speed>340?136:124)/4;
+  while(AU.next<c.currentTime+.12){const t=AU.next,s=AU.i%16,bar=(AU.i>>4)%4;
+    if(s%4===0)tone(150,t,.18,'sine',.5,45);if(s%4===2)hat(t,.12);
+    const b=BASS[bar>>1][s];if(b)tone(mtof(b),t,sp*1.6,'square',.06);
+    if(bar%2===1&&LEAD[s])tone(mtof(LEAD[s]),t,sp*1.4,'triangle',.07);
+    AU.next+=sp;AU.i++}}
+function music(on){clearInterval(AU.timer);AU.timer=null;if(on&&soundOn&&AU.ctx){if(AU.ctx.state==='suspended')AU.ctx.resume();AU.next=AU.ctx.currentTime+.05;AU.i=0;AU.timer=setInterval(sched,25)}}
+function sfx(k){if(!soundOn||!AU.ctx)return;const t=AU.ctx.currentTime;
+  if(k==='jump')tone(420,t,.12,'triangle',.12,820);
+  if(k==='pad')tone(300,t,.25,'square',.08,1200);
+  if(k==='crash'){tone(220,t,.35,'sawtooth',.12,50);hat(t,.3)}
+  if(k==='win')[0,4,7,12].forEach((n,i)=>tone(mtof(72+n),t+i*.12,.3,'triangle',.15))}
+
+/* Spielzustand */
+const cv=$('cv'),cx=cv.getContext('2d'),stage=$('stage');
+let W=0,H=0,S=1,DPR=1,state='ready',P,parts=[],trail=[],camY=0,deadT=0,attempts=1,acc=0,last=0,raf=0,held=false,buf=0,stars=[];
+for(let i=0;i<60;i++)stars.push([Math.random(),Math.random()*.55,Math.random()*2+.6,Math.random()*6]);
+const VH=360,GY=300;
+function resize(){const r=stage.getBoundingClientRect();DPR=Math.min(2,window.devicePixelRatio||1);W=r.width;H=r.height;cv.width=W*DPR|0;cv.height=H*DPR|0;S=H/VH;draw()}
+function reset(){P={x:0,y:0,vy:0,g:true,rot:0,sq:1};parts=[];trail=[];camY=0;held=false;buf=0}
+function bestOf(i){return store.get('best'+i,0)}
+function renderLv(){$('lvls').innerHTML=LEVELS.map((l,i)=>`<button class="lv" data-i="${i}" aria-pressed="${i===lvl}">Level ${i+1}: ${l.name}<small>${l.hint} · Rekord ${bestOf(i)} %</small></button>`).join('');$('best').style.left=bestOf(lvl)+'%'}
+function overlay(title,text,btns){$('ovt').textContent=title;$('ovp').textContent=text;$('ovb').innerHTML=btns.map(b=>`<button class="${b[2]||'play'}" data-a="${b[0]}">${b[1]}</button>`).join('');$('ov').classList.remove('hide')}
+function newRun(full){reset();if(full)attempts=1;$('att').textContent='Versuch '+attempts;state='ready';overlay('Level '+(lvl+1)+': '+LEVELS[lvl].name,'Tippe, klicke oder drücke die Leertaste. Dann rennt der Komet los!',[['start','Los geht’s!']]);hud();draw()}
+function start(){auInit();$('ov').classList.add('hide');state='play';last=performance.now();acc=0;music(true);stage.focus({preventScroll:true});loop()}
+function pause(){if(state!=='play')return;state='pause';music(false);overlay('Pause','Kurz durchatmen.',[['resume','Weiter'],['restart','Neu starten','ghost']])}
+function saveBest(){const p=pct();if(p>bestOf(lvl)){store.set('best'+lvl,p);renderLv()}}
+function pct(){return Math.max(0,Math.min(100,Math.floor(P.x/built[lvl].end*100)))}
+function hud(){const p=pct();$('pb').style.width=p+'%';$('pct').textContent=p+' %'}
+function burst(x,y,n,cols,spd){for(let i=0;i<n;i++){const a=Math.random()*6.28,v=(Math.random()*.7+.3)*spd;parts.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v+spd*.3,life:.9,c:cols[i%cols.length],r:Math.random()*4+2})}}
+function update(dt){
+  const L=built[lvl];
+  if(state==='play'){buf=Math.max(0,buf-dt);const wasG=P.g;P.jumped=0;P.pad=0;
+    const res=step(P,held||buf>0,L,dt,LEVELS[lvl].speed);
+    if(P.jumped){buf=0;sfx('jump');P.sq=.75}if(P.pad)sfx('pad');
+    if(!wasG&&P.g)P.sq=1.25;
+    P.rot=P.g?P.rot*.8:Math.max(-.5,Math.min(.5,-P.vy/2000));
+    if(Math.random()<.7)trail.push({x:P.x+6,y:P.y+15+(Math.random()-.5)*10,life:.45});
+    if(res==='dead'){state='dead';deadT=.8;sfx('crash');music(false);burst(P.x+15,P.y+15,28,['#ff7a2f','#ffd23f','#fff'],380);saveBest()}
+    if(res==='win'){state='win';sfx('win');music(false);store.set('best'+lvl,100);renderLv();burst(P.x,P.y+60,60,['#3fe0c5','#ffd23f','#ff7a2f','#fff'],520);
+      overlay('Geschafft!','Du hast „'+LEVELS[lvl].name+'“ im '+attempts+'. Versuch geschafft. Stark!',lvl<LEVELS.length-1?[['next','Nächstes Level'],['restart','Nochmal','ghost']]:[['restart','Nochmal'],['menu','Zur Spielhalle','ghost']])}
+    hud()}
+  if(state==='dead'){deadT-=dt;if(deadT<=0){attempts++;reset();$('att').textContent='Versuch '+attempts;state='play';music(true);hud()}}
+  P.sq+=(1-P.sq)*Math.min(1,dt*12);
+  for(const t of trail)t.life-=dt;trail=trail.filter(t=>t.life>0);
+  for(const p of parts){p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy-=900*dt;p.life-=dt}parts=parts.filter(p=>p.life>0);
+  const ty=Math.max(0,P.y-150);camY+=(ty-camY)*Math.min(1,dt*6);
+}
+function loop(){cancelAnimationFrame(raf);raf=requestAnimationFrame(function f(now){let d=Math.min(.1,(now-last)/1000);last=now;acc+=d;while(acc>=1/120){update(1/120);acc-=1/120}draw();if(state==='play'||state==='dead'||parts.length)raf=requestAnimationFrame(f)})}
+
+/* Zeichnen */
+function draw(){if(!W||!P)return;const L=built[lvl],vw=W/S,camX=P.x-vw*.28,c=cx;
+  c.setTransform(DPR,0,0,DPR,0,0);
+  const sky=c.createLinearGradient(0,0,0,H);sky.addColorStop(0,'#24124f');sky.addColorStop(.55,'#a8357a');sky.addColorStop(1,'#ff8a3d');c.fillStyle=sky;c.fillRect(0,0,W,H);
+  const tt=performance.now()/1000;c.fillStyle='#fff';
+  for(const s of stars){c.globalAlpha=.4+.4*Math.sin(tt*1.5+s[3]);c.beginPath();c.arc(((s[0]*W-camX*S*.05)%W+W)%W,s[1]*H,s[2],0,7);c.fill()}c.globalAlpha=1;
+  c.fillStyle='#ffd27a';c.beginPath();c.arc(W*.72,(GY-70+camY*.3)*S,62*S,0,7);c.fill();
+  layer(c,camX,.15,'#6b2a77',110,48,170);layer(c,camX,.4,'#43195e',62,30,95);
+  c.setTransform(S*DPR,0,0,S*DPR,0,0);c.translate(-camX,GY+camY);
+  const x0=camX-60,x1=camX+vw+60;
+  c.fillStyle='#2a1550';c.fillRect(x0,0,x1-x0,VH);c.fillStyle='#9b6bff';c.fillRect(x0,0,x1-x0,4);
+  c.fillStyle='#3a1f6b';for(let gx=Math.floor(x0/T)*T;gx<x1;gx+=T)c.fillRect(gx+8,16,22,5);
+  const ex=L.end;if(ex>x0-100&&ex<x1+100){for(let i=0;i<10;i++){c.fillStyle=i%2?'#fff':'#3fe0c5';c.fillRect(ex,-i*30-30,14,30)}c.fillStyle='rgba(63,224,197,.25)';c.fillRect(ex+14,-300,60,300)}
+  for(const b of L.blocks){if(b.x>x1||b.x+T<x0)continue;const y=-(b.y+T);c.fillStyle='#6a3fd1';rr(c,b.x+1,y+1,T-2,T-2,6);c.fill();c.fillStyle='#9b78f0';c.beginPath();c.moveTo(b.x+5,y+5);c.lineTo(b.x+T-6,y+5);c.lineTo(b.x+5,y+T-8);c.fill();c.strokeStyle='#2b1260';c.lineWidth=3;rr(c,b.x+1.5,y+1.5,T-3,T-3,6);c.stroke()}
+  for(const s of L.spikes){if(s.x>x1||s.x+T<x0)continue;const y=-s.y;c.beginPath();c.moveTo(s.x+4,y);c.lineTo(s.x+20,y-36);c.lineTo(s.x+36,y);c.closePath();c.fillStyle='#3fe0c5';c.fill();c.beginPath();c.moveTo(s.x+4,y);c.lineTo(s.x+20,y-36);c.lineTo(s.x+20,y);c.fillStyle='#b8fff1';c.fill();c.beginPath();c.moveTo(s.x+4,y);c.lineTo(s.x+20,y-36);c.lineTo(s.x+36,y);c.closePath();c.strokeStyle='#0f5e5a';c.lineWidth=2.5;c.lineJoin='round';c.stroke()}
+  for(const d of L.pads){if(d.x>x1||d.x+T<x0)continue;const y=-d.y;c.fillStyle='rgba(255,210,63,.3)';c.beginPath();c.ellipse(d.x+20,y-6,22,16,0,0,7);c.fill();c.fillStyle='#ffd23f';c.beginPath();c.ellipse(d.x+20,y,15,10,0,Math.PI,0);c.fill();c.fillStyle='#fff6';c.beginPath();c.arc(d.x+15,y-5,3,0,7);c.fill()}
+  for(const t of trail){c.globalAlpha=t.life/.45;c.fillStyle=t.life>.25?'#ffd23f':'#ff7a2f';c.beginPath();c.arc(t.x,-t.y,7*t.life/.45+1,0,7);c.fill()}c.globalAlpha=1;
+  if(state!=='dead'){c.save();c.translate(P.x+15,-P.y-15);c.rotate(P.rot);c.scale(2-P.sq,P.sq);
+    const g=c.createRadialGradient(-5,-5,2,0,0,17);g.addColorStop(0,'#ffc06a');g.addColorStop(.6,'#ff7a2f');g.addColorStop(1,'#e2452a');c.fillStyle=g;c.beginPath();c.arc(0,0,15,0,7);c.fill();
+    c.fillStyle='#fff';c.beginPath();c.ellipse(4,-4,4.5,6,0,0,7);c.ellipse(11.5,-4,4,5.5,0,0,7);c.fill();c.fillStyle='#2a1250';c.beginPath();c.arc(6,-3,2.4,0,7);c.arc(13,-3,2.2,0,7);c.fill();
+    c.strokeStyle='#7a1f12';c.lineWidth=2;c.lineCap='round';c.beginPath();c.moveTo(4,6);c.quadraticCurveTo(9,10,14,6);c.stroke();c.restore()}
+  for(const p of parts){c.globalAlpha=Math.max(0,p.life/.9);c.fillStyle=p.c;c.beginPath();c.arc(p.x,-p.y,p.r,0,7);c.fill()}c.globalAlpha=1;
+}
+function layer(c,camX,par,col,base,amp,wl){c.fillStyle=col;c.beginPath();const gy=(GY+camY*par*2)*S;c.moveTo(0,H);
+  for(let x=0;x<=W+20;x+=20){const wx=x/S+camX*par,h=base+amp*Math.round(Math.sin(wx/wl)*2+Math.sin(wx/(wl*.37))*.8)/2;c.lineTo(x,gy-h*S)}c.lineTo(W,H);c.fill()}
+function rr(c,x,y,w,h,r){c.beginPath();c.roundRect?c.roundRect(x,y,w,h,r):c.rect(x,y,w,h)}
+
+/* Eingabe */
+function press(){if(state==='ready'){start();return}if(state==='play'){held=true;buf=.12}}
+function release(){held=false}
+stage.addEventListener('pointerdown',e=>{if(e.target.closest('button'))return;e.preventDefault();press()});
+window.addEventListener('pointerup',release);window.addEventListener('pointercancel',release);
+window.addEventListener('keydown',e=>{if($('game').classList.contains('hide'))return;
+  if(e.code==='Space'||e.code==='ArrowUp'||e.code==='KeyW'){if(e.target.tagName==='BUTTON'&&state!=='play')return;e.preventDefault();if(!e.repeat)press()}
+  else if(e.code==='KeyP'||e.code==='Escape'){state==='pause'?resume():pause()}});
+window.addEventListener('keyup',e=>{if(e.code==='Space'||e.code==='ArrowUp'||e.code==='KeyW')release()});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()});
+function resume(){$('ov').classList.add('hide');state='play';last=performance.now();music(true);stage.focus({preventScroll:true});loop()}
+$('ovb').addEventListener('click',e=>{const a=e.target.closest('button')?.dataset.a;if(!a)return;auInit();
+  if(a==='start')start();else if(a==='resume')resume();else if(a==='restart'){newRun(true);start()}
+  else if(a==='next'){lvl++;store.set('lvl',lvl);renderLv();newRun(true);start()}else if(a==='menu')location.hash=''});
+$('pz').addEventListener('click',()=>state==='pause'?resume():pause());
+$('lvls').addEventListener('click',e=>{const b=e.target.closest('.lv');if(!b)return;state='ready';music(false);lvl=+b.dataset.i;store.set('lvl',lvl);renderLv();newRun(true)});
+function setSnd(){$('snd').textContent=soundOn?'Ton an':'Ton aus';$('snd').setAttribute('aria-pressed',soundOn)}
+$('snd').addEventListener('click',()=>{soundOn=!soundOn;store.set('ton',soundOn);setSnd();auInit();music(state==='play')});
+$('go').addEventListener('click',()=>{location.hash='huepfkomet';route()});
+$('back').addEventListener('click',()=>{location.hash='';route()});
+function route(){const g=location.hash==='#huepfkomet';$('menu').classList.toggle('hide',g);$('game').classList.toggle('hide',!g);
+  if(g){renderLv();resize();newRun(true)}else{state='ready';music(false);cancelAnimationFrame(raf)}}
+window.addEventListener('hashchange',route);
+const ro=new ResizeObserver(()=>{if(!$('game').classList.contains('hide'))resize()});ro.observe(stage);
+setSnd();reset();route();
+}
+</script>
+</body>
+</html>
