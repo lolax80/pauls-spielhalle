@@ -285,19 +285,19 @@ window.SH=(()=>{
 <div class="row"><button class="play" id="fagain">Nochmal</button><button class="ghost" id="fx" hidden></button><button class="ghost" id="fmenu">Zur Spielhalle</button></div>
 </div></div>
 
-<script src="spiele/figuren.js?v=9"></script>
-<script src="spiele/huepfkomet.js?v=9"></script>
-<script src="spiele/wurmi.js?v=9"></script>
-<script src="spiele/kloetzchen.js?v=9"></script>
-<script src="spiele/brecher.js?v=9"></script>
-<script src="spiele/verdoppler.js?v=9"></script>
-<script src="spiele/paare.js?v=9"></script>
-<script src="spiele/turbo.js?v=9"></script>
-<script src="spiele/klicker.js?v=9"></script>
-<script src="spiele/schule.js?v=9"></script>
-<script src="spiele/uebungen.js?v=9"></script>
-<script src="spiele/pruefung.js?v=9"></script>
-<script src="spiele/lernfoto.js?v=9"></script>
+<script src="spiele/figuren.js?v=10"></script>
+<script src="spiele/huepfkomet.js?v=10"></script>
+<script src="spiele/wurmi.js?v=10"></script>
+<script src="spiele/kloetzchen.js?v=10"></script>
+<script src="spiele/brecher.js?v=10"></script>
+<script src="spiele/verdoppler.js?v=10"></script>
+<script src="spiele/paare.js?v=10"></script>
+<script src="spiele/turbo.js?v=10"></script>
+<script src="spiele/klicker.js?v=10"></script>
+<script src="spiele/schule.js?v=10"></script>
+<script src="spiele/uebungen.js?v=10"></script>
+<script src="spiele/pruefung.js?v=10"></script>
+<script src="spiele/lernfoto.js?v=10"></script>
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -371,11 +371,20 @@ function route(){const h=location.hash.slice(1);if(cur&&cur.stop)cur.stop();cur=
   SH.onDiff=g?()=>bestLine(g):null;
   window.scrollTo(0,0)}
 window.addEventListener('hashchange',route);
-const BUILD={v:'9',t:'07.12.2026 20:47'};
+const BUILD={v:'10',t:'07.12.2026 20:50'};
 $('vnum').textContent=BUILD.v;$('vtime').textContent=BUILD.t;$('vtop').textContent='v'+BUILD.v;
-(function(){try{fetch('version.json?'+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(j=>{if(!j||!j.v||j.v===BUILD.v)return;
-  const d=document.createElement('div');d.className='upd';d.setAttribute('role','status');d.innerHTML='Neue Version '+j.v+' ist da. <button>Jetzt laden</button>';
-  d.querySelector('button').onclick=()=>{location.href=location.pathname+'?v='+encodeURIComponent(j.v)+location.hash};document.body.appendChild(d)}).catch(()=>{})}catch(e){}})();
+let verBusy=false,verShown=false;
+function checkVer(manual){if(verBusy||verShown)return;verBusy=true;
+  fetch('version.json?t='+Date.now(),{cache:'no-store',headers:{'Cache-Control':'no-cache'}}).then(r=>r.json()).then(j=>{verBusy=false;
+    if(!j||!j.v||String(j.v)===BUILD.v){if(manual)toast('Du hast die neueste Version ('+BUILD.v+').');return}
+    verShown=true;const d=document.createElement('div');d.className='upd';d.setAttribute('role','status');d.innerHTML='Neue Version '+j.v+' ist da. <button>Jetzt laden</button>';
+    d.querySelector('button').onclick=()=>{location.href=location.pathname+'?v='+encodeURIComponent(j.v)+'&t='+Date.now()+location.hash};document.body.appendChild(d)}).catch(()=>{verBusy=false;if(manual)toast('Prüfen ging nicht. Bist du online?')})}
+checkVer();
+setInterval(checkVer,120000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkVer()});
+window.addEventListener('focus',()=>checkVer());
+window.addEventListener('pageshow',()=>checkVer());
+const vf=document.querySelector('.ver');if(vf){vf.style.cursor='pointer';vf.title='Tippen: nach neuer Version suchen';vf.addEventListener('click',()=>checkVer(true))}
 const GAMEKEYS=['Space','ArrowUp','ArrowDown','ArrowLeft','ArrowRight'];
 window.addEventListener('keydown',e=>{if(!cur||!cur.key||!$('fin').hidden||e.target.tagName==='INPUT')return;if(e.target.tagName==='BUTTON'&&(e.code==='Space'||e.code==='Enter')&&!e.target.closest('.stage'))return;if(GAMEKEYS.includes(e.code))e.preventDefault();cur.key(e,true)});
 window.addEventListener('keyup',e=>{if(cur&&cur.key)cur.key(e,false)});
