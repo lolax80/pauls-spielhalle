@@ -148,11 +148,11 @@ input{font:800 17px Nunito;min-height:52px;border-radius:14px;border:2px solid v
 .skins{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,200px),1fr));gap:16px;padding-bottom:48px}
 .skin{background:var(--panel);border-radius:var(--r);padding:14px;box-shadow:var(--sh),inset 0 0 0 1px var(--line);display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center}
 .skin{position:relative;border-top:4px solid var(--rc,transparent)}.skin .rar{position:absolute;top:10px;left:10px;font-size:12px;font-weight:900;color:#1a1033;background:var(--rc);border-radius:99px;padding:2px 9px}.skin .cn{color:var(--soft);margin-top:-6px}
-.chips{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 10px}.chip{min-height:40px;padding:0 14px;background:var(--panel);color:var(--soft);box-shadow:inset 0 0 0 1px var(--line);font-size:15px}.chip.on{background:#fff;color:#1a1033}.scount{color:var(--soft);margin:0 0 14px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 10px}.chip{min-height:40px;padding:0 14px;background:var(--panel);color:var(--soft);box-shadow:inset 0 0 0 1px var(--line);font-size:15px}.chip.on{background:#fff;color:#1a1033}.chip small{opacity:.7;margin-left:4px;font-size:12px}.sep{width:14px}.scount{color:var(--soft);margin:0 0 14px}
 .skin canvas{width:120px;height:120px}
 .skin h3{font-size:22px}
 .skin.on{box-shadow:var(--sh),inset 0 0 0 3px var(--mint)}
-.skin.lock canvas{filter:grayscale(.85) brightness(.6)}
+.skin.lock canvas{filter:grayscale(.35) brightness(.78)}
 .skin button{width:100%}
 .skin .gb{background:rgba(255,210,63,.16);color:var(--gold)}
 .skin .gb:disabled{opacity:.5;cursor:not-allowed}
@@ -213,7 +213,8 @@ window.SH=(()=>{
     hero(c,x,y,r,sk,o={}){
       const t=o.t||0,[a,b,d]=SH.skinCols(sk,t),lk=o.look||[1,0];
       c.save();c.translate(x,y);
-      if(sk.ch&&sk.ch!=='komet'&&SH.chars&&SH.chars[sk.ch]){SH.chars[sk.ch](c,r,sk,o,t,[a,b,d],lk);c.restore();return}
+      if(SH.deco)SH.deco.pre(c,r,sk,t);
+      if(sk.ch&&sk.ch!=='komet'&&SH.chars&&SH.chars[sk.ch]){SH.chars[sk.ch](c,r,sk,o,t,[a,b,d],lk);if(SH.deco)SH.deco.post(c,r,sk,t,sk.ch);c.restore();return}
       if(sk.hat==='stern'){c.strokeStyle='rgba(255,240,160,.9)';c.lineWidth=r*.12;c.beginPath();c.ellipse(0,-r*1.2,r*.62,r*.2,0,0,7);c.stroke()}
       if(sk.hat==='hoerner'){c.fillStyle='#3a0b0b';for(const s of[-1,1]){c.beginPath();c.moveTo(s*r*.5,-r*.7);c.quadraticCurveTo(s*r*.95,-r*1.25,s*r*.85,-r*1.5);c.quadraticCurveTo(s*r*.55,-r*1.1,s*r*.15,-r*.92);c.fill()}}
       const g=c.createRadialGradient(-r*.35,-r*.35,r*.1,0,0,r*1.1);g.addColorStop(0,a);g.addColorStop(.6,b);g.addColorStop(1,d);c.fillStyle=g;c.beginPath();c.arc(0,0,r,0,7);c.fill();
@@ -229,6 +230,7 @@ window.SH=(()=>{
       if(sk.hat==='krone'){c.fillStyle='#ffd23f';c.strokeStyle='#a86b00';c.lineWidth=r*.07;c.beginPath();c.moveTo(-r*.55,-r*.78);c.lineTo(-r*.6,-r*1.35);c.lineTo(-r*.28,-r*1.05);c.lineTo(0,-r*1.48);c.lineTo(r*.28,-r*1.05);c.lineTo(r*.6,-r*1.35);c.lineTo(r*.55,-r*.78);c.closePath();c.fill();c.stroke();c.fillStyle='#ff5f7e';c.beginPath();c.arc(0,-r*.98,r*.1,0,7);c.fill()}
       if(sk.hat==='blatt'){c.fillStyle='#3fae4f';c.beginPath();c.moveTo(0,-r*.95);c.quadraticCurveTo(r*.7,-r*1.6,r*.2,-r*1.75);c.quadraticCurveTo(-r*.2,-r*1.35,0,-r*.95);c.fill();c.strokeStyle='#1f6a2c';c.lineWidth=r*.07;c.beginPath();c.moveTo(0,-r*.95);c.lineTo(r*.22,-r*1.55);c.stroke()}
       if(sk.hat==='schleife'){c.fillStyle='#ff3f8e';c.beginPath();c.moveTo(-r*.3,-r*.9);c.lineTo(-r*.85,-r*1.25);c.lineTo(-r*.8,-r*.6);c.closePath();c.moveTo(-r*.3,-r*.9);c.lineTo(r*.2,-r*1.3);c.lineTo(r*.15,-r*.62);c.closePath();c.fill();c.fillStyle='#ffd1ea';c.beginPath();c.arc(-r*.3,-r*.92,r*.14,0,7);c.fill()}
+      if(SH.deco)SH.deco.post(c,r,sk,t,'komet');
       c.restore()},
     star(c,x,y,r,col,rot=0){c.beginPath();for(let i=0;i<10;i++){const a=rot-Math.PI/2+i*Math.PI/5,rr=i%2?r*.45:r;c.lineTo(x+Math.cos(a)*rr,y+Math.sin(a)*rr)}c.closePath();c.fillStyle=col;c.fill()},
     stage(box,w,h,o={}){
@@ -300,6 +302,7 @@ window.SH=(()=>{
 <main class="wrap view" id="v-skins" hidden>
 <section class="hero"><div><h1>Skins</h1><p>Such dir deinen Look aus. Du kannst ein Komet sein oder eine andere Figur: Roboter, Drache, Astronaut, Ninja-Katze, Geist oder UFO. Der Look gilt in allen Spielen. Je seltener, desto mehr Funken kostet er.</p></div></section>
 <div class="chips" id="schips" role="tablist" aria-label="Figuren"></div>
+<div class="chips" id="sfil"></div>
 <p class="scount" id="scount"></p>
 <div class="skins" id="skins"></div>
 </main>
@@ -312,19 +315,19 @@ window.SH=(()=>{
 <div class="row"><button class="play" id="fagain">Nochmal</button><button class="ghost" id="fx" hidden></button><button class="ghost" id="fmenu">Zur Spielhalle</button></div>
 </div></div>
 
-<script src="spiele/figuren.js?v=11"></script>
-<script src="spiele/huepfkomet.js?v=11"></script>
-<script src="spiele/wurmi.js?v=11"></script>
-<script src="spiele/kloetzchen.js?v=11"></script>
-<script src="spiele/brecher.js?v=11"></script>
-<script src="spiele/verdoppler.js?v=11"></script>
-<script src="spiele/paare.js?v=11"></script>
-<script src="spiele/turbo.js?v=11"></script>
-<script src="spiele/klicker.js?v=11"></script>
-<script src="spiele/schule.js?v=11"></script>
-<script src="spiele/uebungen.js?v=11"></script>
-<script src="spiele/pruefung.js?v=11"></script>
-<script src="spiele/lernfoto.js?v=11"></script>
+<script src="spiele/figuren.js?v=12"></script>
+<script src="spiele/huepfkomet.js?v=12"></script>
+<script src="spiele/wurmi.js?v=12"></script>
+<script src="spiele/kloetzchen.js?v=12"></script>
+<script src="spiele/brecher.js?v=12"></script>
+<script src="spiele/verdoppler.js?v=12"></script>
+<script src="spiele/paare.js?v=12"></script>
+<script src="spiele/turbo.js?v=12"></script>
+<script src="spiele/klicker.js?v=12"></script>
+<script src="spiele/schule.js?v=12"></script>
+<script src="spiele/uebungen.js?v=12"></script>
+<script src="spiele/pruefung.js?v=12"></script>
+<script src="spiele/lernfoto.js?v=12"></script>
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -372,12 +375,17 @@ function confetti(){if(matchMedia('(prefers-reduced-motion: reduce)').matches)re
   (function f(t){const dt=t-t0;c.clearRect(0,0,W,H);for(const p of ps){p.vy+=.35;p.x+=p.vx;p.y+=p.vy;p.vx*=.99;p.a+=p.va;c.save();c.translate(p.x,p.y);c.rotate(p.a);c.fillStyle=p.c;c.globalAlpha=Math.max(0,1-dt/2800);c.fillRect(-p.r,-p.r/2,p.r*2,p.r);c.restore()}
     if(dt<2800)requestAnimationFrame(f);else cv.remove()})(t0)}
 const pv=[];
-let skF='alle';
-function skins(){const cur=SH.skin(),f=SH.funken(),all=SH.skins,have=all.filter(s=>SH.owns(s.id)).length;
-  $('schips').innerHTML=[['alle','Alle']].concat(SH.chTypes||[]).map(([k,n])=>`<button class="chip ${skF===k?'on':''}" data-f="${k}" role="tab" aria-selected="${skF===k}">${n}</button>`).join('');
-  $('scount').textContent=have+' von '+all.length+' freigeschaltet';
-  $('skins').innerHTML=all.filter(s=>skF==='alle'||s.ch===skF).map(s=>{const own=SH.owns(s.id),on=s.id===cur.id,ra=SH.rarity?SH.rarity(s):{n:'',c:'#888'};return`<div class="skin ${on?'on':''} ${own?'':'lock'}" style="--rc:${ra.c}"><span class="rar">${ra.n}</span><canvas width="240" height="240" data-s="${s.id}"></canvas><h3>${s.name}</h3><small class="cn">${s.cn||''}</small>${on?'<button class="ghost" disabled>Ausgewählt</button>':own?`<button class="ghost" data-use="${s.id}">Auswählen</button>`:`<button class="gb" data-buy="${s.id}" ${f<s.cost?'disabled':''}>Freischalten · ${s.cost} Funken</button>`}</div>`}).join('');
+let skF='komet',skR='alle',skS='alle';
+function skins(){const cur=SH.skin(),f=SH.funken(),all=SH.skins;if(!skF||skF==='alle')skF=cur.ch||'komet';
+  const types=SH.chTypes||[],have=all.filter(s=>SH.owns(s.id)).length,fig=all.filter(s=>s.ch===skF),hf=fig.filter(s=>SH.owns(s.id)).length;
+  $('schips').innerHTML=types.map(([k,n])=>{const t=all.filter(s=>s.ch===k),h=t.filter(s=>SH.owns(s.id)).length;return`<button class="chip ${skF===k?'on':''}" data-f="${k}" role="tab" aria-selected="${skF===k}">${n} <small>${h}/${t.length}</small></button>`}).join('');
+  const RS=[['alle','Alle Stufen'],['Gewöhnlich','Gewöhnlich'],['Selten','Selten'],['Episch','Episch'],['Legendär','Legendär']],SS=[['alle','Alle'],['frei','Freigeschaltet'],['zu','Noch gesperrt']];
+  $('sfil').innerHTML=RS.map(([k,n])=>`<button class="chip sm ${skR===k?'on':''}" data-r="${k}">${n}</button>`).join('')+'<span class="sep"></span>'+SS.map(([k,n])=>`<button class="chip sm ${skS===k?'on':''}" data-s="${k}">${n}</button>`).join('');
+  $('scount').textContent=hf+' von '+fig.length+' Looks dieser Figur freigeschaltet · insgesamt '+have+' von '+all.length;
+  const list=fig.filter(s=>(skR==='alle'||SH.rarity(s).n===skR)&&(skS==='alle'||(skS==='frei')===SH.owns(s.id)));
+  $('skins').innerHTML=list.length?list.map(s=>{const own=SH.owns(s.id),on=s.id===cur.id,ra=SH.rarity(s);return`<div class="skin ${on?'on':''} ${own?'':'lock'}" style="--rc:${ra.c}"><span class="rar">${ra.n}</span><canvas width="160" height="160" data-s="${s.id}"></canvas><h3>${s.name}</h3><small class="cn">${s.det||s.cn||''}</small>${on?'<button class="ghost" disabled>Ausgewählt</button>':own?`<button class="ghost" data-use="${s.id}">Auswählen</button>`:`<button class="gb" data-buy="${s.id}" ${f<s.cost?'disabled':''}>Freischalten · ${s.cost} Funken</button>`}</div>`}).join(''):'<p class="scount">Hier ist nichts mit diesem Filter.</p>';
   pv.length=0;$('skins').querySelectorAll('canvas').forEach(c=>pv.push([c,SH.skins.find(s=>s.id===c.dataset.s)]))}
+$('sfil').addEventListener('click',e=>{const r=e.target.closest('[data-r]'),t=e.target.closest('[data-s]');if(r)skR=r.dataset.r;else if(t)skS=t.dataset.s;else return;SH.click();skins()});
 $('schips').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(b){skF=b.dataset.f;SH.click();skins()}});
 $('skins').addEventListener('click',e=>{const u=e.target.closest('[data-use]'),b=e.target.closest('[data-buy]');
   if(u){SH.store.set('skin',u.dataset.use);SH.click();skins()}
@@ -424,7 +432,7 @@ function route(){const h=location.hash.slice(1);if(cur&&cur.stop)cur.stop();cur=
   SH.onDiff=g?()=>bestLine(g):null;
   window.scrollTo(0,0)}
 window.addEventListener('hashchange',route);
-const BUILD={v:'11',t:'07.12.2026 20:52'};
+const BUILD={v:'12',t:'07.12.2026 20:59'};
 $('vnum').textContent=BUILD.v;$('vtime').textContent=BUILD.t;$('vtop').textContent='v'+BUILD.v;
 let verBusy=false,verShown=false;
 function checkVer(manual){if(verBusy||verShown)return;verBusy=true;
@@ -452,7 +460,7 @@ function frame(now){const t=now/1000,W=sky.width,H=sky.height;sc.clearRect(0,0,W
   for(const s of stars){sc.globalAlpha=.25+.35*Math.sin(t*1.2+s[3]);sc.fillStyle='#fff';sc.beginPath();sc.arc(s[0]*W,s[1]*H*.8,s[2]*(W/innerWidth),0,7);sc.fill()}sc.globalAlpha=1;
   const sk=SH.skin();lg.clearRect(0,0,88,88);SH.hero(lg,44,48+Math.sin(t*3)*2,26,sk,{t,blink:(t%4)<.12});
   if(!$('load').classList.contains('done')){lc.clearRect(0,0,220,220);const b=Math.abs(Math.sin(t*4));SH.hero(lc,110,150-b*60,44,sk,{t});lc.fillStyle='rgba(0,0,0,.25)';lc.beginPath();lc.ellipse(110,200,40-b*14,8,0,0,7);lc.fill()}
-  for(const[c,s]of pv){if(!c.isConnected)continue;const x=c.getContext('2d');x.clearRect(0,0,240,240);SH.hero(x,120,138+Math.sin(t*2.4+s.cost)*5,62,s,{t,blink:((t+s.cost*.37)%3.5)<.12})}
+  for(const[c,s]of pv){if(!c.isConnected)continue;const R=c.getBoundingClientRect();if(R.bottom<0||R.top>innerHeight)continue;const k=c.width/240,x=c.getContext('2d');x.clearRect(0,0,c.width,c.height);SH.hero(x,120*k,(138+Math.sin(t*2.4+s.cost)*5)*k,62*k,s,{t,blink:((t+s.cost*.37)%3.5)<.12})}
   requestAnimationFrame(frame)}
 requestAnimationFrame(frame);
 let lp=0;const li=setInterval(()=>{lp=Math.min(90,lp+15);$('lp').style.width=lp+'%'},90);
