@@ -1,0 +1,520 @@
+{
+ "id": "mathe-arbeit2",
+ "fach": "Mathe",
+ "titel": "2. Arbeit: Zuordnungen und rationale Zahlen",
+ "klasse": 7,
+ "arbeit": "Mathearbeit am 09.12.2026 (2-stündig), nach dem Selbsteinschätzungsbogen",
+ "fragen": [
+  {
+   "thema": "Proportionale Zuordnungen",
+   "typ": "eingabe",
+   "frage": "Für ein Paar Socken braucht man 5 Wollknäuel. Wie viele Wollknäuel braucht man für 4 Paar?",
+   "loesung": [
+    "20"
+   ],
+   "erklaerung": "Proportional: 4 · 5 = 20 Wollknäuel."
+  },
+  {
+   "thema": "Proportionale Zuordnungen",
+   "typ": "eingabe",
+   "frage": "Für ein Paar Socken braucht man 5 Wollknäuel. Wie viele Paar Socken kann man aus 35 Wollknäueln stricken?",
+   "loesung": [
+    "7"
+   ],
+   "erklaerung": "35 : 5 = 7 Paar."
+  },
+  {
+   "thema": "Proportionale Zuordnungen",
+   "typ": "wahl",
+   "frage": "Woran erkennst du in einer Wertetabelle eine proportionale Zuordnung?",
+   "antworten": [
+    "Der Quotient y : x ist immer gleich.",
+    "Das Produkt x · y ist immer gleich.",
+    "Beide Werte werden kleiner.",
+    "Die Werte sind immer gerade."
+   ],
+   "richtig": 0,
+   "erklaerung": "Proportional: doppelte Menge, doppelter Preis. Der Quotient bleibt gleich."
+  },
+  {
+   "thema": "Proportionale Zuordnungen",
+   "typ": "eingabe",
+   "frage": "Eine Nachhilfestunde kostet für 5 Schüler 40 €. Wie viel müssen 8 Schüler bezahlen?",
+   "loesung": [
+    "64",
+    "64 €",
+    "64€"
+   ],
+   "erklaerung": "40 € : 5 = 8 € pro Schüler. 8 · 8 € = 64 €."
+  },
+  {
+   "thema": "Proportionale Zuordnungen",
+   "typ": "eingabe",
+   "frage": "Ein Flugzeug braucht für 3 000 km 8 Stunden. Wie viele Stunden braucht es bei gleicher Geschwindigkeit für 7 500 km?",
+   "loesung": [
+    "20",
+    "20 h",
+    "20 Stunden"
+   ],
+   "erklaerung": "3 000 km : 8 h = 375 km pro Stunde. 7 500 : 375 = 20 Stunden. Oder: 7 500 : 3 000 = 2,5, also 2,5 · 8 h = 20 h."
+  },
+  {
+   "thema": "Proportionale Zuordnungen",
+   "typ": "wahl",
+   "frage": "Wie zeichnet man den Graphen einer proportionalen Zuordnung?",
+   "antworten": [
+    "Eine Gerade durch den Ursprung (0|0)",
+    "Eine Gerade, die die y-Achse bei 5 schneidet",
+    "Eine Kurve, die fällt",
+    "Einzelne Punkte, die nicht verbunden werden dürfen"
+   ],
+   "richtig": 0,
+   "erklaerung": "Proportionale Zuordnungen haben als Graph eine Halbgerade, die im Ursprung (0|0) beginnt."
+  },
+  {
+   "thema": "Quotienten prüfen",
+   "typ": "wahl",
+   "frage": "Zeit 5 h, 2 h, 1,5 h gehört zu Weg 350 km, 140 km, 105 km. Welcher Quotient (km pro h) kommt heraus?",
+   "antworten": [
+    "70",
+    "35",
+    "7",
+    "700"
+   ],
+   "richtig": 0,
+   "erklaerung": "350 : 5 = 70, 140 : 2 = 70, 105 : 1,5 = 70. Alle gleich, also proportional."
+  },
+  {
+   "thema": "Quotienten prüfen",
+   "typ": "wahl",
+   "frage": "Gewicht 10 kg, 8 kg, 3 kg kostet 20 €, 10 €, 5 €. Ist das proportional?",
+   "antworten": [
+    "Ja, der Quotient ist immer 2",
+    "Nein, die Quotienten sind 2; 1,25 und 1,67",
+    "Ja, weil der Preis größer wird",
+    "Nein, weil das Gewicht kleiner wird"
+   ],
+   "richtig": 1,
+   "erklaerung": "20:10 = 2, aber 10:8 = 1,25. Die Quotienten sind verschieden, also keine proportionale Zuordnung."
+  },
+  {
+   "thema": "Quotienten prüfen",
+   "typ": "eingabe",
+   "frage": "Berechne den Quotienten 10 € : 8 kg.",
+   "loesung": [
+    "1,25",
+    "1.25"
+   ],
+   "erklaerung": "10 : 8 = 1,25."
+  },
+  {
+   "thema": "Quotienten prüfen",
+   "typ": "wahl",
+   "frage": "Wie begründest du „keine proportionale Zuordnung“ richtig?",
+   "antworten": [
+    "Weil der Quotient nicht immer gleich ist.",
+    "Weil die Zahlen nicht gerade sind.",
+    "Weil es mehr als zwei Werte gibt.",
+    "Weil ein Wert kleiner ist."
+   ],
+   "richtig": 0,
+   "erklaerung": "Der Quotient muss bei allen Wertepaaren gleich sein. Ist er es nicht, liegt keine Proportionalität vor."
+  },
+  {
+   "thema": "Antiproportionale Zuordnungen",
+   "typ": "wahl",
+   "frage": "Welches Beispiel ist antiproportional?",
+   "antworten": [
+    "Mehr Helfer, die gleiche Arbeit schneller schaffen",
+    "Mehr Äpfel kosten mehr Geld",
+    "Mehr Kilometer, mehr Fahrzeit bei gleichem Tempo",
+    "Mehr Zeit, mehr gelaufene Strecke"
+   ],
+   "richtig": 0,
+   "erklaerung": "Antiproportional: doppelt so viele Helfer brauchen nur die halbe Zeit. Das Produkt bleibt gleich."
+  },
+  {
+   "thema": "Antiproportionale Zuordnungen",
+   "typ": "eingabe",
+   "frage": "Eine Expedition startet mit 4 Personen. Die Vorräte reichen 18 Tage. Wie viele Tage reichen sie für 6 Personen?",
+   "loesung": [
+    "12",
+    "12 Tage"
+   ],
+   "erklaerung": "4 · 18 = 72 Personentage. 72 : 6 = 12 Tage."
+  },
+  {
+   "thema": "Antiproportionale Zuordnungen",
+   "typ": "eingabe",
+   "frage": "Bei 8 Pumpen dauert das Füllen eines Beckens 3 Stunden. Wie lange dauert es mit 4 Pumpen?",
+   "loesung": [
+    "6",
+    "6 h",
+    "6 Stunden"
+   ],
+   "erklaerung": "8 · 3 = 24. 24 : 4 = 6 Stunden. Halb so viele Pumpen brauchen doppelt so lange."
+  },
+  {
+   "thema": "Antiproportionale Zuordnungen",
+   "typ": "wahl",
+   "frage": "Personen 3, 4, 6 und Arbeitstage 12, 9, 6. Ist das antiproportional?",
+   "antworten": [
+    "Nein, die Produkte sind 36, 36 und 36, also ja",
+    "Nein, die Produkte sind verschieden",
+    "Ja, die Produkte sind 36, 36 und 36",
+    "Nein, weil die Tage kleiner werden"
+   ],
+   "richtig": 2,
+   "erklaerung": "3 · 12 = 36, 4 · 9 = 36, 6 · 6 = 36. Das Produkt ist gleich, also antiproportional."
+  },
+  {
+   "thema": "Antiproportionale Zuordnungen",
+   "typ": "eingabe",
+   "frage": "Berechne das Produkt: 5 Personen brauchen 7 Tage. Wie groß ist das Produkt 5 · 7?",
+   "loesung": [
+    "35"
+   ],
+   "erklaerung": "Bei antiproportionalen Zuordnungen ist das Produkt der Wertepaare immer gleich."
+  },
+  {
+   "thema": "Antiproportionale Zuordnungen",
+   "typ": "wahl",
+   "frage": "Wie sieht der Graph einer antiproportionalen Zuordnung aus?",
+   "antworten": [
+    "Eine Kurve (Hyperbel), die nie die Achsen berührt",
+    "Eine Gerade durch den Ursprung",
+    "Eine waagerechte Gerade",
+    "Ein Kreis"
+   ],
+   "richtig": 0,
+   "erklaerung": "Der Graph ist eine Kurve, die mit wachsendem x immer weiter sinkt."
+  },
+  {
+   "thema": "Rationale Zahlen ordnen",
+   "typ": "wahl",
+   "frage": "Wie ordnest du −5; 3¼; −2½; 2,7; 1 der Größe nach (klein zuerst)?",
+   "antworten": [
+    "−5 < −2½ < 1 < 2,7 < 3¼",
+    "−2½ < −5 < 1 < 2,7 < 3¼",
+    "−5 < 1 < −2½ < 2,7 < 3¼",
+    "3¼ < 2,7 < 1 < −2½ < −5"
+   ],
+   "richtig": 0,
+   "erklaerung": "Negative Zahlen sind kleiner als positive. Von den negativen ist −5 kleiner als −2½ (weiter links auf der Zahlengeraden)."
+  },
+  {
+   "thema": "Rationale Zahlen ordnen",
+   "typ": "wahl",
+   "frage": "Welche Zahl ist die größte? −8; −0,5; −3; −10",
+   "antworten": [
+    "−10",
+    "−8",
+    "−3",
+    "−0,5"
+   ],
+   "richtig": 3,
+   "erklaerung": "Bei negativen Zahlen ist die Zahl mit dem kleinsten Betrag am größten. −0,5 ist am nächsten bei 0."
+  },
+  {
+   "thema": "Rationale Zahlen ordnen",
+   "typ": "wahl",
+   "frage": "Richtig oder falsch? 1 < −2½",
+   "antworten": [
+    "Falsch, 1 ist größer als −2½",
+    "Richtig, weil 1 kleiner ist",
+    "Richtig, weil −2½ größer ist als 2",
+    "Man kann das nicht vergleichen"
+   ],
+   "richtig": 0,
+   "erklaerung": "−2½ liegt links von 0, 1 rechts. Also −2½ < 1."
+  },
+  {
+   "thema": "Zustandsänderungen",
+   "typ": "eingabe",
+   "frage": "Ein Thermometer zeigt 2 °C unter null. Die Temperatur steigt um 6 Grad. Wie viel Grad zeigt es dann?",
+   "loesung": [
+    "4",
+    "4 °C",
+    "4°C",
+    "+4"
+   ],
+   "erklaerung": "−2 + 6 = 4, also 4 °C."
+  },
+  {
+   "thema": "Zustandsänderungen",
+   "typ": "eingabe",
+   "frage": "Ein Konto hat 82 € Guthaben. 100 € werden abgehoben. Wie steht das Konto danach? (mit Vorzeichen)",
+   "loesung": [
+    "-18",
+    "-18 €",
+    "-18€",
+    "−18"
+   ],
+   "erklaerung": "82 − 100 = −18. Das Konto ist 18 € im Minus."
+  },
+  {
+   "thema": "Zustandsänderungen",
+   "typ": "eingabe",
+   "frage": "Das Konto steht auf −18 €. Eine Gutschrift über 43 € kommt. Wie viel Euro sind dann auf dem Konto?",
+   "loesung": [
+    "25",
+    "25 €",
+    "25€"
+   ],
+   "erklaerung": "−18 + 43 = 25."
+  },
+  {
+   "thema": "Zustandsänderungen",
+   "typ": "eingabe",
+   "frage": "Julia fährt im Hochhaus 4 Stockwerke nach unten und steigt im 1. Untergeschoss (−1) aus. In welchem Stockwerk (Obergeschoss) ist sie eingestiegen?",
+   "loesung": [
+    "3",
+    "3. OG",
+    "3. Obergeschoss"
+   ],
+   "erklaerung": "Rechenweg: −1 + 4 = 3. Sie ist im 3. Obergeschoss eingestiegen."
+  },
+  {
+   "thema": "Koordinatensystem",
+   "typ": "wahl",
+   "frage": "Ein Rechteck hat A(−2|−2), B(4|−2), C(4|1). Wie lautet D?",
+   "antworten": [
+    "D(−2|1)",
+    "D(1|−2)",
+    "D(4|−2)",
+    "D(−2|−2)"
+   ],
+   "richtig": 0,
+   "erklaerung": "A und D haben denselben x-Wert (−2), D und C denselben y-Wert (1). Also D(−2|1)."
+  },
+  {
+   "thema": "Koordinatensystem",
+   "typ": "wahl",
+   "frage": "Du spiegelst A(1|3) an der y-Achse. Wie lauten die Koordinaten von A′?",
+   "antworten": [
+    "A′(−1|3)",
+    "A′(1|−3)",
+    "A′(−1|−3)",
+    "A′(3|1)"
+   ],
+   "richtig": 0,
+   "erklaerung": "Bei Spiegelung an der y-Achse ändert sich das Vorzeichen des x-Werts: A′(−1|3)."
+  },
+  {
+   "thema": "Koordinatensystem",
+   "typ": "wahl",
+   "frage": "Du spiegelst A′(−1|3) an der x-Achse. Wie heißt A″?",
+   "antworten": [
+    "A″(−1|−3)",
+    "A″(1|3)",
+    "A″(−1|3)",
+    "A″(3|−1)"
+   ],
+   "richtig": 0,
+   "erklaerung": "Bei Spiegelung an der x-Achse ändert sich das Vorzeichen des y-Werts: A″(−1|−3)."
+  },
+  {
+   "thema": "Koordinatensystem",
+   "typ": "wahl",
+   "frage": "In welchem Quadranten liegt A″(−1|−3)?",
+   "antworten": [
+    "III",
+    "I",
+    "II",
+    "IV"
+   ],
+   "richtig": 0,
+   "erklaerung": "x negativ und y negativ: Quadrant III (links unten). Quadrant I = (+|+), II = (−|+), IV = (+|−)."
+  },
+  {
+   "thema": "Gegenzahl und Betrag",
+   "typ": "eingabe",
+   "frage": "Wie heißt die Gegenzahl von −3,1? (nur die Zahl)",
+   "loesung": [
+    "3,1",
+    "3.1",
+    "+3,1"
+   ],
+   "erklaerung": "Die Gegenzahl hat das andere Vorzeichen: −(−3,1) = 3,1."
+  },
+  {
+   "thema": "Gegenzahl und Betrag",
+   "typ": "eingabe",
+   "frage": "Wie groß ist der Betrag von −2? (|−2|)",
+   "loesung": [
+    "2"
+   ],
+   "erklaerung": "Der Betrag ist der Abstand zur Null, also immer positiv: |−2| = 2."
+  },
+  {
+   "thema": "Gegenzahl und Betrag",
+   "typ": "eingabe",
+   "frage": "Wie heißt die Gegenzahl von 12,2? (mit Vorzeichen)",
+   "loesung": [
+    "-12,2",
+    "-12.2",
+    "−12,2"
+   ],
+   "erklaerung": "Die Gegenzahl von 12,2 ist −12,2."
+  },
+  {
+   "thema": "Gegenzahl und Betrag",
+   "typ": "wahl",
+   "frage": "Welche Zahlen haben den Betrag 5?",
+   "antworten": [
+    "+5 und −5",
+    "nur +5",
+    "nur −5",
+    "0 und 5"
+   ],
+   "richtig": 0,
+   "erklaerung": "Beide Zahlen sind 5 von der Null entfernt."
+  },
+  {
+   "thema": "Gegenzahl und Betrag",
+   "typ": "wahl",
+   "frage": "Welche Zahl hat die Gegenzahl 0?",
+   "antworten": [
+    "Die 0 selbst",
+    "Die 1",
+    "Die −1",
+    "Keine"
+   ],
+   "richtig": 0,
+   "erklaerung": "Gegenzahl von 0 ist 0, und der Betrag ist auch 0."
+  },
+  {
+   "thema": "Gegenzahl und Betrag",
+   "typ": "wahl",
+   "frage": "Beispiele aus dem Alltag für negative Zahlen: Welches passt?",
+   "antworten": [
+    "Temperatur unter 0 °C, Schulden, Keller im Hochhaus",
+    "Zahl der Schüler in der Klasse",
+    "Alter",
+    "Schuhgröße"
+   ],
+   "richtig": 0,
+   "erklaerung": "Negative Zahlen kommen vor bei Temperatur, Kontostand (Schulden), Höhen unter dem Meer und Stockwerken unter der Erde."
+  },
+  {
+   "thema": "Dezimalzahlen rechnen",
+   "typ": "eingabe",
+   "frage": "4,20 · 3 = ?",
+   "loesung": [
+    "12.6",
+    "12,6"
+   ],
+   "erklaerung": "4,2 · 3 = 12,6."
+  },
+  {
+   "thema": "Dezimalzahlen rechnen",
+   "typ": "eingabe",
+   "frage": "0,13 · 4 = ?",
+   "loesung": [
+    "0.52",
+    "0,52"
+   ],
+   "erklaerung": "13 · 4 = 52, mit zwei Nachkommastellen: 0,52."
+  },
+  {
+   "thema": "Dezimalzahlen rechnen",
+   "typ": "eingabe",
+   "frage": "1,30 · 6 = ?",
+   "loesung": [
+    "7.8",
+    "7,8"
+   ],
+   "erklaerung": "13 · 6 = 78, also 7,80."
+  },
+  {
+   "thema": "Dezimalzahlen rechnen",
+   "typ": "eingabe",
+   "frage": "5,10 · 3 = ?",
+   "loesung": [
+    "15.3",
+    "15,3"
+   ],
+   "erklaerung": "51 · 3 = 153, also 15,30."
+  },
+  {
+   "thema": "Dezimalzahlen rechnen",
+   "typ": "eingabe",
+   "frage": "0,72 : 9 = ?",
+   "loesung": [
+    "0.08",
+    "0,08"
+   ],
+   "erklaerung": "72 : 9 = 8, mit zwei Nachkommastellen: 0,08."
+  },
+  {
+   "thema": "Dezimalzahlen rechnen",
+   "typ": "eingabe",
+   "frage": "3,6 : 1,2 = ?",
+   "loesung": [
+    "3"
+   ],
+   "erklaerung": "Beide mal 10: 36 : 12 = 3."
+  },
+  {
+   "thema": "Dezimalzahlen rechnen",
+   "typ": "eingabe",
+   "frage": "13,5 : 5 = ?",
+   "loesung": [
+    "2.7",
+    "2,7"
+   ],
+   "erklaerung": "135 : 5 = 27, also 2,7."
+  },
+  {
+   "thema": "Dezimalzahlen rechnen",
+   "typ": "eingabe",
+   "frage": "7,20 : 3 = ?",
+   "loesung": [
+    "2.4",
+    "2,4"
+   ],
+   "erklaerung": "72 : 3 = 24, also 2,4."
+  },
+  {
+   "thema": "Dezimalzahlen rechnen",
+   "typ": "eingabe",
+   "frage": "Schriftlich: 14,03 + 0,9 + 1 003,007 = ?",
+   "loesung": [
+    "1017.94",
+    "1017,94"
+   ],
+   "erklaerung": "Komma unter Komma schreiben: 14,030 + 0,900 + 1003,007 = 1017,937."
+  },
+  {
+   "thema": "Dezimalzahlen rechnen",
+   "typ": "eingabe",
+   "frage": "Schriftlich: 67,009 − 0,999 = ?",
+   "loesung": [
+    "66.01",
+    "66,01",
+    "66,010"
+   ],
+   "erklaerung": "67,009 − 0,999 = 66,010."
+  },
+  {
+   "thema": "Dezimalzahlen rechnen",
+   "typ": "eingabe",
+   "frage": "Schriftlich: 203,8 · 3,4 = ?",
+   "loesung": [
+    "692.92",
+    "692,92"
+   ],
+   "erklaerung": "2038 · 34 = 69292. Zwei Nachkommastellen: 692,92."
+  },
+  {
+   "thema": "Dezimalzahlen rechnen",
+   "typ": "eingabe",
+   "frage": "Schriftlich: 5,394 : 2,9 = ?",
+   "loesung": [
+    "1.86",
+    "1,86"
+   ],
+   "erklaerung": "Beide mal 10: 53,94 : 29 = 1,86."
+  }
+ ]
+}

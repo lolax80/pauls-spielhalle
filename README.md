@@ -2,7 +2,7 @@
 
 Eine Spielhalle im Browser mit Bestenliste, Funken, Skins und Schulmodus. Alle Spiele haben die Stufen Leicht, Mittel und Schwer und laufen auch auf dem iPad.
 
-Spiele: Hüpfkomet (12 Level, Raketenflug, Übungsmodus), Wurmi, Klötzchenregen, Kristallbrecher, Verdoppler, Paarsuche, Turbostraße.
+Spiele: Hüpfkomet (12 Level, Raketenflug, Übungsmodus), Wurmi, Klötzchenregen, Kristallbrecher, Verdoppler, Paarsuche, Turbostraße, Sternen-Klicker.
 
 Schule: Rechenrakete, Latein-Tempel, English Express und der Prüfungstrainer.
 
