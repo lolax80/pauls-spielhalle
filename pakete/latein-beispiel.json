@@ -1,21 +1,163 @@
 {
-  "id": "latein-beispiel",
-  "fach": "Latein",
-  "titel": "Beispiel: Grundwortschatz und Präsens",
-  "klasse": 7,
-  "arbeit": "Beispielpaket zum Ausprobieren",
-  "fragen": [
-    {"thema": "Vokabeln", "typ": "wahl", "frage": "Was heißt „amicus“?", "antworten": ["Freund", "Feind", "Herr", "Sklave"], "richtig": 0, "erklaerung": "amicus = Freund, amica = Freundin."},
-    {"thema": "Vokabeln", "typ": "wahl", "frage": "Welches Wort heißt „Stadt“?", "antworten": ["urbs", "villa", "forum", "via"], "richtig": 0, "erklaerung": "urbs = Stadt. villa = Landhaus, forum = Marktplatz, via = Weg."},
-    {"thema": "Vokabeln", "typ": "wahl", "frage": "Was heißt „semper“?", "antworten": ["immer", "niemals", "oft", "heute"], "richtig": 0, "erklaerung": "semper = immer, numquam = niemals, saepe = oft, hodie = heute."},
-    {"thema": "Vokabeln", "typ": "eingabe", "frage": "Übersetze „rex“.", "loesung": ["König", "der König", "ein König"], "erklaerung": "rex = König."},
-    {"thema": "Verbformen", "typ": "wahl", "frage": "Was heißt „vocamus“?", "antworten": ["wir rufen", "ihr ruft", "sie rufen", "ich rufe"], "richtig": 0, "erklaerung": "Die Endung -mus steht für „wir“."},
-    {"thema": "Verbformen", "typ": "wahl", "frage": "Was heißt „videtis“?", "antworten": ["ihr seht", "wir sehen", "du siehst", "sie sehen"], "richtig": 0, "erklaerung": "Die Endung -tis steht für „ihr“."},
-    {"thema": "Verbformen", "typ": "wahl", "frage": "Was heißt „sunt“?", "antworten": ["sie sind", "wir sind", "er ist", "ihr seid"], "richtig": 0, "erklaerung": "esse: sum, es, est, sumus, estis, sunt. sunt = sie sind."},
-    {"thema": "Verbformen", "typ": "wahl", "frage": "Wie heißt der Infinitiv zu „habeo“?", "antworten": ["habere", "habare", "habire", "habeare"], "richtig": 0, "erklaerung": "habeo gehört zur e-Konjugation: habere = haben."},
-    {"thema": "Verbformen", "typ": "eingabe", "frage": "Übersetze „ridet“.", "loesung": ["er lacht", "sie lacht", "es lacht", "er/sie/es lacht"], "erklaerung": "Die Endung -t steht für „er, sie, es“: ridet = er (sie, es) lacht."},
-    {"thema": "Sätze", "typ": "wahl", "frage": "Servus dominum exspectat.", "antworten": ["Der Sklave erwartet den Herrn.", "Der Herr erwartet den Sklaven.", "Die Sklaven erwarten den Herrn.", "Der Sklave erwartet die Herren."], "richtig": 0, "erklaerung": "servus ist Nominativ (Subjekt), dominum ist Akkusativ (Objekt), exspectat ist 3. Person Singular."},
-    {"thema": "Sätze", "typ": "wahl", "frage": "Amicae in foro sunt.", "antworten": ["Die Freundinnen sind auf dem Marktplatz.", "Die Freundin ist auf dem Marktplatz.", "Die Freunde sind auf dem Marktplatz.", "Die Freundinnen gehen zum Marktplatz."], "richtig": 0, "erklaerung": "amicae ist hier Nominativ Plural, sunt heißt „sie sind“, in foro heißt „auf dem Marktplatz“."},
-    {"thema": "Grammatik", "typ": "wahl", "frage": "Welcher Fall antwortet auf die Frage „Wen oder was?“", "antworten": ["Akkusativ", "Nominativ", "Genitiv", "Dativ"], "richtig": 0, "erklaerung": "Wen oder was? fragt nach dem Akkusativ, zum Beispiel dominum."}
-  ]
+ "id": "latein-beispiel",
+ "fach": "Latein",
+ "titel": "Beispiel: Grundwortschatz und Präsens",
+ "klasse": 7,
+ "quelle": "beispiel",
+ "arbeit": "Beispielpaket zum Ausprobieren",
+ "fragen": [
+  {
+   "thema": "Vokabeln",
+   "typ": "wahl",
+   "frage": "Was heißt „amicus“?",
+   "antworten": [
+    "Freund",
+    "Feind",
+    "Herr",
+    "Sklave"
+   ],
+   "richtig": 0,
+   "erklaerung": "amicus = Freund, amica = Freundin."
+  },
+  {
+   "thema": "Vokabeln",
+   "typ": "wahl",
+   "frage": "Welches Wort heißt „Stadt“?",
+   "antworten": [
+    "urbs",
+    "villa",
+    "forum",
+    "via"
+   ],
+   "richtig": 0,
+   "erklaerung": "urbs = Stadt. villa = Landhaus, forum = Marktplatz, via = Weg."
+  },
+  {
+   "thema": "Vokabeln",
+   "typ": "wahl",
+   "frage": "Was heißt „semper“?",
+   "antworten": [
+    "immer",
+    "niemals",
+    "oft",
+    "heute"
+   ],
+   "richtig": 0,
+   "erklaerung": "semper = immer, numquam = niemals, saepe = oft, hodie = heute."
+  },
+  {
+   "thema": "Vokabeln",
+   "typ": "eingabe",
+   "frage": "Übersetze „rex“.",
+   "loesung": [
+    "König",
+    "der König",
+    "ein König"
+   ],
+   "erklaerung": "rex = König."
+  },
+  {
+   "thema": "Verbformen",
+   "typ": "wahl",
+   "frage": "Was heißt „vocamus“?",
+   "antworten": [
+    "wir rufen",
+    "ihr ruft",
+    "sie rufen",
+    "ich rufe"
+   ],
+   "richtig": 0,
+   "erklaerung": "Die Endung -mus steht für „wir“."
+  },
+  {
+   "thema": "Verbformen",
+   "typ": "wahl",
+   "frage": "Was heißt „videtis“?",
+   "antworten": [
+    "ihr seht",
+    "wir sehen",
+    "du siehst",
+    "sie sehen"
+   ],
+   "richtig": 0,
+   "erklaerung": "Die Endung -tis steht für „ihr“."
+  },
+  {
+   "thema": "Verbformen",
+   "typ": "wahl",
+   "frage": "Was heißt „sunt“?",
+   "antworten": [
+    "sie sind",
+    "wir sind",
+    "er ist",
+    "ihr seid"
+   ],
+   "richtig": 0,
+   "erklaerung": "esse: sum, es, est, sumus, estis, sunt. sunt = sie sind."
+  },
+  {
+   "thema": "Verbformen",
+   "typ": "wahl",
+   "frage": "Wie heißt der Infinitiv zu „habeo“?",
+   "antworten": [
+    "habere",
+    "habare",
+    "habire",
+    "habeare"
+   ],
+   "richtig": 0,
+   "erklaerung": "habeo gehört zur e-Konjugation: habere = haben."
+  },
+  {
+   "thema": "Verbformen",
+   "typ": "eingabe",
+   "frage": "Übersetze „ridet“.",
+   "loesung": [
+    "er lacht",
+    "sie lacht",
+    "es lacht",
+    "er/sie/es lacht"
+   ],
+   "erklaerung": "Die Endung -t steht für „er, sie, es“: ridet = er (sie, es) lacht."
+  },
+  {
+   "thema": "Sätze",
+   "typ": "wahl",
+   "frage": "Servus dominum exspectat.",
+   "antworten": [
+    "Der Sklave erwartet den Herrn.",
+    "Der Herr erwartet den Sklaven.",
+    "Die Sklaven erwarten den Herrn.",
+    "Der Sklave erwartet die Herren."
+   ],
+   "richtig": 0,
+   "erklaerung": "servus ist Nominativ (Subjekt), dominum ist Akkusativ (Objekt), exspectat ist 3. Person Singular."
+  },
+  {
+   "thema": "Sätze",
+   "typ": "wahl",
+   "frage": "Amicae in foro sunt.",
+   "antworten": [
+    "Die Freundinnen sind auf dem Marktplatz.",
+    "Die Freundin ist auf dem Marktplatz.",
+    "Die Freunde sind auf dem Marktplatz.",
+    "Die Freundinnen gehen zum Marktplatz."
+   ],
+   "richtig": 0,
+   "erklaerung": "amicae ist hier Nominativ Plural, sunt heißt „sie sind“, in foro heißt „auf dem Marktplatz“."
+  },
+  {
+   "thema": "Grammatik",
+   "typ": "wahl",
+   "frage": "Welcher Fall antwortet auf die Frage „Wen oder was?“",
+   "antworten": [
+    "Akkusativ",
+    "Nominativ",
+    "Genitiv",
+    "Dativ"
+   ],
+   "richtig": 0,
+   "erklaerung": "Wen oder was? fragt nach dem Akkusativ, zum Beispiel dominum."
+  }
+ ]
 }

@@ -14,6 +14,7 @@ const PCSS=`.pk{width:min(100%,820px);display:flex;flex-direction:column;gap:16p
 .pkinfo h3{font-size:30px;color:var(--c)}
 .pkinfo p{color:var(--soft);margin:6px 0 14px}
 .pkb{display:flex;gap:10px;flex-wrap:wrap}
+.pkk{margin:6px 0 0;font:400 20px "Lilita One",Nunito;color:var(--soft)}
 .pkhow{color:var(--soft);font-size:14px;background:rgba(255,255,255,.04);border-radius:16px;padding:12px 16px}
 .ex{background:linear-gradient(180deg,#2c1d62,#1e1446);border-radius:26px;padding:clamp(18px,4vw,30px);box-shadow:var(--sh),inset 0 0 0 1px var(--line)}
 .ex .top{display:flex;justify-content:space-between;color:var(--soft);font-size:14px;margin-bottom:8px;gap:10px}
@@ -31,7 +32,7 @@ const PCSS=`.pk{width:min(100%,820px);display:flex;flex-direction:column;gap:16p
 .tb em{font-style:normal;text-align:end;color:var(--soft)}
 .wl{margin:16px 0 0;padding-left:20px}.wl li{margin:8px 0;color:var(--soft)}.wl li b{color:var(--ink)}
 @media(max-width:560px){.res{grid-template-columns:1fr;justify-items:center}}`;
-SH.add({id:'pruefung',name:'Prüfungstrainer',color:'#7be36a',school:true,tag:'Für die nächste Arbeit',
+SH.add({id:'pruefung',name:'Prüfungstrainer',color:'#7be36a',school:true,tag:'Für die nächste Arbeit',meta:'Aufgaben nach Fächern',go:'Üben',
  desc:'Üb genau den Stoff für deine nächste Arbeit: als Lernspiel mit Combos oder als Probe-Prüfung mit Auswertung und Erklärungen.',
  help:'Wähle ein Aufgabenpaket. Im Lernspiel geht es um Tempo und Combos. In der Probe-Prüfung hast du keine Zeit-Hetze, bekommst zu jeder Aufgabe eine Erklärung und siehst am Ende, welche Themen du noch üben solltest.',
  boards:[],
@@ -47,15 +48,29 @@ SH.add({id:'pruefung',name:'Prüfungstrainer',color:'#7be36a',school:true,tag:'F
       packs=(await Promise.all((idx.pakete||[]).map(f=>fetch('pakete/'+encodeURIComponent(f),{cache:'no-cache'}).then(r=>r.ok?r.json():null).catch(()=>null)))).filter(p=>p&&Array.isArray(p.fragen)&&p.fragen.length);
       if(!gone)list()}
     catch(e){if(!gone)wrap.innerHTML='<p class="note">Die Aufgabenpakete konnten nicht geladen werden. Bist du online?</p>'}}
-  function list(){clear();
-    wrap.innerHTML=`<div class="pkl">${packs.map((p,i)=>`<button class="pkc" data-i="${i}" style="--c:${fcol(p.fach)}"><span class="f">${esc(p.fach||'Fach')}</span><b>${esc(p.titel||'Paket')}</b><small>${p.fragen.length} Aufgaben${p.arbeit?' · '+esc(p.arbeit):''}</small></button>`).join('')}</div>
-    <div class="pkhow"><b>Neuer Stoff für die nächste Arbeit?</b> Papa macht ein Foto von der Checkliste oder der Lektion und schickt es an Claude. Daraus wird ein neues Paket, und nach dem Neuladen steht es hier.</div>`;
-    wrap.querySelector('.pkl').addEventListener('click',e=>{const b=e.target.closest('.pkc');if(b){SH.click();show(packs[+b.dataset.i])}})}
+  const ORDER=['Mathe','Englisch','Latein','Deutsch'];
+  const isEx=p=>p.quelle?p.quelle==='beispiel':/^beispiel/i.test(p.titel||'');
+  let tab='eigen',lastFach=null;
+  function subjects(){const m={};for(const p of packs){const f=p.fach||'Anderes';(m[f]=m[f]||[]).push(p)}
+    return Object.keys(m).sort((a,b)=>{const x=ORDER.indexOf(a),y=ORDER.indexOf(b);return(x<0?99:x)-(y<0?99:y)||a.localeCompare(b,'de')}).map(f=>({f,ps:m[f]}))}
+  function list(){clear();lastFach=null;const subs=subjects();
+    wrap.innerHTML=`<div class="pkl">${subs.map((s,i)=>{const ex=s.ps.filter(isEx).length,ei=s.ps.length-ex;return`<button class="pkc" data-i="${i}" style="--c:${fcol(s.f)}"><span class="f">${esc(s.f)}</span><b>${esc(s.f)}</b><small>${ei?ei+(ei===1?' eigenes Paket':' eigene Pakete'):'Noch keine eigenen Aufgaben'}${ex?' · '+ex+(ex===1?' Beispiel':' Beispiele'):''}</small></button>`}).join('')}</div>
+    <div class="pkhow"><b>Neuer Stoff für die nächste Arbeit?</b> Mama oder Papa machen ein Foto von der Checkliste oder der Lektion und schicken es an Claude. Daraus wird ein neues Paket, und nach dem Neuladen steht es im passenden Fach unter „Eigene Aufgaben“.</div>`;
+    wrap.querySelector('.pkl').addEventListener('click',e=>{const b=e.target.closest('.pkc');if(b){SH.click();const s=subs[+b.dataset.i];tab=s.ps.some(p=>!isEx(p))?'eigen':'beispiel';subject(s.f)}})}
+  function packBtn(p,i){return`<button class="pkc" data-i="${i}" style="--c:${fcol(p.fach)}"><b>${esc(p.titel||'Paket')}</b><small>${p.fragen.length} Aufgaben${p.arbeit?' · '+esc(p.arbeit):''}</small></button>`}
+  function subject(f){clear();lastFach=f;const ps=packs.filter(p=>(p.fach||'Anderes')===f),ex=ps.filter(isEx),own=ps.filter(p=>!isEx(p));
+    wrap.style.setProperty('--c',fcol(f));let h=`<div><button class="ghost" id="pkback">← Alle Fächer</button></div><div class="pkinfo"><h3>${esc(f)}</h3><div class="pkb"><button class="${tab==='eigen'?'play':'ghost'}" data-t="eigen">Eigene Aufgaben (${own.length})</button><button class="${tab==='beispiel'?'play':'ghost'}" data-t="beispiel">Beispiele von Claude (${ex.length})</button></div></div>`;
+    if(tab==='eigen'){h+=own.length?`<div class="pkl">${own.map(p=>packBtn(p,packs.indexOf(p))).join('')}</div>`:`<div class="pkhow">Hier ist noch nichts. Schickt ein Foto von der Checkliste an Claude, dann entsteht ein Paket für ${esc(f)}.</div>`}
+    else{const ks=[...new Set(ex.map(p=>p.klasse||0))].sort((a,b)=>a-b);h+=ex.length?ks.map(k=>`<h4 class="pkk">${k?'Klasse '+k:'Ohne Klassenstufe'}</h4><div class="pkl">${ex.filter(p=>(p.klasse||0)===k).map(p=>packBtn(p,packs.indexOf(p))).join('')}</div>`).join(''):`<div class="pkhow">Für ${esc(f)} gibt es noch keine Beispiele von Claude. Sag Bescheid, wenn welche entstehen sollen.</div>`}
+    wrap.innerHTML=h;
+    wrap.querySelector('#pkback').onclick=()=>{SH.click();list()};
+    wrap.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{SH.click();tab=b.dataset.t;subject(f)});
+    wrap.querySelectorAll('.pkl').forEach(l=>l.addEventListener('click',e=>{const b=e.target.closest('.pkc');if(b){SH.click();show(packs[+b.dataset.i])}}))}
   function show(p){clear();const mc=p.fragen.filter(f=>f.typ!=='eingabe'&&Array.isArray(f.antworten)&&f.antworten.length>=2),themes=[...new Set(p.fragen.map(f=>f.thema||'Allgemein'))];
     wrap.style.setProperty('--c',fcol(p.fach));
-    wrap.innerHTML=`<div><button class="ghost" id="pkback">← Alle Pakete</button></div><div class="pkinfo"><h3>${esc(p.titel)}</h3><p>${esc(p.fach)} · ${p.fragen.length} Aufgaben · Themen: ${themes.map(esc).join(', ')}</p>
+    wrap.innerHTML=`<div><button class="ghost" id="pkback">← ${esc(p.fach||'Fach')}</button></div><div class="pkinfo"><h3>${esc(p.titel)}</h3><p>${esc(p.fach)} · ${p.fragen.length} Aufgaben · Themen: ${themes.map(esc).join(', ')}</p>
       <div class="pkb"><button class="play" id="pkexam">Probe-Prüfung</button><button class="ghost" id="pkgame" ${mc.length<4?'disabled title="Dafür braucht das Paket mindestens 4 Auswahl-Aufgaben"':''}>Lernspiel mit Combos</button></div></div>`;
-    wrap.querySelector('#pkback').onclick=()=>{SH.click();list()};
+    wrap.querySelector('#pkback').onclick=()=>{SH.click();subject(p.fach||'Anderes')};
     wrap.querySelector('#pkexam').onclick=()=>{SH.click();exam(p,SH.shuf(p.fragen))};
     wrap.querySelector('#pkgame').onclick=()=>{SH.click();game(p,mc)}}
   function game(p,mc){clear();wrap.innerHTML='<div><button class="ghost" id="pkback">← Zurück zum Paket</button></div>';wrap.querySelector('#pkback').onclick=()=>{SH.click();show(p)};

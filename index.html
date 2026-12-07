@@ -280,17 +280,18 @@ window.SH=(()=>{
 <div class="row"><button class="play" id="fagain">Nochmal</button><button class="ghost" id="fx" hidden></button><button class="ghost" id="fmenu">Zur Spielhalle</button></div>
 </div></div>
 
-<script src="spiele/huepfkomet.js?v=7"></script>
-<script src="spiele/wurmi.js?v=7"></script>
-<script src="spiele/kloetzchen.js?v=7"></script>
-<script src="spiele/brecher.js?v=7"></script>
-<script src="spiele/verdoppler.js?v=7"></script>
-<script src="spiele/paare.js?v=7"></script>
-<script src="spiele/turbo.js?v=7"></script>
-<script src="spiele/klicker.js?v=7"></script>
-<script src="spiele/schule.js?v=7"></script>
-<script src="spiele/pruefung.js?v=7"></script>
-<script src="spiele/lernfoto.js?v=7"></script>
+<script src="spiele/huepfkomet.js?v=8"></script>
+<script src="spiele/wurmi.js?v=8"></script>
+<script src="spiele/kloetzchen.js?v=8"></script>
+<script src="spiele/brecher.js?v=8"></script>
+<script src="spiele/verdoppler.js?v=8"></script>
+<script src="spiele/paare.js?v=8"></script>
+<script src="spiele/turbo.js?v=8"></script>
+<script src="spiele/klicker.js?v=8"></script>
+<script src="spiele/schule.js?v=8"></script>
+<script src="spiele/uebungen.js?v=8"></script>
+<script src="spiele/pruefung.js?v=8"></script>
+<script src="spiele/lernfoto.js?v=8"></script>
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -303,8 +304,8 @@ function funk(bump){$('fk').textContent=SH.funken();if(bump){$('funk').classList
 function toast(t){const d=document.createElement('div');d.className='toast';d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),2200)}
 function topOf(b,g){if(!b)return null;const d=g?SH.getDiff(g.id):'m';const l=SH.board(SH.bid(b.id,d));return l[0]}
 function card(g,i){const t=topOf(g.boards[0],g);
-  return`<a class="card" href="#${g.id}" style="--c:${g.color};animation-delay:${i*60}ms"><div class="art">${g.art}${g.tag?`<span class="tag">${g.tag}</span>`:''}</div><div class="ct"><h3>${g.name}</h3><p>${g.desc}</p><div class="meta"><span>${t?`Rekord: <b>${SH.esc(t.n)}</b> · ${SH.esc(t.l)}`:g.boards.length?'Noch kein Rekord':g.parent?'Nur für Eltern':'Eigener Stoff aus deiner Schule'}</span><span class="go">${g.parent?'Öffnen':'Spielen'}</span></div></div></a>`}
-function cards(){$('cards').innerHTML=SH.games.filter(g=>!g.school&&!g.parent).map(card).join('');$('scards').innerHTML=SH.games.filter(g=>g.school).map(card).join('');const pc=$('pcards');if(pc)pc.innerHTML=SH.games.filter(g=>g.parent).map(card).join('')}
+  return`<a class="card" href="#${g.id}" style="--c:${g.color};animation-delay:${i*60}ms"><div class="art">${g.art}${g.tag?`<span class="tag">${g.tag}</span>`:''}</div><div class="ct"><h3>${g.name}</h3><p>${g.desc}</p><div class="meta"><span>${t?`Rekord: <b>${SH.esc(t.n)}</b> · ${SH.esc(t.l)}`:g.boards.length?'Noch kein Rekord':g.meta||(g.parent?'Nur für Eltern':'Eigener Stoff aus deiner Schule')}</span><span class="go">${g.go||(g.parent?'Öffnen':'Spielen')}</span></div></div></a>`}
+function cards(){$('cards').innerHTML=SH.games.filter(g=>!g.school&&!g.parent).map(card).join('');$('scards').innerHTML=SH.games.filter(g=>g.school&&!g.hub).map(card).join('');const pc=$('pcards');if(pc)pc.innerHTML=SH.games.filter(g=>g.parent).map(card).join('')}
 function list(b,hi){const l=SH.board(b);return l.length?l.map((e,i)=>`<li class="${i===hi?'me':''}"><b>${i+1}</b><span>${SH.esc(e.n)}</span><em>${SH.esc(e.l)}</em></li>`).join(''):'<li class="empty">Noch niemand eingetragen. Sei die Nummer 1!</li>'}
 const lbD={};
 function bcard(g,b){const d=lbD[b.id]||SH.getDiff(g.id),id=SH.bid(b.id,d);return`<section class="bcard" style="--c:${g.color}" data-base="${b.id}" data-g="${g.id}"><h3>${SH.esc(b.name)}</h3><div class="seg">${SH.diffs.map(x=>`<button data-ld="${x[0]}" aria-pressed="${x[0]===d}">${x[1]}</button>`).join('')}</div><ol class="lb">${list(id,-1)}</ol>${SH.board(id).length?`<button class="clr" data-b="${id}">Liste leeren</button>`:''}</section>`}
@@ -330,7 +331,7 @@ $('ff').addEventListener('submit',e=>{e.preventDefault();if(!fin)return;const r=
   const l=SH.board(r.board),en={n,s:r.score,l:r.label,d:Date.now()};l.push(en);l.sort((a,b)=>b.s-a.s||a.d-b.d);const top=l.slice(0,10);SH.store.set('lb.'+r.board,top);
   const at=top.indexOf(en);$('ff').hidden=true;$('fol').innerHTML=list(r.board,at);if(at>=0){SH.jingle();if(at===0)toast('Neuer Rekord!')}else toast('Diesmal nicht unter den besten 10');$('fagain').focus()});
 $('fagain').onclick=()=>{const a=fin&&fin.again;close();SH.click();a&&a()};
-$('fmenu').onclick=()=>{close();location.hash=curG&&curG.school?'schule':''};
+$('fmenu').onclick=()=>{close();location.hash=curG&&curG.hub?curG.hub:curG&&curG.school?'schule':''};
 /* Navigation */
 function bestLine(g){const t=topOf(g.boards[0],g);$('gbest').innerHTML=t?`Rekord (${SH.dname(SH.getDiff(g.id))})<b>${SH.esc(t.n)} · ${SH.esc(t.l)}</b>`:''}
 function parentOK(){try{return sessionStorage.getItem('sh.eltern')==='1'}catch(e){return false}}
@@ -355,12 +356,12 @@ function route(){const h=location.hash.slice(1);if(cur&&cur.stop)cur.stop();cur=
   const v=g?'game':h==='eltern'?'parent':h==='bestenliste'?'lb':h==='skins'?'skins':h==='schule'?'school':'home';
   for(const k of['home','game','lb','skins','school','parent']){const el=$('v-'+k);el.hidden=k!==v;if(k===v){el.classList.remove('view');void el.offsetWidth;el.classList.add('view')}}
   $('n-home').setAttribute('aria-current',v==='home'?'page':'false');$('n-skins').setAttribute('aria-current',v==='skins'?'page':'false');$('n-lb').setAttribute('aria-current',v==='lb'?'page':'false');$('n-school').setAttribute('aria-current',v==='school'||(g&&g.school)?'page':'false');$('n-par').setAttribute('aria-current',v==='parent'||(g&&g.parent)?'page':'false');
-  if(g){curG=g;$('gback').href=g.school?'#schule':g.parent?'#eltern':'#';$('v-game').style.setProperty('--c',g.color);$('gname').textContent=g.name;$('ghelp').innerHTML=g.help;bestLine(g);$('box').innerHTML='';cur=g.mount($('box'),api)||null;document.title=g.name+' · Pauls Spielhalle'}
+  if(g){curG=g;$('gback').href=g.hub?'#'+g.hub:g.school?'#schule':g.parent?'#eltern':'#';$('v-game').style.setProperty('--c',g.color);$('gname').textContent=g.name;$('ghelp').innerHTML=g.help;bestLine(g);$('box').innerHTML='';cur=g.mount($('box'),api)||null;document.title=g.name+' · Pauls Spielhalle'}
   else{curG=null;document.title=v==='parent'?'Elternbereich · Pauls Spielhalle':'Pauls Spielhalle';if(v==='parent')parentView();else if(v==='lb')boards();else if(v==='skins')skins();else cards()}
   SH.onDiff=g?()=>bestLine(g):null;
   window.scrollTo(0,0)}
 window.addEventListener('hashchange',route);
-const BUILD={v:'7',t:'07.12.2026 20:40'};
+const BUILD={v:'8',t:'07.12.2026 20:45'};
 $('vnum').textContent=BUILD.v;$('vtime').textContent=BUILD.t;$('vtop').textContent='v'+BUILD.v;
 (function(){try{fetch('version.json?'+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(j=>{if(!j||!j.v||j.v===BUILD.v)return;
   const d=document.createElement('div');d.className='upd';d.setAttribute('role','status');d.innerHTML='Neue Version '+j.v+' ist da. <button>Jetzt laden</button>';

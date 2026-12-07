@@ -126,7 +126,7 @@ const SCH=[
   desc:'Vokabeln der 7. Klasse und unregelmäßige Verben mit Simple Past und Past Participle.',
   intro:{l:'Leicht: Englische Vokabeln ins Deutsche.',m:'Mittel: Vokabeln in beide Richtungen.',s:'Schwer: Unregelmäßige Verben (Simple Past und Past Participle) und Deutsch → Englisch.'},
   art:`<svg viewBox="0 0 320 180"><rect width="320" height="180" fill="#16305e"/><rect x="40" y="70" width="240" height="62" rx="16" fill="#ff5f7e"/><rect x="56" y="82" width="40" height="26" rx="6" fill="#cfe8ff"/><rect x="108" y="82" width="40" height="26" rx="6" fill="#cfe8ff"/><rect x="160" y="82" width="40" height="26" rx="6" fill="#cfe8ff"/><rect x="212" y="82" width="52" height="26" rx="6" fill="#cfe8ff"/><circle cx="80" cy="136" r="12" fill="#1b1233"/><circle cx="240" cy="136" r="12" fill="#1b1233"/><rect x="20" y="148" width="280" height="6" fill="#ffd23f"/><text x="160" y="52" text-anchor="middle" font-family="Lilita One,Nunito" font-size="30" fill="#fff">Hello!</text></svg>`}];
-for(const c of SCH)SH.add({id:c.id,name:c.name,color:c.color,school:true,tag:'Schule',desc:c.desc,
+for(const c of SCH)SH.add({id:c.id,name:c.name,color:c.color,school:true,hub:'uebungen',tag:'Schule',desc:c.desc,
   help:'Tippe auf die richtige Antwort oder drück <kbd>1</kbd> bis <kbd>4</kbd>. Richtige Antworten hintereinander erhöhen die Combo bis ×5. Am Ende siehst du, was du noch üben solltest.',
   boards:[{id:c.id,name:c.name}],art:c.art,mount:quiz(c)});
 }
