@@ -44,7 +44,7 @@ tg({id:'achi',name:'Dreierwanderer',color:'#1fc8a5',h:470,
   T(c,o.my?(pl[o.mine]<3?'Setze einen Stein ('+pl[o.mine]+'/3)':'Stein antippen, dann Nachbarpunkt'):'',180,Y0+3*CS+30,15,'rgba(255,255,255,.7)')}})}
 
 /* 3) Funken-Hex (7x7) */
-{const N=7,S=34,X0=10,Y0=104,RH=30;let b,last;
+{const N=7,S=30,X0=24,Y0=104,RH=26;let b,last;
 const ctr=(r,c)=>[X0+(c+r*.5)*S+S/2+8,Y0+r*RH+S/2];
 const NB=[[0,1],[0,-1],[1,0],[-1,0],[-1,1],[1,-1]];
 const conn=p=>{const seen=new Set(),st=[];for(let i=0;i<N;i++){const r=p===0?0:i,c=p===0?i:0;if(b[r][c]===p){seen.add(r*N+c);st.push([r,c])}}
