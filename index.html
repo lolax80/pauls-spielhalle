@@ -382,35 +382,36 @@ window.SH=(()=>{
 <div class="row"><button class="play" id="fagain">Nochmal</button><button class="ghost" id="fx" hidden></button><button class="ghost" id="fmenu">Zur Spielhalle</button></div>
 </div></div>
 
-<script src="spiele/figuren.js?v=37"></script>
-<script src="spiele/huepfkomet.js?v=37"></script>
-<script src="spiele/wurmi.js?v=37"></script>
-<script src="spiele/kloetzchen.js?v=37"></script>
-<script src="spiele/brecher.js?v=37"></script>
-<script src="spiele/verdoppler.js?v=37"></script>
-<script src="spiele/paare.js?v=37"></script>
-<script src="spiele/turbo.js?v=37"></script>
-<script src="spiele/klicker.js?v=37"></script>
-<script src="spiele/kbot.js?v=37"></script>
-<script src="spiele/parkour.js?v=37"></script>
-<script src="spiele/bau.js?v=37"></script>
-<script src="spiele/rennen.js?v=37"></script>
-<script src="spiele/jumprun.js?v=37"></script>
-<script src="spiele/koppeln.js?v=37"></script>
-<script src="spiele/duo.js?v=37"></script>
-<script src="spiele/duell.js?v=37"></script>
-<script src="spiele/duell2.js?v=37"></script>
-<script src="spiele/duell3.js?v=37"></script>
-<script src="spiele/duell4.js?v=37"></script>
-<script src="spiele/duell5.js?v=37"></script>
-<script src="spiele/duell6.js?v=37"></script>
-<script src="spiele/duell7.js?v=37"></script>
-<script src="spiele/arcade2.js?v=37"></script>
-<script src="spiele/arcade3.js?v=37"></script>
-<script src="spiele/schule.js?v=37"></script>
-<script src="spiele/uebungen.js?v=37"></script>
-<script src="spiele/pruefung.js?v=37"></script>
-<script src="spiele/lernfoto.js?v=37"></script>
+<script src="spiele/figuren.js?v=38"></script>
+<script src="spiele/huepfkomet.js?v=38"></script>
+<script src="spiele/wurmi.js?v=38"></script>
+<script src="spiele/kloetzchen.js?v=38"></script>
+<script src="spiele/brecher.js?v=38"></script>
+<script src="spiele/verdoppler.js?v=38"></script>
+<script src="spiele/paare.js?v=38"></script>
+<script src="spiele/turbo.js?v=38"></script>
+<script src="spiele/klicker.js?v=38"></script>
+<script src="spiele/kbot.js?v=38"></script>
+<script src="spiele/parkour.js?v=38"></script>
+<script src="spiele/bau.js?v=38"></script>
+<script src="spiele/rennen.js?v=38"></script>
+<script src="spiele/jumprun.js?v=38"></script>
+<script src="spiele/koppeln.js?v=38"></script>
+<script src="spiele/duo.js?v=38"></script>
+<script src="spiele/duell.js?v=38"></script>
+<script src="spiele/duell2.js?v=38"></script>
+<script src="spiele/duell3.js?v=38"></script>
+<script src="spiele/duell4.js?v=38"></script>
+<script src="spiele/duell5.js?v=38"></script>
+<script src="spiele/duell6.js?v=38"></script>
+<script src="spiele/duell7.js?v=38"></script>
+<script src="spiele/duell8.js?v=38"></script>
+<script src="spiele/arcade2.js?v=38"></script>
+<script src="spiele/arcade3.js?v=38"></script>
+<script src="spiele/schule.js?v=38"></script>
+<script src="spiele/uebungen.js?v=38"></script>
+<script src="spiele/pruefung.js?v=38"></script>
+<script src="spiele/lernfoto.js?v=38"></script>
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -426,7 +427,7 @@ function topOf(b,g){if(!b)return null;const d=g?SH.getDiff(g.id):'m';const l=SH.
 function card(g,i){const t=topOf(g.boards[0],g);
   return`<a class="card" href="#${g.id}" style="--c:${g.color};animation-delay:${i*60}ms"><div class="art">${g.art}${g.tag?`<span class="tag">${g.tag}</span>`:''}${isNew(g)?'<span class="newb">NEU</span>':''}</div><div class="ct"><h3>${g.name}</h3><p>${g.desc}</p><div class="meta"><span>${t?`Rekord: <b>${SH.esc(t.n)}</b> · ${SH.esc(t.l)}`:g.boards.length?'Noch kein Rekord':g.meta||(g.parent?'Nur für Eltern':'Eigener Stoff aus deiner Schule')}</span><span class="go">${g.go||(g.parent?'Öffnen':'Spielen')}</span></div></div></a>`}
 /* NEU-Abzeichen: neue Spiele hier eintragen. Es verschwindet, sobald Paul das Spiel geöffnet hat. */
-const NEWIDS=['kbot','parkour','bau','rennen','jumprun','sterne','quaki','flatter','kruemel','muehl','flipper','duell','freunde','vier','blitz','tipp','ttt','fuenf','wende','kaesten','memo','flotte','nim','insel','kanone','golf','hockey','licht','sumo','wurm2','raum','sturm','achi','hex','kette','bohne','wuerfel','minen','dart','wort','farbcode','choco','murmel','curling'];
+const NEWIDS=['kbot','parkour','bau','rennen','jumprun','sterne','quaki','flatter','kruemel','muehl','flipper','duell','freunde','vier','blitz','tipp','ttt','fuenf','wende','kaesten','memo','flotte','nim','insel','kanone','golf','hockey','licht','sumo','wurm2','raum','sturm','achi','hex','kette','bohne','wuerfel','minen','dart','wort','farbcode','choco','murmel','curling','irr','fangen','fang','piste','scheibe','panzer','squash'];
 const playedGet=()=>{const a=SH.store.get('played',[]);return Array.isArray(a)?a:[]};
 const isNew=g=>NEWIDS.includes(g.id)&&!playedGet().includes(g.id);
 function playedAdd(id){const a=playedGet();if(!a.includes(id)){a.push(id);SH.store.set('played',a)}}
@@ -628,7 +629,7 @@ $('lockf').addEventListener('submit',async e=>{e.preventDefault();const m=$('loc
   if(ok){pFail=0;SH.store.set('lock',null);m.textContent='';$('lockpin').value='';$('lockf').hidden=true;$('lockeb').hidden=false;lockApply();route()}
   else{pFail++;$('lockpin').value='';if(pFail>=3){pLock=Date.now()+30000;pFail=0;m.textContent='Dreimal falsch. Bitte 30 Sekunden warten.'}else m.textContent='Falsche PIN.'}});
 setInterval(lockApply,15000);document.addEventListener('visibilitychange',lockApply);window.addEventListener('storage',lockApply);window.addEventListener('pageshow',lockApply);
-const BUILD={v:'37',t:'08.12.2026 23:30'};
+const BUILD={v:'38',t:'09.12.2026 00:30'};
 $('vnum').textContent=BUILD.v;$('vtime').textContent=BUILD.t;$('vtop').textContent='v'+BUILD.v;
 let verBusy=false,verShown=false;
 function checkVer(manual){if(verBusy||verShown)return;verBusy=true;
