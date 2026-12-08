@@ -350,7 +350,7 @@ window.SH=(()=>{
 <section class="hero"><div><h1>Elternbereich</h1><p id="pp">Dieser Bereich ist für Eltern. Gib die PIN ein, um weiterzukommen. Das ist nur ein Kinderschutz, damit Kinder nicht aus Versehen hier landen. Es ist keine echte Sicherheit.</p></div></section>
 <form class="pgate" id="pgate" autocomplete="off"><label for="pa" id="pq">PIN eingeben</label><div class="prow"><input id="pa" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="8" autocomplete="off" aria-label="PIN"><button class="btn" type="submit">Weiter</button></div><div class="pmsg" id="pmsg" role="status"></div></form>
 <div id="pin" hidden><div class="grid" id="pcards"></div><section class="lockpanel" id="statpanel"><h2>Pauls Bewertungen</h2><p class="pnote">Daumen, Spielzeit und Runden pro Spiel. Alles liegt nur auf diesem Gerät im Browser. Mit „Zusammenfassung kopieren“ bekommst du einen kurzen Text ohne persönliche Daten, den du Claude im Chat einfügen kannst.</p><div id="stlist"></div><div class="lockbtns"><button class="btn" id="stcopy">Zusammenfassung kopieren</button></div><textarea id="sttext" readonly rows="6" hidden></textarea></section>
-<section class="lockpanel"><h2>Spielhalle sperren</h2><p class="pnote">Für Paul erscheint dann „Zu viel gespielt“ und nichts ist spielbar. Entsperren geht nur mit der PIN. Die Sperre bleibt nach Neuladen und Neustart des Browsers. Das ist ein Kinderschutz im Browser: Wer die Website-Daten löscht oder ein anderes Gerät nutzt, kommt vorbei.</p><div class="lockbtns" id="lockbtns"><button class="btn" data-lk="30">30 Minuten</button><button class="btn" data-lk="60">1 Stunde</button><button class="btn" data-lk="morgen">Bis morgen</button><button class="btn ghost" data-lk="0">Bis ich entsperre</button></div></section>
+<section class="lockpanel"><h2>Spielhalle sperren</h2><p class="pnote">Für Paul erscheint dann „Zu viel gespielt“ und nichts ist spielbar. Entsperren geht nur mit der PIN. Die Sperre bleibt nach Neuladen und Neustart des Browsers. Das ist ein Kinderschutz im Browser: Wer die Website-Daten löscht oder ein anderes Gerät nutzt, kommt vorbei.</p><p class="pnote" id="lockrem" hidden></p><div class="lockbtns" id="lockbtns"><button class="btn" data-lk="30">30 Minuten</button><button class="btn" data-lk="60">1 Stunde</button><button class="btn" data-lk="morgen">Bis morgen</button><button class="btn ghost" data-lk="0">Bis ich entsperre</button><button class="btn" id="lockun" hidden>Pauls Gerät entsperren</button></div></section>
 <p class="pnote">Die Fotos gehen nirgendwohin, bis du im Teilen-Menü einen Empfänger wählst. Aus den Fotos baut Claude danach neue Lernpakete für den Prüfungstrainer.</p><p><a class="btn ghost" href="#" id="plock">Elternbereich sperren</a></p></div>
 </main>
 
@@ -382,33 +382,33 @@ window.SH=(()=>{
 <div class="row"><button class="play" id="fagain">Nochmal</button><button class="ghost" id="fx" hidden></button><button class="ghost" id="fmenu">Zur Spielhalle</button></div>
 </div></div>
 
-<script src="spiele/figuren.js?v=33"></script>
-<script src="spiele/huepfkomet.js?v=33"></script>
-<script src="spiele/wurmi.js?v=33"></script>
-<script src="spiele/kloetzchen.js?v=33"></script>
-<script src="spiele/brecher.js?v=33"></script>
-<script src="spiele/verdoppler.js?v=33"></script>
-<script src="spiele/paare.js?v=33"></script>
-<script src="spiele/turbo.js?v=33"></script>
-<script src="spiele/klicker.js?v=33"></script>
-<script src="spiele/kbot.js?v=33"></script>
-<script src="spiele/parkour.js?v=33"></script>
-<script src="spiele/bau.js?v=33"></script>
-<script src="spiele/rennen.js?v=33"></script>
-<script src="spiele/jumprun.js?v=33"></script>
-<script src="spiele/koppeln.js?v=33"></script>
-<script src="spiele/duo.js?v=33"></script>
-<script src="spiele/duell.js?v=33"></script>
-<script src="spiele/duell2.js?v=33"></script>
-<script src="spiele/duell3.js?v=33"></script>
-<script src="spiele/duell4.js?v=33"></script>
-<script src="spiele/duell5.js?v=33"></script>
-<script src="spiele/arcade2.js?v=33"></script>
-<script src="spiele/arcade3.js?v=33"></script>
-<script src="spiele/schule.js?v=33"></script>
-<script src="spiele/uebungen.js?v=33"></script>
-<script src="spiele/pruefung.js?v=33"></script>
-<script src="spiele/lernfoto.js?v=33"></script>
+<script src="spiele/figuren.js?v=34"></script>
+<script src="spiele/huepfkomet.js?v=34"></script>
+<script src="spiele/wurmi.js?v=34"></script>
+<script src="spiele/kloetzchen.js?v=34"></script>
+<script src="spiele/brecher.js?v=34"></script>
+<script src="spiele/verdoppler.js?v=34"></script>
+<script src="spiele/paare.js?v=34"></script>
+<script src="spiele/turbo.js?v=34"></script>
+<script src="spiele/klicker.js?v=34"></script>
+<script src="spiele/kbot.js?v=34"></script>
+<script src="spiele/parkour.js?v=34"></script>
+<script src="spiele/bau.js?v=34"></script>
+<script src="spiele/rennen.js?v=34"></script>
+<script src="spiele/jumprun.js?v=34"></script>
+<script src="spiele/koppeln.js?v=34"></script>
+<script src="spiele/duo.js?v=34"></script>
+<script src="spiele/duell.js?v=34"></script>
+<script src="spiele/duell2.js?v=34"></script>
+<script src="spiele/duell3.js?v=34"></script>
+<script src="spiele/duell4.js?v=34"></script>
+<script src="spiele/duell5.js?v=34"></script>
+<script src="spiele/arcade2.js?v=34"></script>
+<script src="spiele/arcade3.js?v=34"></script>
+<script src="spiele/schule.js?v=34"></script>
+<script src="spiele/uebungen.js?v=34"></script>
+<script src="spiele/pruefung.js?v=34"></script>
+<script src="spiele/lernfoto.js?v=34"></script>
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -603,7 +603,19 @@ function lockApply(){const l=lockGet();let on=!!l;
 function lockSet(k){const n=new Date();let until=0;if(k==='morgen'){const d=new Date(n);d.setDate(d.getDate()+1);d.setHours(7,0,0,0);until=d.getTime()}else if(+k>0)until=Date.now()+(+k)*60000;
   SH.store.set('lock',{since:Date.now(),until});try{sessionStorage.removeItem('sh.eltern')}catch(x){}location.hash='';lockApply()}
 SH.lockSet=lockSet;SH.lockClear=()=>{SH.store.set('lock',null);lockApply();route()};
-$('lockbtns').addEventListener('click',e=>{const b=e.target.closest('[data-lk]');if(b)lockSet(b.dataset.lk)});
+const lkL=()=>{const L=SH.link;return L&&L.state==='connected'&&L.role!=='freund'?L:null};
+function lockPanelPaint(){const L=lkL(),m=$('lockrem'),u=$('lockun');if(!m)return;
+  if(!L){m.hidden=true;u.hidden=true;return}m.hidden=false;u.hidden=true;
+  if(L.role==='eltern'&&L.peerRole==='kind'){const l=L.peerLock;m.textContent='Verbunden: Die Sperre gilt für Pauls Gerät, nicht für dieses hier. '+(l?(l.locked?'Pauls Gerät ist gerade gesperrt.':'Pauls Gerät ist gerade nicht gesperrt.'):'');u.hidden=false}
+  else if(L.role==='eltern'&&L.peerRole==='eltern'){m.innerHTML='Achtung: Beide Geräte sind als Elterngerät gekoppelt, deshalb ist unklar, wen die Sperre trifft. <button class="btn ghost" id="lockfix">Das andere Gerät zu „Pauls Gerät“ machen</button>'}
+  else m.textContent='Dieses Gerät ist als Pauls Gerät gekoppelt. Sperren gilt von hier aus nur für dieses Gerät.'}
+setInterval(lockPanelPaint,1000);
+$('lockrem').addEventListener('click',e=>{if(e.target.id==='lockfix'&&lkL()){lkL().send({t:'setrole',role:'kind'});toast('Gesendet. Das andere Gerät ist jetzt Pauls Gerät.')}});
+$('lockun').onclick=()=>{const L=lkL();if(L&&L.role==='eltern'&&L.peerRole==='kind'){L.send({t:'lock',k:'unlock'});toast('Pauls Gerät wird entsperrt')}};
+$('lockbtns').addEventListener('click',e=>{const b=e.target.closest('[data-lk]');if(!b)return;const L=lkL();
+  if(L&&L.role==='eltern'&&L.peerRole==='kind'){L.send({t:'lock',k:b.dataset.lk});toast('Pauls Gerät wird gesperrt');return}
+  if(L&&L.role==='eltern'&&L.peerRole==='eltern'){toast('Erst das andere Gerät zu „Pauls Gerät“ machen (Hinweis oben).');return}
+  lockSet(b.dataset.lk)});
 $('lockeb').onclick=()=>{$('lockf').hidden=false;$('lockeb').hidden=true;$('lockpin').focus()};
 $('lockf').addEventListener('submit',async e=>{e.preventDefault();const m=$('lockm');
   if(Date.now()<pLock){m.textContent='Bitte kurz warten und dann nochmal versuchen.';return}
@@ -613,7 +625,7 @@ $('lockf').addEventListener('submit',async e=>{e.preventDefault();const m=$('loc
   if(ok){pFail=0;SH.store.set('lock',null);m.textContent='';$('lockpin').value='';$('lockf').hidden=true;$('lockeb').hidden=false;lockApply();route()}
   else{pFail++;$('lockpin').value='';if(pFail>=3){pLock=Date.now()+30000;pFail=0;m.textContent='Dreimal falsch. Bitte 30 Sekunden warten.'}else m.textContent='Falsche PIN.'}});
 setInterval(lockApply,15000);document.addEventListener('visibilitychange',lockApply);window.addEventListener('storage',lockApply);window.addEventListener('pageshow',lockApply);
-const BUILD={v:'33',t:'08.12.2026 20:40'};
+const BUILD={v:'34',t:'08.12.2026 21:10'};
 $('vnum').textContent=BUILD.v;$('vtime').textContent=BUILD.t;$('vtop').textContent='v'+BUILD.v;
 let verBusy=false,verShown=false;
 function checkVer(manual){if(verBusy||verShown)return;verBusy=true;
