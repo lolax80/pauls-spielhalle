@@ -14,4 +14,5 @@ Bestenliste, Funken und Skins werden im Browser des jeweiligen Geräts gespeiche
 Geräte koppeln (Elternbereich): lib/ enthält qrcode-generator (MIT) und jsQR (Apache-2.0), siehe lib/README.txt.
 Koppeln: globale Verbindung SH.link (koppeln.js), Statussymbol in der Kopfleiste, Fernsperre (Elterngerät -> Pauls Gerät), Funken-Duell (duell.js).
 Spiele zu zweit: duo.js (gemeinsame Hilfe: Einladung, Beenden von beiden Seiten, Verbindungsabbruch, Revanche), duell.js (Funken-Duell, Best of 5), duell2.js (Funken-Vier, Blitz-Duell, Tipp-Rennen).
+Zu zweit, Etappen: duell3.js (Brettspiele, SH.duo.turnGame), duell4.js (Flotte, Nim, Insel, Kanone, Golf), duell5.js (Echtzeit-Duelle, SH.duo.rtGame: Gastgeber rechnet).
 Spielmodus auf Handys (body.pfs, Menü-Knopf), Vollbild-Knopf, PWA (manifest.webmanifest, icons/).
