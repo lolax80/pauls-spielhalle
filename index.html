@@ -382,28 +382,30 @@ window.SH=(()=>{
 <div class="row"><button class="play" id="fagain">Nochmal</button><button class="ghost" id="fx" hidden></button><button class="ghost" id="fmenu">Zur Spielhalle</button></div>
 </div></div>
 
-<script src="spiele/figuren.js?v=28"></script>
-<script src="spiele/huepfkomet.js?v=28"></script>
-<script src="spiele/wurmi.js?v=28"></script>
-<script src="spiele/kloetzchen.js?v=28"></script>
-<script src="spiele/brecher.js?v=28"></script>
-<script src="spiele/verdoppler.js?v=28"></script>
-<script src="spiele/paare.js?v=28"></script>
-<script src="spiele/turbo.js?v=28"></script>
-<script src="spiele/klicker.js?v=28"></script>
-<script src="spiele/kbot.js?v=28"></script>
-<script src="spiele/parkour.js?v=28"></script>
-<script src="spiele/bau.js?v=28"></script>
-<script src="spiele/rennen.js?v=28"></script>
-<script src="spiele/jumprun.js?v=28"></script>
-<script src="spiele/koppeln.js?v=28"></script>
-<script src="spiele/duell.js?v=28"></script>
-<script src="spiele/arcade2.js?v=28"></script>
-<script src="spiele/arcade3.js?v=28"></script>
-<script src="spiele/schule.js?v=28"></script>
-<script src="spiele/uebungen.js?v=28"></script>
-<script src="spiele/pruefung.js?v=28"></script>
-<script src="spiele/lernfoto.js?v=28"></script>
+<script src="spiele/figuren.js?v=29"></script>
+<script src="spiele/huepfkomet.js?v=29"></script>
+<script src="spiele/wurmi.js?v=29"></script>
+<script src="spiele/kloetzchen.js?v=29"></script>
+<script src="spiele/brecher.js?v=29"></script>
+<script src="spiele/verdoppler.js?v=29"></script>
+<script src="spiele/paare.js?v=29"></script>
+<script src="spiele/turbo.js?v=29"></script>
+<script src="spiele/klicker.js?v=29"></script>
+<script src="spiele/kbot.js?v=29"></script>
+<script src="spiele/parkour.js?v=29"></script>
+<script src="spiele/bau.js?v=29"></script>
+<script src="spiele/rennen.js?v=29"></script>
+<script src="spiele/jumprun.js?v=29"></script>
+<script src="spiele/koppeln.js?v=29"></script>
+<script src="spiele/duo.js?v=29"></script>
+<script src="spiele/duell.js?v=29"></script>
+<script src="spiele/duell2.js?v=29"></script>
+<script src="spiele/arcade2.js?v=29"></script>
+<script src="spiele/arcade3.js?v=29"></script>
+<script src="spiele/schule.js?v=29"></script>
+<script src="spiele/uebungen.js?v=29"></script>
+<script src="spiele/pruefung.js?v=29"></script>
+<script src="spiele/lernfoto.js?v=29"></script>
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -418,7 +420,7 @@ function topOf(b,g){if(!b)return null;const d=g?SH.getDiff(g.id):'m';const l=SH.
 function card(g,i){const t=topOf(g.boards[0],g);
   return`<a class="card" href="#${g.id}" style="--c:${g.color};animation-delay:${i*60}ms"><div class="art">${g.art}${g.tag?`<span class="tag">${g.tag}</span>`:''}${isNew(g)?'<span class="newb">NEU</span>':''}</div><div class="ct"><h3>${g.name}</h3><p>${g.desc}</p><div class="meta"><span>${t?`Rekord: <b>${SH.esc(t.n)}</b> · ${SH.esc(t.l)}`:g.boards.length?'Noch kein Rekord':g.meta||(g.parent?'Nur für Eltern':'Eigener Stoff aus deiner Schule')}</span><span class="go">${g.go||(g.parent?'Öffnen':'Spielen')}</span></div></div></a>`}
 /* NEU-Abzeichen: neue Spiele hier eintragen. Es verschwindet, sobald Paul das Spiel geöffnet hat. */
-const NEWIDS=['kbot','parkour','bau','rennen','jumprun','sterne','quaki','flatter','kruemel','muehl','flipper','duell','freunde'];
+const NEWIDS=['kbot','parkour','bau','rennen','jumprun','sterne','quaki','flatter','kruemel','muehl','flipper','duell','freunde','vier','blitz','tipp'];
 const playedGet=()=>{const a=SH.store.get('played',[]);return Array.isArray(a)?a:[]};
 const isNew=g=>NEWIDS.includes(g.id)&&!playedGet().includes(g.id);
 function playedAdd(id){const a=playedGet();if(!a.includes(id)){a.push(id);SH.store.set('played',a)}}
@@ -494,12 +496,13 @@ $('skins').addEventListener('click',e=>{const u=e.target.closest('[data-use]'),b
   if(b){const s=SH.skins.find(x=>x.id===b.dataset.buy),f=SH.funken();if(f<s.cost)return;SH.store.set('funken',f-s.cost);const o=SH.store.get('owned',['glut','eis']);o.push(s.id);SH.store.set('owned',o);SH.store.set('skin',s.id);SH.jingle();funk(true);toast(s.name+' freigeschaltet!');skins()}});
 /* Ergebnisblatt */
 const api={finish(res,again,extra){fin={res,again};if(curG)stMod(curG.id,e=>{e.p++});thumbsPaint();
-  $('fh').textContent=res.headline||'Runde vorbei!';$('fr').textContent=res.label;$('fb').textContent=res.boardName;
+  $('fh').textContent=res.headline||'Runde vorbei!';$('fagain').textContent=res.againLabel||'Nochmal';$('fr').textContent=res.label;$('fb').textContent=res.boardName;
   const fk=Math.max(0,Math.round(res.funken||0));$('fe').hidden=!fk;$('fe').querySelector('span').textContent='+'+fk+' Funken';if(fk){SH.store.set('funken',SH.funken()+fk);funk(true)}
   $('ff').hidden=res.board==null;$('fn').value=SH.store.get('name','');$('fol').innerHTML=res.board==null?'':list(res.board,-1);
   $('fx').hidden=!extra;if(extra){$('fx').textContent=extra[0];$('fx').onclick=()=>{close();extra[1]()}}
   $('fin').hidden=false;setTimeout(()=>(res.board==null?$('fagain'):$('fn')).focus({preventScroll:true}),80)}};
 function close(){$('fin').hidden=true;fin=null}
+SH.closeFin=close;
 $('ff').addEventListener('submit',e=>{e.preventDefault();if(!fin)return;const r=fin.res,n=$('fn').value.trim().slice(0,14)||'Ohne Namen';SH.store.set('name',n);
   const l=SH.board(r.board),en={n,s:r.score,l:r.label,d:Date.now(),k:SH.skin().id};l.push(en);l.sort((a,b)=>b.s-a.s||a.d-b.d);const top=l.slice(0,10);SH.store.set('lb.'+r.board,top);
   const at=top.indexOf(en);$('ff').hidden=true;$('fol').innerHTML=list(r.board,at);if(at>=0){SH.jingle();if(at===0){toast('Neuer Rekord!');confetti()}}else toast('Diesmal nicht unter den besten 10');$('fagain').focus()});
@@ -607,7 +610,7 @@ $('lockf').addEventListener('submit',async e=>{e.preventDefault();const m=$('loc
   if(ok){pFail=0;SH.store.set('lock',null);m.textContent='';$('lockpin').value='';$('lockf').hidden=true;$('lockeb').hidden=false;lockApply();route()}
   else{pFail++;$('lockpin').value='';if(pFail>=3){pLock=Date.now()+30000;pFail=0;m.textContent='Dreimal falsch. Bitte 30 Sekunden warten.'}else m.textContent='Falsche PIN.'}});
 setInterval(lockApply,15000);document.addEventListener('visibilitychange',lockApply);window.addEventListener('storage',lockApply);window.addEventListener('pageshow',lockApply);
-const BUILD={v:'28',t:'07.12.2026 23:59'};
+const BUILD={v:'29',t:'08.12.2026 10:30'};
 $('vnum').textContent=BUILD.v;$('vtime').textContent=BUILD.t;$('vtop').textContent='v'+BUILD.v;
 let verBusy=false,verShown=false;
 function checkVer(manual){if(verBusy||verShown)return;verBusy=true;
