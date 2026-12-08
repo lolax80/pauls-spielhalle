@@ -17,9 +17,10 @@ SH.duo={
   function idle(){S.mode='idle';S.wantRe=S.peerRe=false;if(L.state!=='connected'){s.show(name,'Dafür müssen zwei Geräte gekoppelt sein. Das geht über „Mit Freund spielen“ im Ordner „Zu zweit“ oder über das 🔗 oben.',[['Zurück',()=>{location.hash=''}]]);return}
     const inv=invites[id];s.show(name,'Verbunden. Wer das Spiel startet, bestimmt die Stufe. Jeder kann das Spiel jederzeit beenden.',[['Spiel starten',S.start],...(inv?[['Einladung annehmen',()=>S.accept(inv)]]:[])])}
   S.idle=idle;
-  S.start=()=>{if(L.state!=='connected')return idle();S.host=true;S.dif=SH.getDiff(id);S.mode='invited';send('start',S.dif);s.show('Warte …',peer()+' muss die Einladung annehmen.',[['Abbrechen',()=>{send('quit');idle()}]])};
-  S.accept=inv=>{delete invites[id];banner();S.host=false;S.dif=inv.d||S.dif;S.mode='play';S.rx=Date.now();send('accept');s.hide();h.onStart(false,S.dif,false)};
-  function begin(re){S.wantRe=S.peerRe=false;S.mode='play';S.rx=Date.now();s.hide();h.onStart(S.host,S.dif,!!re)}
+  S.rnd=()=>{let a=((S.seed||1)+(S.n||0)*7919)>>>0;return()=>{a=(a+0x6D2B79F5)>>>0;let t=a;t=Math.imul(t^t>>>15,t|1);t^=t+Math.imul(t^t>>>7,t|61);return((t^t>>>14)>>>0)/4294967296}};
+  S.start=()=>{if(L.state!=='connected')return idle();S.host=true;S.dif=SH.getDiff(id);S.seed=Math.random()*2147483647|0;S.n=0;S.mode='invited';send('start',{dif:S.dif,seed:S.seed});s.show('Warte …',peer()+' muss die Einladung annehmen.',[['Abbrechen',()=>{send('quit');idle()}]])};
+  S.accept=inv=>{delete invites[id];banner();S.host=false;S.dif=(inv.d&&inv.d.dif)||S.dif;S.seed=inv.d&&inv.d.seed;S.n=0;S.mode='play';S.rx=Date.now();send('accept');s.hide();h.onStart(false,S.dif,false)};
+  function begin(re){S.n=re?(S.n||0)+1:0;S.wantRe=S.peerRe=false;S.mode='play';S.rx=Date.now();s.hide();h.onStart(S.host,S.dif,!!re)}
   S.rematch=()=>{S.wantRe=true;send('rematch');if(S.peerRe)return begin(true);S.mode='rematch';s.show('Revanche',peer()+' muss noch zustimmen …',[['Abbrechen',S.leave]])};
   S.leave=()=>{closeFin();if(S.mode!=='idle')send('quit');h.onLeave&&h.onLeave();idle()};
   S.finished=()=>{S.mode='over'};

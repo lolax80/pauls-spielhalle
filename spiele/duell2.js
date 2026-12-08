@@ -7,6 +7,7 @@ const HELP0='Zuerst die beiden Geräte koppeln („Mit Freund spielen“ ohne PI
 function mk(def,build){SH.add(Object.assign({cat:'zweit',tag:'Zu zweit',boards:[{id:def.id,name:def.name}]},def,{help:HELP0+def.help,
  mount(box,api){const W=360,H=def.h||460,s=SH.stage(box,W,H,{vh:66}),c=s.c;let gone=false,raf=0,drawFn=()=>{},updFn=null,tally=[0,0];
   const g={W,H,s,c,api,tally,txt:(...a)=>txt(c,...a),draw(f){drawFn=f},upd(f){updFn=f},
+   tie(label){g.S.finished();setTimeout(()=>{if(gone||g.S.mode!=='over')return;api.finish({board:null,boardName:def.name,score:0,label:label||'Unentschieden',headline:'Unentschieden!',againLabel:'Revanche',funken:5},g.S.rematch)},700)},
    end(win,label,extra){tally[win?0:1]++;g.S.finished();const w=win;if(w)SH.jingle();else SH.tone(200,.3,'triangle',.1);setTimeout(()=>{if(gone||g.S.mode!=='over')return;api.finish({board:def.id,boardName:def.name,score:tally[0]*100+(win?10:0),label:label+' · Siege '+tally[0]+' : '+tally[1],headline:w?'Du hast gewonnen! 🏆':'Diesmal verloren!',againLabel:'Revanche',funken:w?10:4},g.S.rematch)},extra||400)}};
   g.S=SH.duo.mount(def.id,s,api,{onStart:(h,d,re)=>g.h.onStart(h,d,re),onMsg:d=>g.h.onMsg(d),onLeave:()=>g.h.onLeave&&g.h.onLeave()});
   g.h=build(g);g.S.bar(box);
@@ -15,6 +16,7 @@ function mk(def,build){SH.add(Object.assign({cat:'zweit',tag:'Zu zweit',boards:[
   g.S.mount();
   return{key(e,d){g.key&&g.key(e,d)},pause(){},sound(){},stop(){gone=true;cancelAnimationFrame(raf);g.S.stop();g.h.onLeave&&g.h.onLeave();s.ro&&s.ro.disconnect()}}}}))}
 
+SH.duo.mk=mk;SH.duo.ART=ART;SH.duo.txt=txt;
 /* ---------- Funken-Vier ---------- */
 mk({id:'vier',name:'Funken-Vier',color:'#ff4d6d',h:430,
  desc:'Vier gewinnt zu zweit: Wer zuerst vier Funken in einer Reihe hat, gewinnt.',
