@@ -5,7 +5,7 @@ const C=['#ff7a2f','#5aa8ff'],BG='#14183a';
 function turnGame(def,spec){mk(def,g=>{let mine=0,turn=0,over=false,busy=false,win=null,hov=null;
  const init=(host,re)=>{mine=host?0:1;g.starter=re?1-(g.starter||0):0;turn=g.starter;over=false;busy=false;win=null;spec.init(g,g.S.rnd())};
  function app(m,p){const r=spec.apply(m,p)||{};if(r.win!=null){over=true;win=r.win;g.end(r.win===mine,r.label||'',800)}else if(r.draw){over=true;g.tie(r.label)}else turn=r.next!=null?r.next:1-p;if(r.delay){busy=true;setTimeout(()=>{busy=false;spec.after&&spec.after()},r.delay)}}
- g.s.el.addEventListener('pointerdown',e=>{if(e.target.closest('.ov')||g.S.mode!=='play'||over||busy||turn!==mine)return;const m=spec.click(g.s.pos(e),mine);if(m){g.S.send('d',m);app(m,mine)}});
+ g.s.el.addEventListener('pointerdown',e=>{if(e.target.closest('.ov')||g.S.mode!=='play'||over||busy||turn!==mine)return;hov=g.s.pos(e);const m=spec.click(hov,mine);if(m){g.S.send('d',m);app(m,mine)}});
  g.s.el.addEventListener('pointermove',e=>{hov=g.s.pos(e)});
  g.draw(t=>{const c=g.c,ok=g.S.mode==='play'&&!over;c.fillStyle=BG;c.fillRect(0,0,g.W,g.H);
   const my=ok&&turn===mine;
