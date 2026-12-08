@@ -7,7 +7,8 @@ function banner(){const gs=Object.keys(invites);if(!gs.length){bannerEl&&bannerE
 function closeFin(){SH.closeFin&&SH.closeFin()}
 function whenLink(fn){if(SH.link)fn();else setTimeout(()=>whenLink(fn),300)}
 whenLink(()=>{SH.link.on('duo',o=>{const a=active[o.g];if(a){a.recv(o);return}if(o.k==='start'){invites[o.g]={d:o.d};banner()}else if(o.k==='quit'){delete invites[o.g];banner()}});
-  SH.link.on('state',st=>{if(st!=='connected'){for(const k in invites)delete invites[k];banner()}})});
+  SH.link.on('state',st=>{if(st==='lost'||st==='none'){for(const k in invites)delete invites[k];banner()}})});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)for(const k in active)active[k].rx=Date.now()});
 SH.duo={
  mount(id,s,api,h){const L=SH.link,name=nameOf(id);
   const S={mode:'idle',host:false,dif:SH.getDiff(id),rx:Date.now(),wantRe:false,peerRe:false,dead:false};
@@ -32,11 +33,11 @@ SH.duo={
     if(o.k==='rematch'){S.peerRe=true;if(S.wantRe)begin(true);else if(typeof toast==='function')toast(peer()+' möchte eine Revanche. Tippe auf „Nochmal“.');return}
     if(o.k==='m'&&S.mode==='play')h.onMsg(o.d)};
   active[id]=S;
-  const stt=st=>{if(st!=='connected'&&S.mode!=='idle'){S.mode='idle';h.onLeave&&h.onLeave();closeFin();s.show('Verbindung weg','Das Spiel wurde unterbrochen.',[['OK',idle],['Zur Spielhalle',()=>{location.hash=''}]])}};L.on('state',stt);
+  const stt=st=>{if((st==='lost'||st==='none')&&S.mode!=='idle'){S.mode='idle';h.onLeave&&h.onLeave();closeFin();s.show('Verbindung weg','Das Spiel wurde unterbrochen.',[['OK',idle],['Zur Spielhalle',()=>{location.hash=''}]])}};L.on('state',stt);
   const iv=setInterval(()=>{if(S.mode==='play'){send('ping');if(Date.now()-S.rx>7000){S.mode='idle';h.onLeave&&h.onLeave();closeFin();s.show('Verbindung weg',peer()+' antwortet nicht mehr.',[['OK',idle],['Zur Spielhalle',()=>{location.hash=''}]])}}},1000);
   S.bar=box=>{const b=document.createElement('div');b.className='duobar';b.innerHTML='<button class="ghost" type="button">⏹ Spiel beenden</button>';b.firstChild.onclick=()=>S.leave();box.appendChild(b);return b};
   S.stop=()=>{if(S.dead)return;S.dead=true;if(S.mode!=='idle')send('quit');clearInterval(iv);L.off('state',stt);delete active[id]};
-  S.mount=()=>{const inv=invites[id];if(inv&&L.state==='connected')S.accept(inv);else idle()};
+  S.touch=()=>{S.rx=Date.now()};S.mount=()=>{const inv=invites[id];if(inv&&L.state==='connected')S.accept(inv);else idle()};
   if(!document.getElementById('duocss')){const st=document.createElement('style');st.id='duocss';st.textContent='.duobar{display:flex;justify-content:center;margin-top:10px}.duobar button{min-height:44px;font-size:15px}body.pfs .duobar{display:none}';document.head.appendChild(st)}
   return S}};
 }
