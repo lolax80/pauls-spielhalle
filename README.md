@@ -16,4 +16,5 @@ Koppeln: globale Verbindung SH.link (koppeln.js), Statussymbol in der Kopfleiste
 Spiele zu zweit: duo.js (gemeinsame Hilfe: Einladung, Beenden von beiden Seiten, Verbindungsabbruch, Revanche), duell.js (Funken-Duell, Best of 5), duell2.js (Funken-Vier, Blitz-Duell, Tipp-Rennen).
 Zu zweit, Etappen: duell3.js (Brettspiele, SH.duo.turnGame), duell4.js (Flotte, Nim, Insel, Kanone, Golf), duell5.js (Echtzeit-Duelle, SH.duo.rtGame: Gastgeber rechnet).
 Weitere Zwei-Spieler-Spiele: duell6.js, duell7.js (abwechselnd), duell8.js (Echtzeit). Einzelspiele: solo1.js (SH.solo-Baukasten + 5 Puzzle), solo2.js (5 Geschick/Arcade).
+Zu zweit an einem Gerät: tischtennis.js (Orange gegen Blau bis 5 Punkte, zwei Finger gleichzeitig, Musik per Web Audio erzeugt).
 Spielmodus auf Handys (body.pfs, Menü-Knopf), Vollbild-Knopf, PWA (manifest.webmanifest, icons/).
